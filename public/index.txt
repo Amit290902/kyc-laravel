@@ -1,0 +1,18 @@
+1:I[7121,[],"LoadingBoundaryProvider"]
+2:I[7632,["209","static/chunks/app/loading-21b4493935c475ac.js"],"default"]
+3:"$Sreact.fragment"
+4:I[7121,[],""]
+5:I[4581,[],""]
+6:I[3850,["320","static/chunks/41ade5dc-43ec57354a587a31.js","420","static/chunks/420-66068507d14b5f86.js","579","static/chunks/579-245decd32d82b5af.js","135","static/chunks/135-c2034967854bbb33.js","361","static/chunks/361-2093c6b142403601.js","345","static/chunks/app/not-found-87650f3f58224b4a.js"],"default"]
+7:I[4361,["320","static/chunks/41ade5dc-43ec57354a587a31.js","420","static/chunks/420-66068507d14b5f86.js","579","static/chunks/579-245decd32d82b5af.js","135","static/chunks/135-c2034967854bbb33.js","361","static/chunks/361-2093c6b142403601.js","974","static/chunks/app/page-b5b2f6dc45fa4caa.js"],"default"]
+8:I[484,[],"OutletBoundary"]
+9:"$Sreact.suspense"
+b:I[484,[],"ViewportBoundary"]
+d:I[484,[],"MetadataBoundary"]
+f:I[7123,[],"default",1]
+:HL["/_next/static/css/8cb255ca06b66253.css","style"]
+:HL["/_next/static/css/c0dd02396282e655.css","style"]
+0:{"P":null,"c":["",""],"q":"","i":false,"f":[[["",{"children":["__PAGE__",{},"$undefined","$undefined",4608]},"$undefined","$undefined",4628],[["$","$L1",null,{"loading":[["$","$L2","l",{"message":"Loading Moneyara Workspace…"}],[],null],"children":["$","$3","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/c0dd02396282e655.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L6",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]}],{"children":[["$","$3","c",{"children":[["$","$L7",null,{}],null,["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],{},null,false,null]},null,false,null],["$","$3","h",{"children":[null,["$","$Lb",null,{"children":"$Lc"}],["$","div",null,{"hidden":true,"children":["$","$Ld",null,{"children":["$","$9",null,{"name":"Next.Metadata","children":"$Le"}]}]}],null]}],false]],"m":"$undefined","G":["$f",[]],"S":true,"h":null,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"BoOXU9XLNdUzrmGIyZKR1"}
+c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+a:null
+e:[["$","title","0",{"children":"Moneyara Research"}],["$","meta","1",{"name":"description","content":"Moneyara Research Administration Workspace"}]]

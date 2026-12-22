@@ -1,0 +1,871 @@
+/* ==========================================================================
+   MONEYVIA — INDIGO + CORAL GOLD THEME
+   Palette:
+   - Primary Indigo: #293B69
+   - Secondary Indigo: #3D5185
+   - Dark Indigo: #1D2A4A
+   - Coral Gold Accent: #E7A064
+   - Accent Hover: #D98A4F
+   - Main Background: #F7F8FC
+   - Soft Section Background: #EEF1F7
+   - Cards: #FFFFFF
+   - Primary Text: #192033
+   - Secondary Text: #667085
+   - Border: #E1E5ED
+   - Positive Market: #168A63
+   - Negative Market: #D4515C
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+  --font-playfair: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+  --font-inter: 'Plus Jakarta Sans', 'Manrope', -apple-system, sans-serif;
+
+  --indigo-primary: #293B69;
+  --indigo-secondary: #3D5185;
+  --indigo-dark: #1D2A4A;
+  --coral-gold: #E7A064;
+  --coral-hover: #D98A4F;
+  --bg-main: #F7F8FC;
+  --bg-soft: #EEF1F7;
+  --card-surface: #FFFFFF;
+  --text-primary: #192033;
+  --text-secondary: #667085;
+  --border-color: #E1E5ED;
+  --market-pos: #168A63;
+  --market-neg: #D4515C;
+
+  /* Overriding old variables across globals and theme overrides */
+  --site-theme-color: #F7F8FC;
+  --theme-background: #F7F8FC;
+  --theme-surface: #FFFFFF;
+  --theme-surface-strong: #FFFFFF;
+  --theme-border: #E1E5ED;
+  --theme-text: #192033;
+  --theme-muted: #667085;
+  --theme-deep: #293B69;
+  --theme-deep-soft: #1D2A4A;
+  --theme-glass: rgba(255, 255, 255, 0.95);
+
+  --navy: #293B69;
+  --navy2: #1D2A4A;
+  --gold: #E7A064;
+  --gold-dark: #D98A4F;
+  --gold-deep: #C7773A;
+  --gold-glow: rgba(231, 160, 100, 0.25);
+  --cream: #F7F8FC;
+  --ink: #192033;
+  --muted: #667085;
+  --line: #E1E5ED;
+  --bg-dark: #F7F8FC;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --white: #FFFFFF;
+}
+
+/* ================== BASE BODY, BACKGROUND & TYPOGRAPHY ================== */
+html,
+body {
+  font-family: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  background-color: #F7F8FC !important;
+  color: #192033 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Alternate Soft Background Sections */
+.section:nth-of-type(even),
+.about-band,
+.pricing-section-new,
+.payment-details-section {
+  background-color: #EEF1F7 !important;
+}
+
+/* ================== HEADINGS = INDIGO / DARK INDIGO + GEOMETRIC SANS ================== */
+body h1, body h2, body h3, body h4, body h5, body h6,
+.hero h1, .page-hero h1, .section-title h2, .pricing-header h2,
+.service-card-modern h3, .detail-grid h2, .why-grid b,
+.stat-grid b, .testimonial-grid b, .faq-item summary,
+.brand-3d-name, .hero-script, .bank-transfer-title strong {
+  font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif !important;
+  color: #1D2A4A !important;
+  letter-spacing: -0.025em !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Subheadings / Minor Titles */
+.service-card-modern h3,
+.detail-grid h2 {
+  color: #293B69 !important;
+}
+
+/* ================== DESCRIPTIONS = #667085 ================== */
+body p, body li, body dt, body dd,
+.hero-content > p, .page-hero p, .section-title p, .pricing-header p,
+.service-card-modern p, .detail-grid p, .why-grid small,
+.stat-grid small, .testimonial-grid small, .faq-item p,
+.footer p, .footer li {
+  color: #667085 !important;
+}
+
+/* Bold text */
+body strong, body b {
+  color: #192033 !important;
+}
+
+/* ================== ACCENT / HIGHLIGHT / EM = CORAL GOLD ================== */
+body em,
+.hero h1 em,
+.page-hero h1 em,
+.highlight-gold,
+.brand-3d-highlight {
+  color: #E7A064 !important;
+  -webkit-text-fill-color: #E7A064 !important;
+  background: none !important;
+  font-style: italic;
+}
+
+/* Eyebrows / Taglines */
+.eyebrow,
+.section-title > span,
+.hero-content .eyebrow,
+.page-hero .eyebrow {
+  color: #E7A064 !important;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+/* ================== TOPBAR (DARK INDIGO #1D2A4A) ================== */
+.topbar {
+  background: #1D2A4A !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #9AA8C2 !important;
+}
+
+.topbar .ticker-item strong {
+  color: #E7A064 !important;
+}
+
+.ticker-dot {
+  background: #168A63 !important;
+}
+
+/* ================== HEADER & NAVIGATION ================== */
+.header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E1E5ED !important;
+  box-shadow: 0 1px 3px rgba(29, 42, 74, 0.03) !important;
+}
+
+.nav > a:not(.gold-btn):not(.client-login-btn),
+.nav-dropdown > button {
+  position: relative !important;
+  color: #192033 !important;
+  font-weight: 600 !important;
+  transition: color 0.25s ease !important;
+  text-decoration: none !important;
+}
+
+/* Hover state on nav links */
+.nav > a:not(.gold-btn):not(.client-login-btn):hover,
+.nav-dropdown > button:hover {
+  color: #293B69 !important;
+}
+
+/* Animated underline pseudo-element */
+.nav > a:not(.gold-btn):not(.client-login-btn)::after,
+.nav-dropdown > button::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  bottom: 14px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 2.5px !important;
+  background-color: #293B69 !important;
+  border-radius: 2px !important;
+  transform: scaleX(0) !important;
+  transform-origin: center !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Hover expansion */
+.nav > a:not(.gold-btn):not(.client-login-btn):hover::after,
+.nav-dropdown > button:hover::after {
+  transform: scaleX(1) !important;
+}
+
+/* Active Nav Tag = Primary Blue #293B69 with Animated Underline */
+.nav > a.active:not(.gold-btn):not(.client-login-btn),
+.nav-dropdown.active-within > button,
+.nav-dropdown > button.active {
+  color: #293B69 !important;
+  font-weight: 700 !important;
+  background: none !important;
+  -webkit-text-fill-color: #293B69 !important;
+}
+
+.nav > a.active:not(.gold-btn):not(.client-login-btn)::after,
+.nav-dropdown.active-within > button::after,
+.nav-dropdown > button.active::after {
+  transform: scaleX(1) !important;
+  animation: navUnderlineSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+@keyframes navUnderlineSlide {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav > a:not(.gold-btn):not(.client-login-btn)::after,
+  .nav-dropdown > button::after {
+    bottom: 2px !important;
+  }
+}
+
+.nav-dropdown-menu {
+  background: #FFFFFF !important;
+  border: 1px solid #E1E5ED !important;
+  box-shadow: 0 10px 30px rgba(29, 42, 74, 0.08) !important;
+}
+
+.nav-dropdown-menu a {
+  color: #192033 !important;
+}
+
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a.active {
+  color: #293B69 !important;
+  background: #F7F8FC !important;
+  font-weight: 700 !important;
+}
+
+/* ================== BUTTONS OPTIMIZATION ================== */
+/* Primary Buttons: Deep Indigo #293B69 with Hover #1D2A4A */
+.gold-btn,
+a.gold-btn,
+button.gold-btn,
+body .gold-btn,
+body .form-submit,
+body .buy-now-btn,
+body .kyc-submit-btn,
+body .mitc-submit,
+body .btn-pricing-action,
+input[type="submit"],
+button[type="submit"]:not(.menu):not(.pricing-tab-btn) {
+  background: #293B69 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 14.5px !important;
+  border: 1px solid #293B69 !important;
+  border-radius: 9999px !important;
+  padding: 11px 26px !important;
+  box-shadow: 0 4px 14px rgba(41, 59, 105, 0.22) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  letter-spacing: 0.01em !important;
+  cursor: pointer !important;
+}
+
+.gold-btn:hover,
+a.gold-btn:hover,
+button.gold-btn:hover,
+body .gold-btn:hover,
+body .form-submit:hover,
+body .buy-now-btn:hover,
+body .kyc-submit-btn:hover,
+body .mitc-submit:hover,
+body .btn-pricing-action:hover,
+input[type="submit"]:hover,
+button[type="submit"]:not(.menu):not(.pricing-tab-btn):hover {
+  background: #1D2A4A !important;
+  border-color: #1D2A4A !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(29, 42, 74, 0.35) !important;
+}
+
+.gold-btn:active,
+a.gold-btn:active,
+button.gold-btn:active,
+body .gold-btn:active,
+body .form-submit:active,
+body .buy-now-btn:active,
+body .kyc-submit-btn:active,
+body .mitc-submit:active,
+body .btn-pricing-action:active,
+input[type="submit"]:active,
+button[type="submit"]:not(.menu):not(.pricing-tab-btn):active {
+  transform: translateY(1px) !important;
+  box-shadow: 0 2px 6px rgba(29, 42, 74, 0.2) !important;
+}
+
+/* Secondary / Outline / Client Login Buttons */
+.client-login-btn,
+a.client-login-btn,
+body .client-login-btn,
+.outline-btn,
+a.outline-btn,
+body .outline-btn,
+body .mitc-secondary-btn,
+body .kyc-secondary-btn {
+  background: #FFFFFF !important;
+  color: #293B69 !important;
+  border: 1.5px solid #293B69 !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  border-radius: 9999px !important;
+  padding: 10px 24px !important;
+  box-shadow: 0 2px 6px rgba(41, 59, 105, 0.06) !important;
+  transition: all 0.25s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+.client-login-btn:hover,
+a.client-login-btn:hover,
+body .client-login-btn:hover,
+.outline-btn:hover,
+a.outline-btn:hover,
+body .outline-btn:hover,
+body .mitc-secondary-btn:hover,
+body .kyc-secondary-btn:hover {
+  background: #293B69 !important;
+  color: #FFFFFF !important;
+  border-color: #293B69 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(41, 59, 105, 0.25) !important;
+}
+
+.client-login-btn:active,
+a.client-login-btn:active,
+body .client-login-btn:active,
+.outline-btn:active,
+a.outline-btn:active,
+body .outline-btn:active,
+body .mitc-secondary-btn:active,
+body .kyc-secondary-btn:active {
+  transform: translateY(1px) !important;
+  box-shadow: 0 2px 6px rgba(41, 59, 105, 0.15) !important;
+}
+
+/* ================== HERO SECTIONS ================== */
+.hero {
+  background: 
+    radial-gradient(900px 500px at 15% 25%, rgba(231, 160, 100, 0.10), transparent 55%),
+    radial-gradient(800px 500px at 85% 65%, rgba(41, 59, 105, 0.08), transparent 55%),
+    linear-gradient(135deg, #FFFFFF 0%, #F7F8FC 50%, #EEF1F7 100%) !important;
+  border-bottom: 1px solid #E1E5ED !important;
+}
+
+.hero .trust b {
+  color: #E7A064 !important;
+}
+
+.hero .trust span {
+  color: #667085 !important;
+}
+
+.hero .trust span strong {
+  color: #1D2A4A !important;
+}
+
+.hero-script {
+  color: rgba(41, 59, 105, 0.08) !important;
+}
+
+.page-hero {
+  background: 
+    radial-gradient(800px 400px at 50% 20%, rgba(231, 160, 100, 0.08), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7F8FC 100%) !important;
+  border-bottom: 1px solid #E1E5ED !important;
+}
+
+/* ================== STATS BAR (RESTORED SEAMLESS DESIGN AS BEFORE) ================== */
+.stats,
+body .stats {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E1E5ED !important;
+  border-bottom: 1px solid #E1E5ED !important;
+  padding: 34px 0 !important;
+  box-shadow: none !important;
+}
+
+.stat-grid,
+body .stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 0 !important;
+}
+
+.stat-grid > div,
+body .stat-grid > div {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid #E1E5ED !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  padding: 8px 24px !important;
+  transform: none !important;
+}
+
+.stat-grid > div:last-child,
+body .stat-grid > div:last-child {
+  border-right: none !important;
+}
+
+.stat-grid i,
+body .stat-grid i {
+  font-style: normal !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: rgba(231, 160, 100, 0.12) !important;
+  color: #E7A064 !important;
+  font-size: 20px !important;
+  border: 1px solid rgba(231, 160, 100, 0.25) !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+
+.stat-grid b,
+body .stat-grid b {
+  font-size: 25px !important;
+  font-weight: 800 !important;
+  color: #1D2A4A !important;
+  line-height: 1.1 !important;
+}
+
+.stat-grid small,
+body .stat-grid small {
+  font-size: 13px !important;
+  color: #667085 !important;
+  margin-top: 4px !important;
+  font-weight: 500 !important;
+}
+
+/* ================== CARDS & SURFACES ================== */
+/* Cards: White with subtle borders and very soft shadows */
+.service-card-modern,
+.detail-grid article,
+.pricing-table-card,
+.payment-method-card,
+.why-grid > div,
+.testimonial-grid > div,
+.faq-item,
+.form-card,
+.regulatory-card,
+.contact-grid > div,
+.article-grid > a {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E1E5ED !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px -2px rgba(29, 42, 74, 0.04), 0 2px 6px -1px rgba(29, 42, 74, 0.02) !important;
+}
+
+/* Card hover shadow with Indigo border tint */
+.service-card-modern:hover,
+.detail-grid article:hover,
+.pricing-table-card:hover,
+.payment-method-card:hover,
+.article-grid > a:hover {
+  border-color: #293B69 !important;
+  box-shadow: 0 16px 36px -6px rgba(29, 42, 74, 0.12), 0 0 0 1px rgba(41, 59, 105, 0.25) !important;
+}
+
+/* Card Tag (Dark Indigo pill with Coral Gold text) */
+.card-tag {
+  background: #1D2A4A !important;
+  color: #E7A064 !important;
+  border: 1px solid rgba(231, 160, 100, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+/* Service Card Action link & Circular Arrow Button */
+.card-action span:first-child {
+  color: #293B69 !important;
+  font-weight: 700 !important;
+  font-size: 14.5px !important;
+}
+
+.service-card-modern:hover .card-action span:first-child {
+  color: #1D2A4A !important;
+}
+
+.card-action-btn,
+body .card-action-btn,
+.service-card-modern .card-action-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 50% !important;
+  background: #293B69 !important;
+  border: 1px solid #293B69 !important;
+  color: #FFFFFF !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 12px rgba(41, 59, 105, 0.22) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.service-card-modern:hover .card-action-btn,
+body .service-card-modern:hover .card-action-btn {
+  background: #1D2A4A !important;
+  border-color: #1D2A4A !important;
+  color: #FFFFFF !important;
+  transform: translateX(4px) !important;
+  box-shadow: 0 6px 18px rgba(29, 42, 74, 0.35) !important;
+}
+
+.card-action-btn svg,
+body .card-action-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 2.3 !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+.card-features span:before {
+  color: #E7A064 !important;
+}
+
+/* Numbers in Services (01, 02, etc.) */
+.detail-grid article > span {
+  color: #E7A064 !important;
+  font-weight: 800 !important;
+}
+
+.detail-grid article a {
+  color: #293B69 !important;
+  font-weight: 600 !important;
+}
+
+.detail-grid article a:hover {
+  color: #293B69 !important;
+  text-decoration: underline !important;
+}
+
+/* Why Choose Us & Stats Icons */
+.why-grid i,
+.stat-grid i {
+  color: #E7A064 !important;
+  background: rgba(231, 160, 100, 0.12) !important;
+}
+
+/* Testimonial Avatar */
+.avatar {
+  background: #293B69 !important;
+  color: #E7A064 !important;
+  font-weight: 700 !important;
+}
+
+/* ================== PRICING SECTION ================== */
+.pricing-tabs-pill {
+  background: #E8EEF5 !important;
+  border: 1px solid #E1E5ED !important;
+}
+
+.pricing-tab-btn.active {
+  background: #293B69 !important;
+  color: #FFFFFF !important;
+}
+
+.pricing-tab-btn:not(.active) {
+  color: #667085 !important;
+}
+
+.pricing-table-badge {
+  background: rgba(231, 160, 100, 0.15) !important;
+  color: #1D2A4A !important;
+  border: 1px solid rgba(231, 160, 100, 0.3) !important;
+}
+
+.phoenix-table th {
+  background: #1D2A4A !important;
+  color: #FFFFFF !important;
+}
+
+.phoenix-table td strong {
+  color: #1D2A4A !important;
+}
+
+.phoenix-table tr:hover td {
+  background-color: rgba(41, 59, 105, 0.04) !important;
+}
+
+.btn-pricing-action {
+  background: #293B69 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 12px rgba(41, 59, 105, 0.25) !important;
+  transition: all 0.25s ease !important;
+}
+
+.btn-pricing-action:hover {
+  background: #1D2A4A !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(29, 42, 74, 0.35) !important;
+}
+
+/* ================== PAYMENTS PAGE ================== */
+.bank-transfer-title span {
+  color: #E7A064 !important;
+}
+
+.bank-transfer-title strong {
+  color: #1D2A4A !important;
+}
+
+.payment-method-card dt {
+  color: #667085 !important;
+}
+
+.payment-method-card dd {
+  color: #1D2A4A !important;
+  font-weight: 600 !important;
+}
+
+/* ================== FAQ ACCORDION ================== */
+.faq-item summary {
+  color: #1D2A4A !important;
+  border-color: #E1E5ED !important;
+}
+
+.faq-item[open] summary {
+  color: #293B69 !important;
+}
+
+/* ================== FOOTER (DARK INDIGO #1D2A4A) ================== */
+.footer {
+  background: #1D2A4A !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #9AA8C2 !important;
+}
+
+.footer h3, .footer h4 {
+  color: #FFFFFF !important;
+}
+
+.footer a {
+  color: #9AA8C2 !important;
+}
+
+.footer a:hover {
+  color: #FFFFFF !important;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #7B8CA8 !important;
+}
+
+/* ================== MARKET POSITIVE / NEGATIVE ================== */
+.market-up, .positive, .val-up, .up {
+  color: #168A63 !important;
+}
+
+.market-down, .negative, .val-down, .down {
+  color: #D4515C !important;
+}
+
+/* ================== FORM INPUTS ================== */
+input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+textarea,
+select {
+  border-color: #E1E5ED !important;
+  background-color: #FFFFFF !important;
+  color: #192033 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #293B69 !important;
+  box-shadow: 0 0 0 3px rgba(41, 59, 105, 0.16) !important;
+  caret-color: #293B69 !important;
+}
+
+/* ================== GLOBAL BUTTONS & HOVER MASTER PARITY ================== */
+/* Guaranteed elimination of all residual golden hover shades */
+a:hover:not(.gold-btn):not(.client-login-btn):not(.outline-btn):not(.logo):not(.footer a) {
+  color: #293B69 !important;
+}
+
+.text-link:hover,
+.login-back:hover,
+.resend-otp:hover,
+.regulatory-index nav a:hover,
+.doc-btn-change:hover {
+  color: #293B69 !important;
+}
+
+/* Table interactive state */
+body .phoenix-table tbody tr:hover,
+.phoenix-table tbody tr:hover,
+.phoenix-table tr:hover td {
+  background-color: #F1F4FA !important;
+}
+
+/* All CTA & Primary Action Buttons Optimization */
+.gold-btn,
+a.gold-btn,
+button.gold-btn,
+body .gold-btn,
+body .form-submit,
+body .buy-now-btn,
+body .kyc-submit-btn,
+body .mitc-submit,
+body .btn-pricing-action,
+.buy-now-btn,
+.kyc-submit-btn,
+.mitc-submit {
+  font-family: inherit !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  border-radius: 9999px !important;
+  background: #293B69 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #293B69 !important;
+  box-shadow: 0 4px 14px rgba(41, 59, 105, 0.22) !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gold-btn:hover,
+a.gold-btn:hover,
+button.gold-btn:hover,
+body .gold-btn:hover,
+body .form-submit:hover,
+body .buy-now-btn:hover,
+body .kyc-submit-btn:hover,
+body .mitc-submit:hover,
+body .btn-pricing-action:hover,
+.buy-now-btn:hover,
+.kyc-submit-btn:hover,
+.mitc-submit:hover {
+  background: #1D2A4A !important;
+  border-color: #1D2A4A !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(29, 42, 74, 0.35) !important;
+}
+
+.gold-btn:active,
+a.gold-btn:active,
+button.gold-btn:active,
+body .gold-btn:active,
+body .form-submit:active,
+body .buy-now-btn:active,
+body .kyc-submit-btn:active,
+body .mitc-submit:active,
+body .btn-pricing-action:active,
+.buy-now-btn:active,
+.kyc-submit-btn:active,
+.mitc-submit:active {
+  transform: translateY(1px) !important;
+  box-shadow: 0 2px 6px rgba(29, 42, 74, 0.2) !important;
+}
+
+/* Secondary & Outline Buttons Optimization */
+.outline-btn,
+a.outline-btn,
+body .outline-btn,
+.client-login-btn,
+a.client-login-btn,
+body .client-login-btn,
+body .mitc-secondary-btn,
+body .kyc-secondary-btn {
+  font-family: inherit !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  border-radius: 9999px !important;
+  background: #FFFFFF !important;
+  color: #293B69 !important;
+  border: 1.5px solid #293B69 !important;
+  box-shadow: 0 2px 6px rgba(41, 59, 105, 0.06) !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.outline-btn:hover,
+a.outline-btn:hover,
+body .outline-btn:hover,
+.client-login-btn:hover,
+a.client-login-btn:hover,
+body .client-login-btn:hover,
+body .mitc-secondary-btn:hover,
+body .kyc-secondary-btn:hover {
+  background: #293B69 !important;
+  color: #FFFFFF !important;
+  border-color: #293B69 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(41, 59, 105, 0.25) !important;
+}
+
+.outline-btn:active,
+a.outline-btn:active,
+body .outline-btn:active,
+.client-login-btn:active,
+a.client-login-btn:active,
+body .client-login-btn:active,
+body .mitc-secondary-btn:active,
+body .kyc-secondary-btn:active {
+  transform: translateY(1px) !important;
+  box-shadow: 0 2px 6px rgba(41, 59, 105, 0.15) !important;
+}
+
+
+/* Pricing Header link hover */
+body .pricing-table-header a {
+  color: #293B69 !important;
+  font-weight: 700 !important;
+}
+
+body .pricing-table-header a:hover {
+  color: #1D2A4A !important;
+  text-decoration: underline !important;
+}
+

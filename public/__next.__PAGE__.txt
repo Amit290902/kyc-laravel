@@ -1,0 +1,23 @@
+1:"$Sreact.fragment"
+2:I[4361,["320","static/chunks/41ade5dc-43ec57354a587a31.js","420","static/chunks/420-66068507d14b5f86.js","579","static/chunks/579-245decd32d82b5af.js","135","static/chunks/135-c2034967854bbb33.js","361","static/chunks/361-2093c6b142403601.js","974","static/chunks/app/page-b5b2f6dc45fa4caa.js"],"default"]
+3:I[484,[],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[484,[],"ViewportBoundary"]
+9:I[484,[],"MetadataBoundary"]
+b:I[7121,[],"LoadingBoundaryProvider"]
+c:I[7632,["209","static/chunks/app/loading-21b4493935c475ac.js"],"default"]
+d:I[7121,[],""]
+e:I[4581,[],""]
+f:I[3850,["320","static/chunks/41ade5dc-43ec57354a587a31.js","420","static/chunks/420-66068507d14b5f86.js","579","static/chunks/579-245decd32d82b5af.js","135","static/chunks/135-c2034967854bbb33.js","361","static/chunks/361-2093c6b142403601.js","345","static/chunks/app/not-found-87650f3f58224b4a.js"],"default"]
+:HL["/_next/static/css/8cb255ca06b66253.css","style"]
+:HL["/_next/static/css/c0dd02396282e655.css","style"]
+7:X
+0:{"buildId":"BoOXU9XLNdUzrmGIyZKR1","data":[{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Moneyara Research"}],["$","meta","1",{"name":"description","content":"Moneyara Research Administration Workspace"}]]}]}]}],null]}],"isPartial":"$@a","staleTime":"$7","varyParams":null},{"rsc":["$","$Lb",null,{"loading":[["$","$Lc","l",{"message":"Loading Moneyara Workspace…"}],[],null],"children":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/c0dd02396282e655.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$Ld",null,{"parallelRouterKey":"children","template":["$","$Le",null,{}],"notFound":[["$","$Lf",null,{}],[]]}]}]}]]}]}],"isPartial":"$@10","staleTime":"$7","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+5:null
+7:300
+12:true
+7:C
+11:0
+a:"$undefined"
+10:"$undefined"
+6:"$undefined"

@@ -1,0 +1,265 @@
+/* ==========================================================================
+   SKYLINE MASTER ANIMATIONS ENGINE (All Pages & Sections)
+   Exact parity with skyline.techspiderhunter.com
+   Signature Ease Curve: cubic-bezier(0.22, 1, 0.36, 1)
+   ========================================================================== */
+
+:root {
+  --skyline-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   1. HERO ENTRANCE ANIMATIONS (HOME & SUBPAGES)
+   ========================================================================== */
+
+/* Home Hero Background Zoom-in (Skyline 2.2s scale effect) */
+.hero-photo {
+  transform-origin: center center;
+  animation: skylineHeroZoom 2.2s var(--skyline-ease) forwards;
+  will-change: transform;
+}
+
+@keyframes skylineHeroZoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Home Hero Content Stagger Sequence (Smooth Top-To-Bottom Skyline Cascade) */
+.hero-content > *,
+.tv-hero-content > * {
+  opacity: 0;
+  transform: translateY(-26px);
+  animation: skylineFadeDown 0.85s var(--skyline-ease) forwards;
+  will-change: opacity, transform;
+}
+
+.hero-content > *:nth-child(1),
+.tv-hero-content > *:nth-child(1),
+.tv-hero-eyebrow { /* Eyebrow / Tag */
+  animation-delay: 0.25s;
+  animation-duration: 0.8s;
+}
+
+.hero-content > *:nth-child(2),
+.tv-hero-content > *:nth-child(2),
+.tv-hero-title { /* Main Title (H1) */
+  animation-delay: 0.48s;
+  animation-duration: 0.95s;
+}
+
+.hero-content > *:nth-child(3),
+.tv-hero-content > *:nth-child(3),
+.tv-hero-subtitle { /* Subtitle / Description */
+  animation-delay: 0.70s;
+  animation-duration: 0.85s;
+}
+
+.hero-content > *:nth-child(4),
+.tv-hero-content > *:nth-child(4),
+.tv-hero-cta-group { /* Button Row / CTAs */
+  animation-delay: 0.92s;
+  animation-duration: 0.85s;
+}
+
+.tv-hero-cta-group .tv-hero-buttons-row {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: skylineFadeDown 0.8s var(--skyline-ease) 0.92s forwards;
+  will-change: opacity, transform;
+}
+
+.tv-hero-cta-group .tv-hero-trust-row {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: skylineFadeDown 0.8s var(--skyline-ease) 1.12s forwards;
+  will-change: opacity, transform;
+}
+
+.hero-content > *:nth-child(5) { /* Trust Indicators / Badges */
+  animation-delay: 1.23s;
+  animation-duration: 0.9s;
+}
+
+@keyframes skylineFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-script {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: skylineFadeUp 1.1s var(--skyline-ease) 1.35s forwards;
+  will-change: opacity, transform;
+}
+
+/* Subpages Page Hero Entrance (.page-hero on About, Pricing, Payments, Services, Contact, etc.) */
+.page-hero .wrap > * {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: skylineFadeUp 0.8s var(--skyline-ease) forwards;
+  will-change: opacity, transform;
+}
+
+.page-hero .wrap > *:nth-child(1) { /* Eyebrow */
+  animation-delay: 0.15s;
+}
+
+.page-hero .wrap > *:nth-child(2) { /* Title (H1) */
+  animation-delay: 0.32s;
+  animation-duration: 0.95s;
+}
+
+.page-hero .wrap > *:nth-child(3) { /* Description (P) */
+  animation-delay: 0.48s;
+  animation-duration: 0.85s;
+}
+
+@keyframes skylineFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   2. CARDS ANIMATIONS (Top-To-Bottom and Left-To-Right)
+   ========================================================================== */
+
+/* Cards Top-To-Bottom Entrance (4 Stats Cards on scroll) */
+body.js-ready .skyline-card-ttb,
+body.js-ready .tv-stat-card,
+body.js-ready .stat-grid > div {
+  opacity: 0;
+  transform: translateY(-34px) !important;
+  transition: opacity 0.75s var(--skyline-ease),
+              transform 0.75s var(--skyline-ease),
+              box-shadow 0.35s var(--skyline-ease),
+              border-color 0.3s ease !important;
+  will-change: opacity, transform;
+}
+
+body.js-ready .skyline-card-ttb.is-revealed,
+body.js-ready .tv-stat-card.is-revealed,
+body.js-ready .stat-grid > div.is-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+body.js-ready .skyline-card-ttb.is-revealed:hover,
+body.js-ready .tv-stat-card.is-revealed:hover,
+body.js-ready .stat-grid > div.is-revealed:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.88), 0 0 24px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Cards Left-to-Right initial state: shifted left by -45px with opacity 0 */
+body.js-ready .skyline-card-ltr {
+  opacity: 0;
+  transform: translateX(-45px);
+  transition: opacity 0.65s var(--skyline-ease),
+              transform 0.65s var(--skyline-ease),
+              box-shadow 0.4s var(--skyline-ease),
+              border-color 0.3s ease;
+  will-change: opacity, transform;
+}
+
+/* Cards active state: slides into place from left to right */
+body.js-ready .skyline-card-ltr.is-revealed {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* Section titles & single elements fade-up */
+body.js-ready .skyline-reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s var(--skyline-ease),
+              transform 0.55s var(--skyline-ease);
+  will-change: opacity, transform;
+}
+
+body.js-ready .skyline-reveal-item.is-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Stagger delay classes for up to 8 cards in a row/grid */
+.stagger-delay-0 { transition-delay: 0.00s !important; }
+.stagger-delay-1 { transition-delay: 0.12s !important; }
+.stagger-delay-2 { transition-delay: 0.24s !important; }
+.stagger-delay-3 { transition-delay: 0.36s !important; }
+.stagger-delay-4 { transition-delay: 0.48s !important; }
+.stagger-delay-5 { transition-delay: 0.60s !important; }
+.stagger-delay-6 { transition-delay: 0.72s !important; }
+.stagger-delay-7 { transition-delay: 0.84s !important; }
+
+/* ==========================================================================
+   3. CARD HOVER EFFECTS (Exact Skyline PropertyCard Parity Across All Pages)
+   ========================================================================== */
+
+/* Universal card transition setup */
+.service-card-modern,
+.detail-grid article,
+.pricing-table-card,
+.payment-method-card,
+.article-grid > a,
+.why-grid > div,
+.testimonial-grid > div,
+.faq-item {
+  transition: transform 0.4s var(--skyline-ease),
+              box-shadow 0.4s var(--skyline-ease),
+              border-color 0.3s ease,
+              opacity 0.65s var(--skyline-ease) !important;
+}
+
+/* Smooth lift and drop-shadow on card hover */
+.service-card-modern:hover,
+.detail-grid article:hover,
+.pricing-table-card:hover,
+.payment-method-card:hover,
+.article-grid > a:hover {
+  transform: translateY(-7px) !important;
+  box-shadow: 0 16px 36px -6px rgba(12, 35, 64, 0.14), 0 0 0 1px rgba(247, 147, 26, 0.22) !important;
+}
+
+.why-grid > div:hover,
+.testimonial-grid > div:hover,
+.faq-item:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 28px -6px rgba(12, 35, 64, 0.1) !important;
+}
+
+/* Card inner image zoom on hover (700ms smooth curve) */
+.service-card-modern .card-img-wrap img,
+.detail-grid article img,
+.article-grid > a img,
+.office-image img {
+  transition: transform 0.7s var(--skyline-ease) !important;
+}
+
+.service-card-modern:hover .card-img-wrap img,
+.detail-grid article:hover img,
+.article-grid > a:hover img,
+.office-image:hover img {
+  transform: scale(1.08) !important;
+}
+
+/* Pricing Buy Now / Enquire link hover */
+.pricing-table-card table tr:hover td {
+  background-color: rgba(247, 147, 26, 0.04);
+}

@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:I[4135,["320","static/chunks/41ade5dc-43ec57354a587a31.js","420","static/chunks/420-66068507d14b5f86.js","135","static/chunks/135-c2034967854bbb33.js","340","static/chunks/app/client/page-2a8971045abaadd8.js"],"default"]
+3:I[484,[],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[484,[],"ViewportBoundary"]
+9:I[484,[],"MetadataBoundary"]
+b:I[7121,[],""]
+c:I[3428,["365","static/chunks/app/client/error-9c5e101ba4839424.js"],"default"]
+d:I[4581,[],""]
+10:I[7121,[],"LoadingBoundaryProvider"]
+11:I[7632,["209","static/chunks/app/loading-21b4493935c475ac.js"],"default"]
+12:I[3850,["320","static/chunks/41ade5dc-43ec57354a587a31.js","420","static/chunks/420-66068507d14b5f86.js","579","static/chunks/579-245decd32d82b5af.js","135","static/chunks/135-c2034967854bbb33.js","361","static/chunks/361-2093c6b142403601.js","345","static/chunks/app/not-found-87650f3f58224b4a.js"],"default"]
+:HL["/_next/static/css/8cb255ca06b66253.css","style"]
+:HL["/_next/static/css/c0dd02396282e655.css","style"]
+7:X
+f:X
+f:C
+0:{"buildId":"BoOXU9XLNdUzrmGIyZKR1","data":[{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Moneyara Research"}],["$","meta","1",{"name":"description","content":"Client Workstation Portal"}]]}]}]}],null]}],"isPartial":"$@a","staleTime":"$7","varyParams":null},{"rsc":["$","$1","c",{"children":[null,["$","$Lb",null,{"parallelRouterKey":"children","error":"$c","errorStyles":[],"errorScripts":null,"template":["$","$Ld",null,{}]}]]}],"isPartial":"$@e","staleTime":"$7","varyParams":"$f"},{"rsc":["$","$L10",null,{"loading":[["$","$L11","l",{"message":"Loading Moneyara Workspace…"}],[],null],"children":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/c0dd02396282e655.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$Lb",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}],"notFound":[["$","$L12",null,{}],[]]}]}]}]]}]}],"isPartial":"$@13","staleTime":"$7","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+5:null
+7:300
+15:true
+7:C
+14:0
+a:"$undefined"
+e:"$undefined"
+13:"$undefined"
+6:"$undefined"

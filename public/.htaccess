@@ -1,0 +1,39 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Ensure Authorization and custom token headers reach PHP FastCGI / LiteSpeed
+    CGIPassAuth On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-Admin-Token Header
+    RewriteCond %{HTTP:x-admin-token} .
+    RewriteRule .* - [E=HTTP_X_ADMIN_TOKEN:%{HTTP:x-admin-token}]
+
+    # Handle X-Client-Token Header
+    RewriteCond %{HTTP:x-client-token} .
+    RewriteRule .* - [E=HTTP_X_CLIENT_TOKEN:%{HTTP:x-client-token}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Always route app paths and secret panel routes through Laravel front controller
+    RewriteRule ^(client|KaJk.*|kajk.*|XqRk.*|xqrk.*|admin.*|api.*) index.php [L,NC]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "MoneyVia Trading Platform - Website Public APIs",
+    "description": "Comprehensive Postman collection for all dynamic website endpoints including content CMS, services, categories, pricing, settings, contact, and client KYC onboarding.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Content CMS",
+      "item": [
+        {
+          "name": "Get Page Content (Home)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/website/content/home",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "website", "content", "home"]
+            },
+            "description": "Returns all dynamic CMS content keys and values for the Home page (hero titles, stats, about band, insights, why choose us)."
+          }
+        },
+        {
+          "name": "Get Page Content (About)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/website/content/about",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "website", "content", "about"]
+            },
+            "description": "Returns all dynamic CMS content keys and values for the About page."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services & Categories",
+      "item": [
+        {
+          "name": "Get Public Services",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/website/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "website", "services"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "trader",
+                  "disabled": true
+                },
+                {
+                  "key": "category_id",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns active trading services with features, category metadata, and active pricing plans."
+          }
+        },
+        {
+          "name": "Get Service Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/website/service-categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "website", "service-categories"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "trader",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns active service categories grouped under Category Types (Money Mantra / Express Services)."
+          }
+        },
+        {
+          "name": "Get Service Pricing",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/website/pricing",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "website", "pricing"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "trader",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns transparent pricing tiers (Consultation charge, Half Yearly, Yearly) grouped by service."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Global Website Settings",
+      "item": [
+        {
+          "name": "Get Global Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/website/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "website", "settings"],
+              "query": [
+                {
+                  "key": "group",
+                  "value": "branding",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns global website configuration including brand names, SEBI registration numbers, contact helpline, support email, and social links."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interactive Submissions",
+      "item": [
+        {
+          "name": "Submit Contact Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rohan Sharma\",\n  \"email\": \"rohan.sharma@example.com\",\n  \"phone\": \"+91 98765 43210\",\n  \"subject\": \"Inquiry regarding Delite Stock Option package\",\n  \"message\": \"Interested in joining the quarterly option recommendations. Please share risk disclosures.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/website/contact",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "website", "contact"]
+            },
+            "description": "Submits a prospective client inquiry to the support inbox with anti-spam rate limiting."
+          }
+        },
+        {
+          "name": "Submit Client KYC Onboarding",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Aakash Verma", "type": "text" },
+                { "key": "email", "value": "aakash.verma@example.com", "type": "text" },
+                { "key": "phone", "value": "9876543210", "type": "text" },
+                { "key": "pan_number", "value": "ABCDE1234F", "type": "text" },
+                { "key": "aadhaar_number", "value": "234567890123", "type": "text" },
+                { "key": "date_of_birth", "value": "1992-05-15", "type": "text" },
+                { "key": "gender", "value": "male", "type": "text" },
+                { "key": "marital_status", "value": "single", "type": "text" },
+                { "key": "father_name", "value": "Rajesh Verma", "type": "text" },
+                { "key": "mother_name", "value": "Sunita Verma", "type": "text" },
+                { "key": "address", "value": "Flat 402, Highrise Heights, Link Road", "type": "text" },
+                { "key": "city", "value": "Mumbai", "type": "text" },
+                { "key": "state", "value": "Maharashtra", "type": "text" },
+                { "key": "pincode", "value": "400053", "type": "text" },
+                { "key": "occupation", "value": "Software Engineer", "type": "text" },
+                { "key": "income_range", "value": "10L - 25L", "type": "text" },
+                { "key": "experience", "value": "3-5 years", "type": "text" },
+                { "key": "is_pep", "value": "0", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/website/kyc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "website", "kyc"]
+            },
+            "description": "Submits full KYC dossier for client verification. Profile image is optional and not mandatory."
+          }
+        }
+      ]
+    }
+  ]
+}
