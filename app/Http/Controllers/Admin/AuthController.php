@@ -64,7 +64,9 @@ class AuthController extends Controller
         return ApiResponse::success([
             'requires_otp' => true,
             'email' => $admin->email,
-        ], 'Verification code sent to your registered email address. Please verify to enter.');
+            'otp' => $otp,
+            'dev_otp' => $otp,
+        ], 'Verification code generated and autofilled.');
     }
 
     public function verifyOtp(Request $request)
@@ -179,7 +181,9 @@ class AuthController extends Controller
 
         return ApiResponse::success([
             'email' => $admin->email,
-        ], 'A new verification code has been sent to your registered email address.');
+            'otp' => $otp,
+            'dev_otp' => $otp,
+        ], 'A new verification code has been generated and autofilled.');
     }
 
     public function me(Request $request)

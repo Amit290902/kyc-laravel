@@ -1975,7 +1975,7 @@ export default function AdminPanel({
   if (checking) {
     return (
       <PanelLoader
-        message={`Loading ${isRegularAdminPortal ? 'Admin' : 'Super Admin'}…`}
+        message="Loading Admin…"
       />
     );
   }

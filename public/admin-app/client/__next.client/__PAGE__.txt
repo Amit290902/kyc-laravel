@@ -11,7 +11,7 @@ a:"static/chunks/381-223d7cdf3d42fc7f.js"
 b:"static/chunks/169-76bef430311786e7.js"
 c:"static/chunks/927-f10224a3042a8579.js"
 d:"static/chunks/314-7abd217dca2f70dc.js"
-e:"static/chunks/66-b879a3e92e4adc93.js"
+e:"static/chunks/66-47db47de74b0134d.js"
 f:"static/chunks/app/not-found-a733cd78d0f19d8e.js"
 10:I[3850,["320","$8","645","$9","381","$a","169","$b","927","$c","314","$d","66","$e","345","$f"],"default"]
 14:"static/chunks/app/client/error-7ba698eda88d7fb5.js"
@@ -31,7 +31,7 @@ f:"static/chunks/app/not-found-a733cd78d0f19d8e.js"
 17:C
 18:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$5","c",{"children":[["$","$L1a",null,{}],null,["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}],"p":"$@1e","v":null,"s":"$12"}}]]
 13:[["children",{"s":"client","h":96,"d":{"r":["$","$5","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$15","errorStyles":[],"errorScripts":null,"template":["$","$L7",null,{}]}]]}],"p":"$@16","v":"$17","s":"$12"},"c":"$Q18"}]]
-0:{"t":{"t":{"s":"","h":84,"d":{"r":["$","$L2",null,{"loading":[["$","$L4","l",{"message":"Loading Worth Market Workspace…"}],[],null],"children":["$","$5","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/2ee52a631f746a22.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L10",null,{}],[]]}]}]}]]}]}],"p":"$@11","v":null,"s":"$12"},"c":"$Q13"},"h":{"r":["$","$5","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Worth Market Research"}],["$","meta","1",{"name":"description","content":"Client Workstation Portal"}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$12"}},"a":"$@24","u":"$@25","b":"y_T3kJP7UM0wIkWpz9mLQ"}
+0:{"t":{"t":{"s":"","h":84,"d":{"r":["$","$L2",null,{"loading":[["$","$L4","l",{"message":"Loading Worth Market Workspace…"}],[],null],"children":["$","$5","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/2ee52a631f746a22.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L10",null,{}],[]]}]}]}]]}]}],"p":"$@11","v":null,"s":"$12"},"c":"$Q13"},"h":{"r":["$","$5","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Worth Market Research"}],["$","meta","1",{"name":"description","content":"Client Workstation Portal"}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$12"}},"a":"$@24","u":"$@25","b":"n6oifukXno8hrZAo4Fmm6"}
 1d:null
 12:300
 25:true

@@ -73,6 +73,7 @@ class SuperAdminAuthController extends Controller
             'requires_otp' => true,
             'email' => $admin->email,
             'otp' => $otp,
+            'dev_otp' => $otp,
         ], 'Verification code generated and autofilled.');
     }
 

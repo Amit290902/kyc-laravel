@@ -78,7 +78,7 @@ export default function Login({ onLogin, adminLogo, portalType }: LoginProps) {
       if (result?.data?.requires_otp) {
         setStep('otp');
         setOtp(['', '', '', '']);
-        const devOtp = result.data.dev_otp;
+        const devOtp = result.data.dev_otp || result.data.otp;
         if (devOtp) {
           const code = devOtp.replace(/\D/g, '').slice(0, 4);
           setOtp(code.split(''));
@@ -141,13 +141,14 @@ export default function Login({ onLogin, adminLogo, portalType }: LoginProps) {
     setResending(true);
     setErrors({});
     try {
-      const result = await api<ApiResult<{ email: string; dev_otp?: string }>>('/resend-otp', {
+      const result = await api<ApiResult<{ email: string; otp?: string; dev_otp?: string }>>('/resend-otp', {
         method: 'POST',
         body: JSON.stringify({ email }),
       }, apiBase);
 
-      if (result.data?.dev_otp) {
-        const code = result.data.dev_otp.replace(/\D/g, '').slice(0, 4);
+      const resendCodeVal = result.data?.dev_otp || result.data?.otp;
+      if (resendCodeVal) {
+        const code = resendCodeVal.replace(/\D/g, '').slice(0, 4);
         setOtp(code.split(''));
         await verifyOtpCode(email, code);
         return;
@@ -210,8 +211,8 @@ export default function Login({ onLogin, adminLogo, portalType }: LoginProps) {
           <div className="spectrum-showcase-column">
             <div className="portal-login-banner-card">
               <img
-                src={isSuperAdmin ? '/admin-app/login-assets/super-admin-banner.jpeg' : '/admin-app/login-assets/admin-login-banner.png'}
-                alt={isSuperAdmin ? 'Super Admin Digital Dashboard' : 'Admin Dashboard'}
+                src="/admin-app/login-assets/admin-login-banner.jpg"
+                alt="Admin Dashboard"
                 className="portal-login-banner-img"
                 loading="eager"
               />
@@ -237,7 +238,7 @@ export default function Login({ onLogin, adminLogo, portalType }: LoginProps) {
                       />
                     </div>
                     <div className={`spectrum-portal-tag ${isSuperAdmin ? 'super-admin' : 'admin'}`}>
-                      <span>{isSuperAdmin ? 'Super Admin Login' : 'Admin Login'}</span>
+                      <span>Admin Login</span>
                     </div>
                     <div className="spectrum-card-title">
                       <h1>Welcome back</h1>
@@ -373,7 +374,7 @@ export default function Login({ onLogin, adminLogo, portalType }: LoginProps) {
                       <span style={{ fontWeight: 600 }}>
                         {busy
                           ? isSuperAdmin
-                            ? 'Entering Super Admin…'
+                            ? 'Entering Admin…'
                             : 'Entering Admin…'
                           : 'Confirm & Enter'}
                       </span>
