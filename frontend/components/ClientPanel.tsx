@@ -16,10 +16,7 @@ import {
   Sun,
   Maximize,
   Bell,
-  LogOut,
-  ChevronDown,
   Scale,
-  Receipt,
   Download,
   ZoomIn,
   ZoomOut,
@@ -28,6 +25,7 @@ import {
   FileText,
   EyeOff,
 } from 'lucide-react';
+import { MenuIcon as SkiperMenuIcon } from '@/components/ui/skiper-ui/skiper99';
 import { clientApi, clearClientToken, getClientToken } from '@/lib/clientApi';
 import { toast } from '@/lib/alerts';
 import { formatDate, initials } from '@/lib/format';
@@ -37,8 +35,6 @@ import type {
   ClientNotification,
   ClientMessageCard,
   ClientMessageItem,
-  ClientExpiredAlert,
-  ClientServiceAccess,
   KycProfile,
   ClientDashboardData,
   ApiResult,
@@ -48,11 +44,11 @@ import ClientMitcTab from './ClientMitcTab';
 import ClientDashboardTab from './ClientDashboardTab';
 import ClientKycTab from './ClientKycTab';
 import ClientMessagesTab from './ClientMessagesTab';
-import ClientInvoicesTab from './ClientInvoicesTab';
 import ClientProfileTab from './ClientProfileTab';
+import { LogoutIcon, ChevIcon } from '@/components/v1/skiper42';
 import PanelLoader from './PanelLoader';
 
-export type ClientTab = 'dashboard' | 'kyc' | 'mitc' | 'messages' | 'invoices' | 'profile';
+export type ClientTab = 'dashboard' | 'kyc' | 'mitc' | 'messages' | 'profile';
 
 function playNotificationChime() {
   try {
@@ -99,7 +95,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
     if (clean.includes('/client/kyc') || clean.endsWith('/kyc')) return 'kyc';
     if (clean.includes('/client/mitc') || clean.endsWith('/mitc')) return 'mitc';
     if (clean.includes('/client/messages') || clean.endsWith('/messages')) return 'messages';
-    if (clean.includes('/client/invoices') || clean.endsWith('/invoices') || clean.endsWith('/invoice')) return 'invoices';
+    if (clean.includes('/client/profile') || clean.endsWith('/profile')) return 'profile';
     if (clean.includes('/client/profile') || clean.endsWith('/profile')) return 'profile';
     return 'dashboard';
   };
@@ -148,7 +144,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState<boolean>(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [dashboardData, setDashboardData] = useState<ClientDashboardData | null>(null);
@@ -167,7 +163,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
       try {
         if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
           void navigator.clipboard.writeText(
-            '⚠️ [RESTRICTED] Screen captures and copying are strictly restricted on Moneyara Research Client Portal to protect proprietary market intelligence.'
+            '⚠️ [RESTRICTED] Screen captures and copying are strictly restricted on Worth Market Research Client Portal to protect proprietary market intelligence.'
           );
         }
       } catch {}
@@ -232,7 +228,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
         screenshotLockedRef.current = true;
         setIsPrivacyProtected(true);
         overwriteClipboard();
-        void toast('Screen capture is restricted on Moneyara Research portal due to privacy concerns.', 'error');
+        void toast('Screen capture is restricted on Worth Market Research portal due to privacy concerns.', 'error');
         return;
       }
 
@@ -251,7 +247,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
           e.stopPropagation();
           setIsPrivacyProtected(true);
           overwriteClipboard();
-          void toast('Printing is restricted on Moneyara Research portal.', 'error');
+          void toast('Printing is restricted on Worth Market Research portal.', 'error');
           return;
         }
 
@@ -334,33 +330,29 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
   const [messageCards, setMessageCards] = useState<ClientMessageCard[]>([]);
   const [messagesList, setMessagesList] = useState<ClientMessageItem[]>([]);
   const [messagesLoading, setMessagesLoading] = useState(false);
-  const [isExpired, setIsExpired] = useState<boolean>(false);
-  const [expiredAlert, setExpiredAlert] = useState<ClientExpiredAlert | null>(null);
-  const [serviceAccess, setServiceAccess] = useState<ClientServiceAccess | null>(null);
 
   // Client Invoices State
   const [clientInvoices, setClientInvoices] = useState<any[]>([]);
   const [invoicesLoading, setInvoicesLoading] = useState<boolean>(false);
 
-  // Theme Sync
+  // Theme Sync - Enforce Light Theme
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'Moneyara Research';
+      document.title = 'Worth Market Research';
     }
     try {
-      const savedTheme = localStorage.getItem('trading_theme') || 'light';
-      const isDark = savedTheme === 'dark';
-      setDarkMode(isDark);
+      localStorage.setItem('trading_theme', 'light');
+      setDarkMode(false);
     } catch {
       setDarkMode(false);
     }
   }, []);
 
   function toggleTheme() {
-    const nextDark = !darkMode;
-    setDarkMode(nextDark);
+    // Theme switching disabled - light theme enforced
+    setDarkMode(false);
     try {
-      localStorage.setItem('trading_theme', nextDark ? 'dark' : 'light');
+      localStorage.setItem('trading_theme', 'light');
     } catch {}
   }
 
@@ -495,16 +487,10 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
         ApiResult<{
           cards: ClientMessageCard[];
           messages: ClientMessageItem[];
-          isExpired?: boolean;
-          expiredAlert?: ClientExpiredAlert | null;
-          serviceAccess?: ClientServiceAccess;
         }>
       >('/messages');
       setMessageCards(Array.isArray(res?.data?.cards) ? res.data.cards : []);
       setMessagesList(Array.isArray(res?.data?.messages) ? res.data.messages : []);
-      setIsExpired(Boolean(res?.data?.isExpired));
-      setExpiredAlert(res?.data?.expiredAlert ?? null);
-      setServiceAccess(res?.data?.serviceAccess ?? null);
     } catch {
       // Ignore
     } finally {
@@ -521,12 +507,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
         setDashboardData(res.data);
         if (res.data.kyc) {
           setKycProfile(res.data.kyc);
-        }
-        if (res.data.isExpired !== undefined) {
-          setIsExpired(Boolean(res.data.isExpired));
-        }
-        if (res.data.expiredAlert !== undefined) {
-          setExpiredAlert(res.data.expiredAlert ?? null);
         }
       }
     } catch {
@@ -570,8 +550,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
     void fetchKyc();
     if (currentTab === 'dashboard') void fetchDashboard();
     if (currentTab === 'messages' || currentTab === 'dashboard') void fetchMessages();
-    if (currentTab === 'invoices') void fetchClientInvoices();
-  }, [user, currentTab, fetchNotifications, fetchDashboard, fetchKyc, fetchMessages, fetchClientInvoices]);
+  }, [user, currentTab, fetchNotifications, fetchDashboard, fetchKyc, fetchMessages]);
 
   // Real-time Background Polling
   useEffect(() => {
@@ -687,7 +666,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
       Boolean(notif.data?.kyc_profile_id)
     ) {
       navigateTab('kyc');
-    } else if (target && ['dashboard', 'kyc', 'mitc', 'profile', 'messages', 'invoices'].includes(target)) {
+    } else if (target && ['dashboard', 'kyc', 'mitc', 'profile', 'messages'].includes(target)) {
       navigateTab(target as ClientTab);
     } else {
       navigateTab('dashboard');
@@ -810,7 +789,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
 
   return (
     <div
-      className={`upzet-dashboard client-portal-protected ${sidebarCollapsed ? 'sidebar-collapsed' : ''} ${darkMode ? 'dark-theme' : ''} ${isPrivacyProtected ? 'privacy-shield-active' : ''}`}
+      className={`upzet-dashboard client-portal-protected ${sidebarCollapsed ? 'sidebar-collapsed' : ''} ${isPrivacyProtected ? 'privacy-shield-active' : ''}`}
       style={{
         userSelect: 'none',
         WebkitUserSelect: 'none',
@@ -821,11 +800,11 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
       <aside className={`upzet-sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`}>
         {/* Brand Header */}
         <div className="upzet-sidebar-brand">
-          <div className="moneyvia-sidebar-brand-box">
+          <div className="worthmarketresearch-sidebar-brand-box">
             <img
               src={adminLogo || "/client-logo.png"}
-              alt="Moneyara Research"
-              className={`moneyvia-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
+              alt="Worth Market Research"
+              className={`worthmarketresearch-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
               onError={(e) => {
                 const target = e.currentTarget;
                 if (!target.dataset.fallback) {
@@ -879,7 +858,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               )}
             </button>
 
-            {/* 3. MITC (Commented out — handled inside KYC flow)
+            {/* 3. MITC */}
             <button
               type="button"
               className={`upzet-nav-item ${currentTab === 'mitc' ? 'active' : ''}`}
@@ -893,7 +872,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
                 </span>
               )}
             </button>
-            */}
 
             {/* 4. Messages */}
             <button
@@ -910,22 +888,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               )}
             </button>
 
-            {/* 5. Invoices */}
-            <button
-              type="button"
-              className={`upzet-nav-item ${currentTab === 'invoices' ? 'active' : ''}`}
-              onClick={() => navigateTab('invoices')}
-              title="Subscription Invoices"
-            >
-              <Receipt size={18} className="nav-icon" />
-              {!sidebarCollapsed && (
-                <span className="nav-title">
-                  <span>Invoices</span>
-                </span>
-              )}
-            </button>
-
-            {/* 6. Profile */}
+            {/* 5. Profile */}
             <button
               type="button"
               className={`upzet-nav-item ${currentTab === 'profile' ? 'active' : ''}`}
@@ -960,12 +923,12 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               }}
               aria-label="Toggle sidebar"
             >
-              <Menu size={20} />
+              <SkiperMenuIcon className="w-5 h-5" isOpen={mobileSidebarOpen} />
             </button>
             <div className="topbar-mobile-brand">
               <img
                 src={adminLogo || "/client-logo.png"}
-                alt="Moneyara"
+                alt="Worth Market Research"
                 className="topbar-mobile-logo"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -979,16 +942,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
           </div>
 
           <div className="topbar-right">
-            {/* Dark Mode Switcher */}
-            <button
-              type="button"
-              className="topbar-icon-btn"
-              onClick={toggleTheme}
-              title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
             {/* Fullscreen Toggle */}
             <button
               type="button"
@@ -1121,7 +1074,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               >
                 <span className="profile-avatar">{initials(user.name)}</span>
                 <span className="profile-name">{user.name || 'Client'}</span>
-                <ChevronDown size={14} className="profile-arrow" />
+                <ChevIcon size={14} isOpen={userDropdownOpen} className="profile-arrow" />
               </button>
 
               {userDropdownOpen && (
@@ -1189,7 +1142,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
                   )}
                   <hr />
                   <button type="button" className="dropdown-menu-item text-danger" onClick={handleLogout}>
-                    <LogOut size={15} />
+                    <LogoutIcon size={15} />
                     <span>Sign Out</span>
                   </button>
                 </div>
@@ -1212,8 +1165,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
                   ? 'Most Important Terms & Conditions (MITC)'
                   : currentTab === 'messages'
                   ? 'Messages & Announcements'
-                  : currentTab === 'invoices'
-                  ? 'Subscription Invoices'
                   : 'My Profile'}
               </h1>
               {currentTab === 'dashboard' && (
@@ -1221,14 +1172,9 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
                   Overview of your research messages and account activity.
                 </p>
               )}
-              {currentTab === 'invoices' && (
-                <p style={{ margin: '6px 0 0', fontSize: '13.5px', color: 'var(--text-muted, #64748b)' }}>
-                  Official GST tax invoices issued for your active advisory service subscriptions.
-                </p>
-              )}
             </div>
             <div className="breadcrumb-trail" style={{ fontSize: '13px', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span>Moneyara</span>
+              <span>Worth Market Research</span>
               <span>/</span>
               <span>Client Portal</span>
               <span>/</span>
@@ -1241,8 +1187,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
                   ? 'MITC'
                   : currentTab === 'messages'
                   ? 'Messages'
-                  : currentTab === 'invoices'
-                  ? 'Invoices'
                   : 'Profile'}
               </strong>
             </div>
@@ -1259,8 +1203,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               messageCards={messageCards}
               messagesList={messagesList}
               navigateTab={navigateTab}
-              isExpired={isExpired}
-              expiredAlert={expiredAlert}
             />
           )}
 
@@ -1279,7 +1221,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
             />
           )}
 
-          {/* TAB 3: MITC COMPLIANCE (Commented out — handled inside KYC flow)
+          {/* TAB 3: MITC COMPLIANCE */}
           {currentTab === 'mitc' && (
             <ClientMitcTab
               user={user}
@@ -1288,7 +1230,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               onNavigateKyc={() => navigateTab('kyc')}
             />
           )}
-          */}
 
           {/* TAB 4: MESSAGES & ADVISORY */}
           {currentTab === 'messages' && (
@@ -1300,18 +1241,10 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               messagesList={messagesList}
               setMessagesList={setMessagesList}
               navigateTab={navigateTab}
-              isExpired={isExpired}
-              expiredAlert={expiredAlert}
-              serviceAccess={serviceAccess}
             />
           )}
 
-          {/* TAB 5: INVOICES */}
-          {currentTab === 'invoices' && (
-            <ClientInvoicesTab user={user} />
-          )}
-
-          {/* TAB 6: PROFILE SETTINGS */}
+          {/* TAB 5: PROFILE SETTINGS */}
           {currentTab === 'profile' && (
             <ClientProfileTab
               user={user}
@@ -1465,7 +1398,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               <ShieldAlert size={13} />
               <span>Caution: Screenshot Disabled</span>
             </div>
-            <h3>Moneyara Protected Workspace</h3>
+            <h3>Protected Workspace</h3>
             <p>
               Content is shielded to protect confidential trading information and personal data. Screenshots and screen capture are strictly disabled on the Client Portal due to privacy and proprietary research security concerns.
             </p>

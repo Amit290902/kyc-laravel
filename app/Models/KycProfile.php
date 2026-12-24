@@ -48,6 +48,8 @@ class KycProfile extends Model
         'ip_address',
         'user_agent',
         'verification_status',
+        'progress_step',
+        'is_completed',
         'digio_request_id',
         'digio_customer_identifier',
         'digio_access_token',
@@ -83,6 +85,8 @@ class KycProfile extends Model
         'declaration_accepted_at' => 'datetime',
         'is_pep' => 'boolean',
         'declaration_accepted' => 'boolean',
+        'progress_step' => 'integer',
+        'is_completed' => 'boolean',
     ];
 
     protected $appends = [

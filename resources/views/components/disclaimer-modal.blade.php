@@ -243,7 +243,7 @@
 
 <script>
 (function () {
-    const STORAGE_KEY = 'moneyara_site_disclaimer_accepted';
+    const STORAGE_KEY = 'worthmarket_site_disclaimer_accepted';
     const backdrop = document.getElementById('siteDisclaimerBackdrop');
     if (!backdrop) return;
 

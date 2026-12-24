@@ -9,7 +9,7 @@ interface PanelLoaderProps {
 
 export default function PanelLoader({
   message = 'Loading…',
-  brandTitle = 'Moneyara Research',
+  brandTitle = 'Worth Market Research',
 }: PanelLoaderProps) {
   return (
     <main className="panel-loader-wrapper" role="status" aria-live="polite">

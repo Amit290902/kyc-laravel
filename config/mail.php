@@ -110,8 +110,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'noreply@moneyararesearch.in'),
-        'name' => env('MAIL_FROM_NAME', 'Moneyara Research'),
+        'address' => env('MAIL_FROM_ADDRESS', 'noreply@worthmarketresearch.in'),
+        'name' => env('MAIL_FROM_NAME', 'Worth Market Research'),
     ],
 
 ];

@@ -450,7 +450,7 @@ class SiteDataService
                 'id' => 'disclosure',
                 'title' => 'Disclosure',
                 'paragraphs' => [
-                    'Moneyara Research provides research and market information in accordance with the applicable regulatory framework. Research views may change when market conditions, company information, or risk factors change.',
+                    'Worth Market Research provides research and market information in accordance with the applicable regulatory framework. Research views may change when market conditions, company information, or risk factors change.',
                     'The company, its research personnel, or associated persons may have interests in securities discussed in research material where permitted by law. Any material conflict of interest applicable to a recommendation will be disclosed with the relevant report.',
                 ],
             ],
@@ -466,7 +466,7 @@ class SiteDataService
                 'id' => 'grievance-redressal',
                 'title' => 'Grievance Redressal',
                 'paragraphs' => [
-                    'Raise your concern first with our support desk at support@moneyara.com. If the matter remains unresolved, write to the Compliance Officer at compliance@moneyara.com with your Client ID, contact details, supporting documents, and a clear description of the issue.',
+                    'Raise your concern first with our support desk at support@worthmarket.com. If the matter remains unresolved, write to the Compliance Officer at compliance@worthmarket.com with your Client ID, contact details, supporting documents, and a clear description of the issue.',
                     'We aim to acknowledge complaints promptly and provide a reasoned response within the timeframe prescribed by applicable regulations. Investors may use the appropriate SEBI grievance platform when an eligible complaint is not resolved satisfactorily.',
                 ],
             ],
@@ -484,7 +484,7 @@ class SiteDataService
                 'paragraphs' => [
                     'We may collect identity, contact, KYC, transaction-reference, device, and service-usage information required to onboard clients, provide research services, maintain security, meet legal obligations, and respond to support requests.',
                     'Information is used only for legitimate business, compliance, security, and service-delivery purposes. It may be shared with authorized service providers or regulatory authorities when required, subject to appropriate safeguards. We do not sell personal information.',
-                    'Reasonable technical and organizational safeguards are used to protect data. Clients may contact support@moneyara.com to request access, correction, or assistance regarding their personal information, subject to legal retention requirements.',
+                    'Reasonable technical and organizational safeguards are used to protect data. Clients may contact support@worthmarket.com to request access, correction, or assistance regarding their personal information, subject to legal retention requirements.',
                 ],
             ],
             'refund-policy' => [
@@ -507,7 +507,7 @@ class SiteDataService
                 'id' => 'terms-and-conditions',
                 'title' => 'Terms & Conditions',
                 'paragraphs' => [
-                    'By accessing or using the services provided by Moneyara Research, you agree to be bound by these Terms and Conditions, our Privacy Policy, and any regulatory disclaimers issued under SEBI guidelines.',
+                    'By accessing or using the services provided by Worth Market Research, you agree to be bound by these Terms and Conditions, our Privacy Policy, and any regulatory disclaimers issued under SEBI guidelines.',
                     'Our research services are strictly advisory and informational. All investment and trading decisions are made solely at your own discretion and risk. Client access to research portals and materials is personal, non-transferable, and subject to compliance with KYC and regulatory standards.',
                 ],
             ],
@@ -608,9 +608,9 @@ class SiteDataService
             'stats_clients' => '5,000+',
             'stats_accuracy' => '100%',
             'stats_compliance' => 'SEBI',
-            'about_band_eyebrow' => 'ABOUT MONEYARA RESEARCH',
+            'about_band_eyebrow' => 'ABOUT WORTH MARKET RESEARCH',
             'about_band_title' => "Driven by Research.\nBuilt on Trust.",
-            'about_band_description' => 'Moneyara Research was founded with an unyielding commitment — to make institutional-grade research accessible, actionable, and transparent for disciplined market participants.',
+            'about_band_description' => 'Worth Market Research was founded with an unyielding commitment — to make institutional-grade research accessible, actionable, and transparent for disciplined market participants.',
             'about_band_banner_text' => "Better\nResearch.\nBigger\nOpportunities.",
             'insights_eyebrow' => 'RESEARCH & INSIGHTS',
             'insights_title' => "Knowledge for\na Better Tomorrow",
@@ -656,12 +656,12 @@ class SiteDataService
             $raw = \App\Models\Setting::all()->pluck('value', 'key')->toArray();
 
             $aliases = [
-                'site_name' => $raw['site_name'] ?? 'Moneyara Research',
+                'site_name' => $raw['site_name'] ?? 'Worth Market Research',
                 'site_tagline' => $raw['company_tagline'] ?? ($raw['site_tagline'] ?? 'SEBI-Registered Market Intelligence'),
                 'company_tagline' => $raw['company_tagline'] ?? ($raw['site_tagline'] ?? 'SEBI-Registered Market Intelligence'),
-                'contact_email' => $raw['company_email'] ?? ($raw['contact_email'] ?? 'support@moneyara.com'),
-                'company_email' => $raw['company_email'] ?? ($raw['contact_email'] ?? 'support@moneyara.com'),
-                'compliance_officer_email' => $raw['compliance_officer_email'] ?? ($raw['company_email'] ?? 'compliance@moneyara.com'),
+                'contact_email' => $raw['company_email'] ?? ($raw['contact_email'] ?? 'support@worthmarket.com'),
+                'company_email' => $raw['company_email'] ?? ($raw['contact_email'] ?? 'support@worthmarket.com'),
+                'compliance_officer_email' => $raw['compliance_officer_email'] ?? ($raw['company_email'] ?? 'compliance@worthmarket.com'),
                 'contact_phone' => $raw['company_phone'] ?? ($raw['contact_phone'] ?? '+91 1234567890'),
                 'company_phone' => $raw['company_phone'] ?? ($raw['contact_phone'] ?? '+91 1234567890'),
                 'office_address' => $raw['company_address'] ?? ($raw['office_address'] ?? 'Seoni, Madhya Pradesh, 480661, India'),
@@ -670,22 +670,22 @@ class SiteDataService
                 'sebi_registration_no' => $raw['sebi_reg_number'] ?? ($raw['sebi_registration_no'] ?? ($raw['sebi_reg_no'] ?? 'INH000030700')),
                 'bse_enlistment_number' => $raw['bse_enlistment_number'] ?? ($raw['bse_enlistment_no'] ?? '7575'),
                 'bse_enlistment_no' => $raw['bse_enlistment_number'] ?? ($raw['bse_enlistment_no'] ?? '7575'),
-                'copyright_text' => $raw['copyright_text'] ?? ('© ' . date('Y') . ' ' . ($raw['site_name'] ?? 'Moneyara Research') . '. All rights reserved.'),
+                'copyright_text' => $raw['copyright_text'] ?? ('© ' . date('Y') . ' ' . ($raw['site_name'] ?? 'Worth Market Research') . '. All rights reserved.'),
                 'site_logo' => $raw['site_logo'] ?? null,
                 'admin_logo' => $raw['admin_logo'] ?? null,
                 'site_favicon' => $raw['site_favicon'] ?? ($raw['favicon'] ?? null),
                 'site_loader' => $raw['site_loader'] ?? null,
                 'payment_bank_name' => $raw['payment_bank_name'] ?? 'M Small Finance Bank',
-                'payment_account_name' => $raw['payment_account_name'] ?? ($raw['site_name'] ?? 'Moneyara Research Services'),
+                'payment_account_name' => $raw['payment_account_name'] ?? ($raw['site_name'] ?? 'Worth Market Research Services'),
                 'payment_account_number' => $raw['payment_account_number'] ?? '1234567890',
                 'payment_ifsc' => $raw['payment_ifsc'] ?? 'SBI000000',
                 'payment_swift_code' => $raw['payment_swift_code'] ?? 'ABCDIIII',
                 'payment_account_type' => $raw['payment_account_type'] ?? 'Current Account',
                 'payment_branch' => $raw['payment_branch'] ?? '',
                 'payment_upi_id' => $raw['payment_upi_id'] ?? 'money@marketservice',
-                'payment_upi_name' => $raw['payment_upi_name'] ?? ($raw['site_name'] ?? 'Moneyara Research Services'),
+                'payment_upi_name' => $raw['payment_upi_name'] ?? ($raw['site_name'] ?? 'Worth Market Research Services'),
                 'payment_qr' => $raw['payment_qr'] ?? null,
-                'payment_note' => $raw['payment_note'] ?? 'Choose your preferred payment method to activate your Moneyara Research services instantly via encrypted gateway.',
+                'payment_note' => $raw['payment_note'] ?? 'Choose your preferred payment method to activate your Worth Market Research services instantly via encrypted gateway.',
                 'site_disclaimer_content' => !empty($raw['site_disclaimer_content'])
                     ? $raw['site_disclaimer_content']
                     : $this->getDefaultDisclaimerContent(),
@@ -705,13 +705,13 @@ class SiteDataService
         return <<<'TEXT'
 "Investment in securities market are subject to market risks. Read all the related documents carefully before investing."
 Registration granted by SEBI, membership of BASL and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
-KINDLY NOTE Moneyara Research DO NOT PROVIDE ANY PROFIT SHARING SERVICES, GUARANTEED SERVICE AND SERVICES WHICH ARE NOT MENTIONED IN OUR WEBSITE, IF ANY PERSON TRY TO SELL SUCH TYPE OF PRODUCT KINDLY CALL ON +91 1234567890
+KINDLY NOTE Worth Market Research DO NOT PROVIDE ANY PROFIT SHARING SERVICES, GUARANTEED SERVICE AND SERVICES WHICH ARE NOT MENTIONED IN OUR WEBSITE, IF ANY PERSON TRY TO SELL SUCH TYPE OF PRODUCT KINDLY CALL ON +91 1234567890
 
-स्टॉक और कमोडिटी मार्केट में निवेश / ट्रेडिंग बाजार के जोखिम के अधीन हैं कृपया ध्यान दें ! Moneyara Research ऐसी कोई सर्विस उपलब्ध नहीं कराती हैं जो हमारी वेबसाइट पर उपलब्ध नहीं हैं जैसे -, गारंटी प्रॉफिट सर्विस, प्रॉफिट और लॉस शेयरिंग सर्विस, पोर्टफोलियो मैनेजमेंट सर्विस अथवा डीमैट ट्रेडिंग सर्विस, यदि कोई व्यक्ति ऐसी कोई सर्विस आपको उपलब्ध कराने का वादा करता हैं हैं तो आप हमें हमारे आधिकारिक नंबर पर कॉल करें अथवा आप हमें support@moneyara.com ईमेल आईडी पर मेल करके इस बारे में जानकारी दे सकते है
+स्टॉक और कमोडिटी मार्केट में निवेश / ट्रेडिंग बाजार के जोखिम के अधीन हैं कृपया ध्यान दें ! Worth Market Research ऐसी कोई सर्विस उपलब्ध नहीं कराती हैं जो हमारी वेबसाइट पर उपलब्ध नहीं हैं जैसे -, गारंटी प्रॉफिट सर्विस, प्रॉफिट और लॉस शेयरिंग सर्विस, पोर्टफोलियो मैनेजमेंट सर्विस अथवा डीमैट ट्रेडिंग सर्विस, यदि कोई व्यक्ति ऐसी कोई सर्विस आपको उपलब्ध कराने का वादा करता हैं हैं तो आप हमें हमारे आधिकारिक नंबर पर कॉल करें अथवा आप हमें support@worthmarket.com ईमेल आईडी पर मेल करके इस बारे में जानकारी दे सकते है
 
-Note* If you subscribed any services with us, it means you took it from your wish, we are not force you to do the same and also you read all term and condition & disclaimers of Moneyara Research and agree as well. नोट *यदि आपने हमारे साथ किसी भी सेवा की सदस्यता ली है, तो इसका मतलब है कि आपने इसे अपनी इच्छा से लिया है, हम आपको ऐसा करने के लिए बाध्य नहीं कर रहे हैं और साथ ही आप Moneyara Research के सभी टर्म एंड कंडीशन और अस्वीकरणों को पढ़ते हैं और साथ ही सहमत हैं।
+Note* If you subscribed any services with us, it means you took it from your wish, we are not force you to do the same and also you read all term and condition & disclaimers of Worth Market Research and agree as well. नोट *यदि आपने हमारे साथ किसी भी सेवा की सदस्यता ली है, तो इसका मतलब है कि आपने इसे अपनी इच्छा से लिया है, हम आपको ऐसा करने के लिए बाध्य नहीं कर रहे हैं और साथ ही आप Worth Market Research के सभी टर्म एंड कंडीशन और अस्वीकरणों को पढ़ते हैं और साथ ही सहमत हैं।
 
-Note - Our registered communication details are available on our official website and Email Id is support@moneyara.com please do not entertain any unauthorized number or email id even if they try to represent as Moneyara Research.
+Note - Our registered communication details are available on our official website and Email Id is support@worthmarket.com please do not entertain any unauthorized number or email id even if they try to represent as Worth Market Research.
 TEXT;
     }
 

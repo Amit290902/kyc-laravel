@@ -50,10 +50,10 @@ export default function ApiDocumentationView({
     client_assign: 'curl',
   });
 
-  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://moneyararesearch.in';
+  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://worthmarketresearch.in';
   const secureKey = apiDocs?.secure_key || 'YOUR_SECURE_API_KEY_HERE';
   const companyId = apiDocs?.company_id || 'MR_0001';
-  const companyName = apiDocs?.company_name || 'Moneyara Research';
+  const companyName = apiDocs?.company_name || 'Worth Market Research';
 
   const copyToClipboard = (text: string, keyName: string) => {
     void navigator.clipboard.writeText(text);
@@ -97,7 +97,7 @@ export default function ApiDocumentationView({
 
   const sendError = `{
   "success": false,
-  "message": "The mobile (comma-separated mobile numbers) or service_id field is required. Messages can only be sent to clients with active, non-expired services.",
+  "message": "The mobile (comma-separated mobile numbers) field is required.",
   "errors": {
     "mobile": [
       "The mobile field (comma-separated numbers or array) is required."
@@ -117,7 +117,7 @@ export default function ApiDocumentationView({
       "company_id": "${companyId}",
       "company_name": "${companyName}",
       "admin_name": "${apiDocs?.admin_name ?? admin?.name ?? 'Admin Desk'}",
-      "admin_email": "${apiDocs?.admin_email ?? admin?.email ?? 'desk@moneyararesearch.in'}",
+      "admin_email": "${apiDocs?.admin_email ?? admin?.email ?? 'desk@worthmarketresearch.in'}",
       "secure_key": "${showKey ? secureKey : '••••••••••••••••••••••••••••••••'}",
       "total_active_clients": ${apiDocs?.total_active_clients ?? 0},
       "total_broadcasts": ${apiDocs?.total_broadcasts ?? 0},
@@ -177,7 +177,8 @@ export default function ApiDocumentationView({
   ]
 }`;
 
-  const getMessagesCurl = `curl -X GET "${baseUrl}/api/v1/get-messages?sos=SOS_SAMPLE_CLIENT_KEY" \\
+  const getMessagesCurl = `curl -X GET "${baseUrl}/api/v1/get-messages?client_id=12&page=1&per_page=25" \\
+  -H "Authorization: Bearer ${secureKey}" \\
   -H "Accept: application/json"`;
 
   const getMessagesResponse = `{
@@ -203,7 +204,7 @@ export default function ApiDocumentationView({
         "group_id": "8f3b2a19-c7d4-4e2b-a019-246e7f8d9a01",
         "subject": "Intraday Alert: Nifty Breakout",
         "message": "Buy NIFTY 25000 CE above 145, SL 120, Target 180/210...",
-        "sender": "Moneyara Research Desk",
+        "sender": "Worth Market Research Desk",
         "status": "delivered",
         "is_read": false,
         "sent_at": "2026-10-14T14:45:00.000000Z",
@@ -303,7 +304,7 @@ export default function ApiDocumentationView({
         <div className="api-docs-header-right">
           <div className="api-telemetry-badge">
             <Globe size={16} style={{ color: 'var(--primary-teal)' }} />
-            <span>Base Domain: <strong>{typeof window !== 'undefined' ? window.location.hostname : 'moneyararesearch.in'}</strong></span>
+            <span>Base Domain: <strong>{typeof window !== 'undefined' ? window.location.hostname : 'worthmarketresearch.in'}</strong></span>
           </div>
         </div>
       </div>
@@ -480,20 +481,14 @@ export default function ApiDocumentationView({
               <tr>
                 <td><code>mobile</code></td>
                 <td><span className="api-type-tag">string | array</span></td>
-                <td><span className="api-req-tag required">Required*</span></td>
-                <td>Comma-separated mobile numbers string e.g. <code>&quot;9876543210,9123456789&quot;</code> or array (supports 1 to 1,00,000+ numbers). Only active clients with a non-expired service receive the message.</td>
-              </tr>
-              <tr>
-                <td><code>service_id</code></td>
-                <td><span className="api-type-tag">integer</span></td>
-                <td><span className="api-req-tag optional">Optional</span></td>
-                <td>Optional Service ID to further filter active non-expired subscribers (or use alone without <code>mobile</code> to target all active subscribers of that service).</td>
+                <td><span className="api-req-tag required">Required</span></td>
+                <td>Comma-separated mobile numbers string e.g. <code>&quot;9876543210,9123456789&quot;</code> or array. Saves message directly for matching existing clients.</td>
               </tr>
               <tr>
                 <td><code>subject</code></td>
                 <td><span className="api-type-tag">string</span></td>
                 <td><span className="api-req-tag optional">Optional</span></td>
-                <td>Headline / notification title (auto-generated from Service Name or message if omitted).</td>
+                <td>Headline / notification title (auto-generated from message if omitted).</td>
               </tr>
               <tr>
                 <td><code>message</code></td>
@@ -506,193 +501,15 @@ export default function ApiDocumentationView({
         </div>
       </div>
 
-      {/* ENDPOINT 2: COMPANY DETAILS */}
-      <div className="api-section-card">
-        <div className="api-card-header">
-          <span className="api-method-badge get">GET</span>
-          <div className="api-endpoint-path">/api/v1/company-details</div>
-          <span className="api-endpoint-tag">Telemetry & Stats</span>
-        </div>
-        <p className="api-card-caption">
-          Fetch verified company credentials, active client telemetry, aggregate reach and token health.
-        </p>
-
-        <div className="api-code-card">
-          <div className="api-code-header">
-            <div className="api-code-tabs">
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.company === 'curl' ? 'active' : ''}`}
-                onClick={() => setCardTab('company', 'curl')}
-              >
-                <Terminal size={14} /> cURL
-              </button>
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.company === 'response' ? 'active' : ''}`}
-                onClick={() => setCardTab('company', 'response')}
-              >
-                <CheckCircle2 size={14} style={{ color: '#10b981' }} /> 200 OK Response
-              </button>
-            </div>
-            <button
-              type="button"
-              className="api-copy-code-btn"
-              onClick={() => {
-                const text = activeTabs.company === 'curl' ? companyCurl : companyResponse;
-                copyToClipboard(text, 'code_company');
-              }}
-            >
-              {copiedKey === 'code_company' ? <Check size={14} style={{ color: '#10b981' }} /> : <Copy size={14} />}
-              {copiedKey === 'code_company' ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-
-          <pre className="api-code-block">
-            <code>{activeTabs.company === 'curl' ? companyCurl : companyResponse}</code>
-          </pre>
-        </div>
-      </div>
-
-      {/* ENDPOINT 3: GET BROADCAST MESSAGES */}
-      <div className="api-section-card">
-        <div className="api-card-header">
-          <span className="api-method-badge get">GET</span>
-          <div className="api-endpoint-path">/api/v1/messages</div>
-          <span className="api-endpoint-tag">History & Read Audit</span>
-        </div>
-        <p className="api-card-caption">
-          Retrieve paginated broadcast audit logs, read receipts, delivery stats and audience breakdowns.
-        </p>
-
-        <div className="api-code-card">
-          <div className="api-code-header">
-            <div className="api-code-tabs">
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.messages === 'curl' ? 'active' : ''}`}
-                onClick={() => setCardTab('messages', 'curl')}
-              >
-                <Terminal size={14} /> cURL
-              </button>
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.messages === 'response' ? 'active' : ''}`}
-                onClick={() => setCardTab('messages', 'response')}
-              >
-                <CheckCircle2 size={14} style={{ color: '#10b981' }} /> 200 OK Response
-              </button>
-            </div>
-            <button
-              type="button"
-              className="api-copy-code-btn"
-              onClick={() => {
-                const text = activeTabs.messages === 'curl' ? messagesCurl : messagesResponse;
-                copyToClipboard(text, 'code_messages');
-              }}
-            >
-              {copiedKey === 'code_messages' ? <Check size={14} style={{ color: '#10b981' }} /> : <Copy size={14} />}
-              {copiedKey === 'code_messages' ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-
-          <pre className="api-code-block">
-            <code>{activeTabs.messages === 'curl' ? messagesCurl : messagesResponse}</code>
-          </pre>
-        </div>
-
-        <div className="api-params-wrap">
-          <h4 className="api-params-title">Query Parameters (URL)</h4>
-          <table className="api-params-table">
-            <thead>
-              <tr>
-                <th>Param</th>
-                <th>Type</th>
-                <th>Default</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>page</code></td>
-                <td><span className="api-type-tag">integer</span></td>
-                <td>1</td>
-                <td>Page number for pagination.</td>
-              </tr>
-              <tr>
-                <td><code>per_page</code></td>
-                <td><span className="api-type-tag">integer</span></td>
-                <td>15</td>
-                <td>Number of results per page (5–100).</td>
-              </tr>
-              <tr>
-                <td><code>search</code></td>
-                <td><span className="api-type-tag">string</span></td>
-                <td>empty</td>
-                <td>Filter by subject or message content.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* ENDPOINT 4: GET RECIPIENTS */}
-      <div className="api-section-card">
-        <div className="api-card-header">
-          <span className="api-method-badge get">GET</span>
-          <div className="api-endpoint-path">/api/v1/recipients</div>
-          <span className="api-endpoint-tag">Client Directory</span>
-        </div>
-        <p className="api-card-caption">
-          Fetch the directory of verified active clients with IDs and UUIDs for targeting specific accounts in CRM workflows.
-        </p>
-
-        <div className="api-code-card">
-          <div className="api-code-header">
-            <div className="api-code-tabs">
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.recipients === 'curl' ? 'active' : ''}`}
-                onClick={() => setCardTab('recipients', 'curl')}
-              >
-                <Terminal size={14} /> cURL
-              </button>
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.recipients === 'response' ? 'active' : ''}`}
-                onClick={() => setCardTab('recipients', 'response')}
-              >
-                <CheckCircle2 size={14} style={{ color: '#10b981' }} /> 200 OK Response
-              </button>
-            </div>
-            <button
-              type="button"
-              className="api-copy-code-btn"
-              onClick={() => {
-                const text = activeTabs.recipients === 'curl' ? recipientsCurl : recipientsResponse;
-                copyToClipboard(text, 'code_recipients');
-              }}
-            >
-              {copiedKey === 'code_recipients' ? <Check size={14} style={{ color: '#10b981' }} /> : <Copy size={14} />}
-              {copiedKey === 'code_recipients' ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-
-          <pre className="api-code-block">
-            <code>{activeTabs.recipients === 'curl' ? recipientsCurl : recipientsResponse}</code>
-          </pre>
-        </div>
-      </div>
-
-      {/* ENDPOINT 5: GET MESSAGES VIA SOS KEY */}
+      {/* ENDPOINT 2: GET MESSAGES (WITH OPTIONAL CLIENT_ID & PAGINATION) */}
       <div className="api-section-card">
         <div className="api-card-header">
           <span className="api-method-badge get">GET</span>
           <div className="api-endpoint-path">/api/v1/get-messages</div>
-          <span className="api-endpoint-tag">Client Messages by SOS</span>
+          <span className="api-endpoint-tag">Get Messages (Paginated)</span>
         </div>
         <p className="api-card-caption">
-          Direct endpoint for client mobile apps and external bots to retrieve messages using the client&apos;s unique SOS key or phone number.
+          Retrieve paginated messages. Pass <code>client_id</code> to fetch messages for a specific client, or omit it to fetch all messages.
         </p>
 
         <div className="api-code-card">
@@ -730,76 +547,9 @@ export default function ApiDocumentationView({
             <code>{activeTabs.get_messages === 'curl' ? getMessagesCurl : getMessagesResponse}</code>
           </pre>
         </div>
-      </div>
 
-      {/* ENDPOINT 6: UNIFIED CLIENT CREATE & ASSIGN SERVICE */}
-      <div className="api-section-card">
-        <div className="api-card-header">
-          <span className="api-method-badge post">POST</span>
-          <div className="api-endpoint-path">/api/v1/client-assign-service</div>
-          <span className="api-endpoint-tag">Create Client &amp; Assign Service</span>
-        </div>
-        <p className="api-card-caption">
-          Unified external CRM endpoint to create a new client account and assign an advisory service (with start date, end date, and auto-generated invoice) in a single authenticated request.
-        </p>
-
-        <div className="api-code-card">
-          <div className="api-code-header">
-            <div className="api-code-tabs">
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.client_assign === 'curl' ? 'active' : ''}`}
-                onClick={() => setCardTab('client_assign', 'curl')}
-              >
-                <Terminal size={14} /> cURL
-              </button>
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.client_assign === 'response' ? 'active' : ''}`}
-                onClick={() => setCardTab('client_assign', 'response')}
-              >
-                <CheckCircle2 size={14} style={{ color: '#10b981' }} /> 201 Created Response
-              </button>
-              <button
-                type="button"
-                className={`api-code-tab ${activeTabs.client_assign === 'error' ? 'active' : ''}`}
-                onClick={() => setCardTab('client_assign', 'error')}
-              >
-                <AlertTriangle size={14} style={{ color: '#f59e0b' }} /> 422 Validation Error
-              </button>
-            </div>
-            <button
-              type="button"
-              className="api-copy-code-btn"
-              onClick={() => {
-                const text =
-                  activeTabs.client_assign === 'curl'
-                    ? clientAssignCurl
-                    : activeTabs.client_assign === 'response'
-                      ? clientAssignResponse
-                      : clientAssignError;
-                copyToClipboard(text, 'code_client_assign');
-              }}
-            >
-              {copiedKey === 'code_client_assign' ? <Check size={14} style={{ color: '#10b981' }} /> : <Copy size={14} />}
-              {copiedKey === 'code_client_assign' ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-
-          <pre className="api-code-block">
-            <code>
-              {activeTabs.client_assign === 'curl'
-                ? clientAssignCurl
-                : activeTabs.client_assign === 'response'
-                  ? clientAssignResponse
-                  : clientAssignError}
-            </code>
-          </pre>
-        </div>
-
-        {/* Parameter Specification Table */}
         <div className="api-params-wrap">
-          <h4 className="api-params-title">Request Body Parameters (JSON)</h4>
+          <h4 className="api-params-title">Query Parameters</h4>
           <table className="api-params-table">
             <thead>
               <tr>
@@ -811,64 +561,22 @@ export default function ApiDocumentationView({
             </thead>
             <tbody>
               <tr>
-                <td><code>name</code></td>
-                <td><span className="api-type-tag">string</span></td>
-                <td><span className="api-req-tag required">Required</span></td>
-                <td>Client&apos;s full name (max 120 chars).</td>
-              </tr>
-              <tr>
-                <td><code>email</code></td>
-                <td><span className="api-type-tag">string</span></td>
-                <td><span className="api-req-tag required">Required</span></td>
-                <td>Unique client email address.</td>
-              </tr>
-              <tr>
-                <td><code>phone</code></td>
-                <td><span className="api-type-tag">string</span></td>
-                <td><span className="api-req-tag optional">Optional</span></td>
-                <td>Client mobile number (max 20 chars).</td>
-              </tr>
-              <tr>
-                <td><code>password</code></td>
-                <td><span className="api-type-tag">string</span></td>
-                <td><span className="api-req-tag optional">Optional</span></td>
-                <td>Client portal password (min 6 chars). Auto-generates an 8-digit password if omitted.</td>
-              </tr>
-              <tr>
-                <td><code>service_name</code></td>
-                <td><span className="api-type-tag">string</span></td>
-                <td><span className="api-req-tag required">Required*</span></td>
-                <td>Exact or matching name of the service to assign (required if <code>service_id</code> is omitted).</td>
-              </tr>
-              <tr>
-                <td><code>service_id</code></td>
+                <td><code>client_id</code></td>
                 <td><span className="api-type-tag">integer</span></td>
                 <td><span className="api-req-tag optional">Optional</span></td>
-                <td>Numeric ID of the service from <code>GET /api/v1/services</code> (alternative to <code>service_name</code>).</td>
+                <td>Filter messages for a specific client ID. Omit to return all messages.</td>
               </tr>
               <tr>
-                <td><code>start_date</code></td>
-                <td><span className="api-type-tag">date</span></td>
-                <td><span className="api-req-tag required">Required</span></td>
-                <td>Service activation date in <code>YYYY-MM-DD</code> format.</td>
-              </tr>
-              <tr>
-                <td><code>end_date</code></td>
-                <td><span className="api-type-tag">date</span></td>
-                <td><span className="api-req-tag required">Required</span></td>
-                <td>Service expiry date in <code>YYYY-MM-DD</code> format (must be on or after <code>start_date</code>).</td>
-              </tr>
-              <tr>
-                <td><code>status</code></td>
-                <td><span className="api-type-tag">string</span></td>
+                <td><code>page</code></td>
+                <td><span className="api-type-tag">integer</span></td>
                 <td><span className="api-req-tag optional">Optional</span></td>
-                <td>Client account status: <code>active</code> (default), <code>inactive</code>, or <code>blocked</code>.</td>
+                <td>Page number (default: <code>1</code>).</td>
               </tr>
               <tr>
-                <td><code>notes</code></td>
-                <td><span className="api-type-tag">string</span></td>
+                <td><code>per_page</code></td>
+                <td><span className="api-type-tag">integer</span></td>
                 <td><span className="api-req-tag optional">Optional</span></td>
-                <td>Optional assignment or CRM onboarding remarks.</td>
+                <td>Items per page (1–100, default: <code>25</code>).</td>
               </tr>
             </tbody>
           </table>

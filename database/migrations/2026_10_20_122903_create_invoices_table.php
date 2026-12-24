@@ -11,10 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('invoices', function (Blueprint $table) {
-            $table->id();
-            $table->uuid('uuid')->unique();
-            $table->string('invoice_number', 60)->unique()->index();
+        if (! Schema::hasTable('invoices')) {
+            Schema::create('invoices', function (Blueprint $table) {
+                $table->id();
+                $table->uuid('uuid')->unique();
+                $table->string('invoice_number', 60)->unique();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('service_id')->nullable()->constrained('services')->nullOnDelete();
             $table->foreignId('service_pricing_id')->nullable()->constrained('service_pricings')->nullOnDelete();
@@ -38,8 +39,9 @@ return new class extends Migration
             $table->foreignId('created_by_admin_id')->nullable()->constrained('admins')->nullOnDelete();
             $table->string('pdf_file_path', 255)->nullable();
             $table->text('notes')->nullable();
-            $table->timestamps();
-        });
+                $table->timestamps();
+            });
+        }
     }
 
     /**

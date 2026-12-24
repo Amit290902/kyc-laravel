@@ -45,7 +45,7 @@ interface BrandingImageState {
 
 const DEFAULT_MITC_AGREEMENT = `MOST IMPORTANT TERMS AND CONDITIONS (MITC) AGREEMENT
 
-This Most Important Terms and Conditions (MITC) Agreement is entered into on {agreement_date} between Moneyara Research (SEBI Registered Research Analyst, Registration No: INH000012345) and the Client whose statutory particulars are set forth below:
+This Most Important Terms and Conditions (MITC) Agreement is entered into on {agreement_date} between Worth Market Research (SEBI Registered Research Analyst, Registration No: INH000012345) and the Client whose statutory particulars are set forth below:
 
 =========================================================
 1. CLIENT STATUTORY PARTICULARS:
@@ -61,12 +61,12 @@ This Most Important Terms and Conditions (MITC) Agreement is entered into on {ag
 =========================================================
 2. STATUTORY NATURE OF RESEARCH ADVISORY SERVICES:
 =========================================================
-Moneyara Research provides independent research recommendations in equity cash and derivative segments in strict compliance with the SEBI (Research Analysts) Regulations, 2014. Moneyara Research does NOT offer any portfolio management services (PMS), trade execution, fund management, or guaranteed returns schemes.
+Worth Market Research provides independent research recommendations in equity cash and derivative segments in strict compliance with the SEBI (Research Analysts) Regulations, 2014. Worth Market Research does NOT offer any portfolio management services (PMS), trade execution, fund management, or guaranteed returns schemes.
 
 =========================================================
 3. NON-DISCRETIONARY EXECUTION POLICY:
 =========================================================
-All investment decisions and trade executions are strictly at the sole discretion and independent judgement of the client. Moneyara Research and its team do not manage client trading accounts, passwords, demat credentials, or funds under any circumstances.
+All investment decisions and trade executions are strictly at the sole discretion and independent judgement of the client. Worth Market Research and its team do not manage client trading accounts, passwords, demat credentials, or funds under any circumstances.
 
 =========================================================
 4. RISK DISCLOSURE & MARKET VOLATILITY:
@@ -76,7 +76,7 @@ Securities investments and derivative trading are subject to market risks, inclu
 =========================================================
 5. GRIEVANCE REDRESSAL MECHANISM:
 =========================================================
-In case of any query, dispute, or complaint, the client may write directly to our compliance desk at compliance@moneyara.com or lodge grievances on the SEBI SCORES portal at scores.gov.in.
+In case of any query, dispute, or complaint, the client may write directly to our compliance desk at compliance@worthmarket.com or lodge grievances on the SEBI SCORES portal at scores.gov.in.
 
 =========================================================
 6. CLIENT STATUTORY DECLARATION & CONSENT:
@@ -102,15 +102,15 @@ const MITC_DYNAMIC_VARIABLES = [
 
 const DEFAULT_DISCLAIMER_CONTENT = `"Investment in securities market are subject to market risks. Read all the related documents carefully before investing."
 Registration granted by SEBI, membership of BASL and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
-KINDLY NOTE Moneyara Research DO NOT PROVIDE ANY PROFIT SHARING SERVICES, GUARANTEED SERVICE AND SERVICES WHICH ARE NOT MENTIONED IN OUR WEBSITE, IF ANY PERSON TRY TO SELL SUCH TYPE OF PRODUCT KINDLY CALL ON +91 1234567890
+KINDLY NOTE Worth Market Research DO NOT PROVIDE ANY PROFIT SHARING SERVICES, GUARANTEED SERVICE AND SERVICES WHICH ARE NOT MENTIONED IN OUR WEBSITE, IF ANY PERSON TRY TO SELL SUCH TYPE OF PRODUCT KINDLY CALL ON +91 1234567890
 
-स्टॉक और कमोडिटी मार्केट में निवेश / ट्रेडिंग बाजार के जोखिम के अधीन हैं कृपया ध्यान दें ! Moneyara Research ऐसी कोई सर्विस उपलब्ध नहीं कराती हैं जो हमारी वेबसाइट पर उपलब्ध नहीं हैं जैसे -, गारंटी प्रॉफिट सर्विस, प्रॉफिट और लॉस शेयरिंग सर्विस, पोर्टफोलियो मैनेजमेंट सर्विस अथवा डीमैट ट्रेडिंग सर्विस, यदि कोई व्यक्ति ऐसी कोई सर्विस आपको उपलब्ध कराने का वादा करता हैं हैं तो आप हमें हमारे आधिकारिक नंबर पर कॉल करें अथवा आप हमें support@moneyara.com ईमेल आईडी पर मेल करके इस बारे में जानकारी दे सकते है
+स्टॉक और कमोडिटी मार्केट में निवेश / ट्रेडिंग बाजार के जोखिम के अधीन हैं कृपया ध्यान दें ! Worth Market Research ऐसी कोई सर्विस उपलब्ध नहीं कराती हैं जो हमारी वेबसाइट पर उपलब्ध नहीं हैं जैसे -, गारंटी प्रॉफिट सर्विस, प्रॉफिट और लॉस शेयरिंग सर्विस, पोर्टफोलियो मैनेजमेंट सर्विस अथवा डीमैट ट्रेडिंग सर्विस, यदि कोई व्यक्ति ऐसी कोई सर्विस आपको उपलब्ध कराने का वादा करता हैं हैं तो आप हमें हमारे आधिकारिक नंबर पर कॉल करें अथवा आप हमें support@worthmarket.com ईमेल आईडी पर मेल करके इस बारे में जानकारी दे सकते है
 
-Note* If you subscribed any services with us, it means you took it from your wish, we are not force you to do the same and also you read all term and condition & disclaimers of Moneyara Research and agree as well. नोट *यदि आपने हमारे साथ किसी भी सेवा की सदस्यता ली है, तो इसका मतलब है कि आपने इसे अपनी इच्छा से लिया है, हम आपको ऐसा करने के लिए बाध्य नहीं कर रहे हैं और साथ ही आप Moneyara Research के सभी टर्म एंड कंडीशन और अस्वीकरणों को पढ़ते हैं और साथ ही सहमत हैं।
+Note* If you subscribed any services with us, it means you took it from your wish, we are not force you to do the same and also you read all term and condition & disclaimers of Worth Market Research and agree as well. नोट *यदि आपने हमारे साथ किसी भी सेवा की सदस्यता ली है, तो इसका मतलब है कि आपने इसे अपनी इच्छा से लिया है, हम आपको ऐसा करने के लिए बाध्य नहीं कर रहे हैं और साथ ही आप Worth Market Research के सभी टर्म एंड कंडीशन और अस्वीकरणों को पढ़ते हैं और साथ ही सहमत हैं।
 
-Note - Our registered communication details are available on our official website and Email Id is support@moneyara.com please do not entertain any unauthorized number or email id even if they try to represent as Moneyara Research.`;
+Note - Our registered communication details are available on our official website and Email Id is support@worthmarket.com please do not entertain any unauthorized number or email id even if they try to represent as Worth Market Research.`;
 
-const DEFAULT_WELCOME_MAIL_SUBJECT = 'Welcome to Moneyara Research - Your Client Account Details';
+const DEFAULT_WELCOME_MAIL_SUBJECT = 'Welcome to Worth Market Research - Your Client Account Details';
 
 const DEFAULT_WELCOME_MAIL_CONTENT = `WELCOME MAIL
 
@@ -118,7 +118,7 @@ Greetings for the day!!!!
 
 Dear Client {client_name},
 
-Priyanka Singh Proprietor of Moneyara Research is a SEBI (Securities and Exchange Boards of India) registered Research Analyst having registration number: {sebi_reg_number} offering research services.
+Priyanka Singh Proprietor of Worth Market Research is a SEBI (Securities and Exchange Boards of India) registered Research Analyst having registration number: {sebi_reg_number} offering research services.
 
 You are receiving this mail as you have subscribed to our research services.
 
@@ -140,14 +140,14 @@ Disclaimer
 • I do not offer any distribution or execution services.
 • I do not share any information of our client with any third-party vendors and companies nor do we store details of customer debit and credit cards in our database.
 • All the research recommendations are based on proper technical and fundamental analysis.
-• Any profits or losses resulting from our recommendations are solely the responsibility of the client. Priyanka Singh Proprietor of Moneyara Research shall not be liable for any trade losses incurred based on the research provided, and clients have no right to claim compensation for any losses under any circumstances.
+• Any profits or losses resulting from our recommendations are solely the responsibility of the client. Priyanka Singh Proprietor of Worth Market Research shall not be liable for any trade losses incurred based on the research provided, and clients have no right to claim compensation for any losses under any circumstances.
 
 Our scope of work is restricted to offering the trading/research recommendations.
 
 Investment in securities is subject to market risk, though sufficient research, attempts are made for predicting markets, but there is no surety of return or accuracy of any kind is guaranteed. Clients are recommended to consider all the research recommendation as just an opinion and make investment decision on their own. In case of any query feel free to contact us. {contact_phone}.
 
 Regards,
-Priyanka Singh Proprietor of Moneyara Research
+Priyanka Singh Proprietor of Worth Market Research
 Sebi Registered Research Analyst
 Reg. No. {sebi_reg_number}`;
 
@@ -163,7 +163,7 @@ export default function SettingsManager() {
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [activeTab, setActiveTab] = useState<'general' | 'contact' | 'regulatory' | 'social' | 'mitc_agreement' | 'payment_config' | 'disclaimer_content' | 'welcome_mail' | 'logic' | 'gst_number' | 'invoice'>('general');
+  const [activeTab, setActiveTab] = useState<'general' | 'contact' | 'regulatory' | 'social' | 'mitc_agreement' | 'payment_config' | 'disclaimer_content' | 'welcome_mail' | 'logic' | 'gst_number' | 'invoice'>('welcome_mail');
   const [copiedTag, setCopiedTag] = useState<string | null>(null);
 
   // Service Expiry Alert Trigger States
@@ -499,17 +499,9 @@ export default function SettingsManager() {
         {/* 2. SUB-TABS NAVIGATION */}
         <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginTop: '16px', overflowX: 'auto' }}>
           {[
-            { id: 'general', label: 'General & Branding', icon: Globe },
-            { id: 'contact', label: 'Contact & Office', icon: Mail },
-            { id: 'regulatory', label: 'SEBI & Compliance', icon: ShieldCheck },
-            { id: 'social', label: 'Social Channels', icon: Share2 },
-            { id: 'mitc_agreement', label: 'MITC Agreement', icon: FileCheck2 },
-            { id: 'payment_config', label: 'Payment Config', icon: CreditCard },
-            { id: 'disclaimer_content', label: 'Disclaimer Content', icon: AlertTriangle },
             { id: 'welcome_mail', label: 'Welcome Mail', icon: Mail },
-            { id: 'logic', label: 'Logic', icon: SlidersHorizontal },
-            { id: 'gst_number', label: 'GST Number', icon: FileText },
-            { id: 'invoice', label: 'Invoice', icon: FileCheck2 },
+            { id: 'mitc_agreement', label: 'MITC Agreement', icon: FileCheck2 },
+            { id: 'general', label: 'General & Branding', icon: Globe },
           ].map(tab => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -573,7 +565,7 @@ export default function SettingsManager() {
                       type="text"
                       className="upzet-input"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                      placeholder="Moneyara Research"
+                      placeholder="Worth Market Research"
                       value={settings['site_name'] ?? ''}
                       onChange={e => handleChange('site_name', e.target.value)}
                     />
@@ -604,7 +596,7 @@ export default function SettingsManager() {
                       type="text"
                       className="upzet-input"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                      placeholder="© 2026 Moneyara Research. All rights reserved. SEBI Registered Research Analyst."
+                      placeholder="© 2026 Worth Market Research. All rights reserved. SEBI Registered Research Analyst."
                       value={settings['copyright_text'] ?? ''}
                       onChange={e => handleChange('copyright_text', e.target.value)}
                     />
@@ -659,13 +651,13 @@ export default function SettingsManager() {
                       }}
                     >
                       <img
-                        src={siteLogoState.previewUrl || '/moneyara-logo-transparent.webp'}
+                        src={siteLogoState.previewUrl || '/worthmarket-logo-transparent.webp'}
                         alt="Website Logo Preview"
                         onError={(e) => {
                           const target = e.currentTarget;
                           if (!target.dataset.fallback) {
                             target.dataset.fallback = '1';
-                            target.src = '/moneyara-logo-transparent.webp';
+                            target.src = '/worthmarket-logo-transparent.webp';
                           }
                         }}
                         style={{ maxHeight: '100%', maxWidth: '100%', objectFit: 'contain' }}
@@ -1232,7 +1224,7 @@ export default function SettingsManager() {
                     type="email"
                     className="upzet-input"
                     style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                    placeholder="support@moneyara.com"
+                    placeholder="support@worthmarket.com"
                     value={settings['company_email'] || settings['contact_email'] || ''}
                     onChange={e => {
                       handleChange('company_email', e.target.value);
@@ -1340,7 +1332,7 @@ export default function SettingsManager() {
                     type="email"
                     className="upzet-input"
                     style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                    placeholder="compliance@moneyara.com"
+                    placeholder="compliance@worthmarket.com"
                     value={settings['compliance_officer_email'] ?? ''}
                     onChange={e => handleChange('compliance_officer_email', e.target.value)}
                   />
@@ -1361,7 +1353,7 @@ export default function SettingsManager() {
                     type="url"
                     className="upzet-input font-mono"
                     style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                    placeholder="https://t.me/moneyara_official"
+                    placeholder="https://t.me/worthmarket_official"
                     value={settings['telegram_url'] ?? ''}
                     onChange={e => handleChange('telegram_url', e.target.value)}
                   />
@@ -1375,7 +1367,7 @@ export default function SettingsManager() {
                     type="url"
                     className="upzet-input font-mono"
                     style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                    placeholder="https://twitter.com/moneyara"
+                    placeholder="https://twitter.com/worthmarket"
                     value={settings['twitter_url'] ?? ''}
                     onChange={e => handleChange('twitter_url', e.target.value)}
                   />
@@ -1391,7 +1383,7 @@ export default function SettingsManager() {
                     type="url"
                     className="upzet-input font-mono"
                     style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                    placeholder="https://linkedin.com/company/moneyara"
+                    placeholder="https://linkedin.com/company/worthmarket"
                     value={settings['linkedin_url'] ?? ''}
                     onChange={e => handleChange('linkedin_url', e.target.value)}
                   />
@@ -1405,7 +1397,7 @@ export default function SettingsManager() {
                     type="url"
                     className="upzet-input font-mono"
                     style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                    placeholder="https://instagram.com/moneyara"
+                    placeholder="https://instagram.com/worthmarket"
                     value={settings['instagram_url'] ?? ''}
                     onChange={e => handleChange('instagram_url', e.target.value)}
                   />
@@ -1420,7 +1412,7 @@ export default function SettingsManager() {
                   type="url"
                   className="upzet-input font-mono"
                   style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                  placeholder="https://youtube.com/@moneyara"
+                  placeholder="https://youtube.com/@worthmarket"
                   value={settings['youtube_url'] ?? ''}
                   onChange={e => handleChange('youtube_url', e.target.value)}
                 />
@@ -1795,7 +1787,7 @@ export default function SettingsManager() {
                       type="text"
                       className="upzet-input"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                      placeholder="e.g. Moneyara Research Services"
+                      placeholder="e.g. Worth Market Research Services"
                       value={settings.payment_account_name ?? ''}
                       onChange={e => handleChange('payment_account_name', e.target.value)}
                     />
@@ -1920,7 +1912,7 @@ export default function SettingsManager() {
                       type="text"
                       className="upzet-input"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                      placeholder="e.g. Moneyara Research Services"
+                      placeholder="e.g. Worth Market Research Services"
                       value={settings.payment_upi_name ?? ''}
                       onChange={e => handleChange('payment_upi_name', e.target.value)}
                     />
@@ -2003,7 +1995,7 @@ export default function SettingsManager() {
                       rows={3}
                       className="upzet-textarea"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)', fontSize: '12.5px', lineHeight: 1.5 }}
-                      placeholder="Choose your preferred payment method to activate your Moneyara Research services instantly via encrypted gateway."
+                      placeholder="Choose your preferred payment method to activate your Worth Market Research services instantly via encrypted gateway."
                       value={settings.payment_note ?? ''}
                       onChange={e => handleChange('payment_note', e.target.value)}
                     />
@@ -2066,7 +2058,7 @@ export default function SettingsManager() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '6px' }}>
                         <span style={{ color: '#94a3b8' }}>Name:</span>
-                        <strong style={{ color: '#f8fafc' }}>{settings.payment_account_name || 'Moneyara Research Services'}</strong>
+                        <strong style={{ color: '#f8fafc' }}>{settings.payment_account_name || 'Worth Market Research Services'}</strong>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '6px' }}>
                         <span style={{ color: '#94a3b8' }}>Account number:</span>
@@ -2791,7 +2783,7 @@ export default function SettingsManager() {
                         className="upzet-input"
                         value={settings.invoice_company_name ?? ''}
                         onChange={e => handleChange('invoice_company_name', e.target.value)}
-                        placeholder={settings.site_name || settings.company_name || 'Moneyara Research'}
+                        placeholder={settings.site_name || settings.company_name || 'Worth Market Research'}
                       />
                     </div>
 
@@ -2877,7 +2869,7 @@ export default function SettingsManager() {
                         className="upzet-input"
                         value={settings.invoice_email ?? ''}
                         onChange={e => handleChange('invoice_email', e.target.value)}
-                        placeholder={settings.contact_email || 'support@moneyararesearch.in'}
+                        placeholder={settings.contact_email || 'support@worthmarketresearch.in'}
                       />
                     </div>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reset Your Password - Moneyara Research</title>
+    <title>Reset Your Password - Worth Market Research</title>
     <style>
         body { margin: 0; padding: 0; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
         table { border-collapse: collapse; }
@@ -23,7 +23,7 @@
                                 <tr>
                                     <td align="center" style="vertical-align: middle;">
                                         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #f7931a; text-transform: uppercase; line-height: 1.2;">
-                                            MONEYARA RESEARCH
+                                            WORTH MARKET RESEARCH
                                         </div>
                                         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; color: #94a3b8; text-transform: uppercase; margin-top: 5px;">
                                             SEBI REGISTERED RESEARCH ANALYST &bull; STATUTORY COMPLIANCE
@@ -55,7 +55,7 @@
                             </p>
 
                             <p style="margin: 0 0 20px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; color: #475569; line-height: 1.65;">
-                                We received a request to reset the password associated with your Moneyara Research portal account. To protect your trading portfolio and advisory data, this reset link is cryptographically protected and expires in exactly <strong>{{ $validityMinutes ?? 5 }} minutes</strong>.
+                                We received a request to reset the password associated with your Worth Market Research portal account. To protect your trading portfolio and advisory data, this reset link is cryptographically protected and expires in exactly <strong>{{ $validityMinutes ?? 5 }} minutes</strong>.
                             </p>
 
                             <!-- 5-Minute Timer Warning Box -->
@@ -111,7 +111,7 @@
                             <table width="100%" cellpadding="0" cellspacing="0" border="0">
                                 <tr>
                                     <td align="center" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 13px; color: #e2e8f0; line-height: 1.6; text-align: center;">
-                                        <strong style="color: #f7931a; font-size: 14px; letter-spacing: 0.8px;">MONEYARA RESEARCH</strong><br>
+                                        <strong style="color: #f7931a; font-size: 14px; letter-spacing: 0.8px;">WORTH MARKET RESEARCH</strong><br>
                                         <span style="color: #94a3b8; font-size: 12px;">SEBI Registration No. {{ \App\Models\Setting::get('sebi_reg_number', \App\Models\Setting::get('sebi_registration_no', 'N/A')) }} &bull; BSE Enlistment No. {{ \App\Models\Setting::get('bse_enlistment_number', \App\Models\Setting::get('bse_enlistment_no', 'N/A')) }}</span><br>
                                         <span style="color: #64748b; font-size: 11.5px;">Registered Address: {{ \App\Models\Setting::get('company_address') ?: (\App\Models\Setting::get('office_address') ?: 'Seoni, Madhya Pradesh, 480661, India') }}</span>
                                     </td>
@@ -142,7 +142,7 @@
                                 <tr>
                                     <td align="center" style="padding-top: 14px; border-top: 1px solid #1e293b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 11px; color: #64748b; line-height: 1.5; text-align: center;">
                                         <strong>SEBI Risk Disclosure:</strong> Investments in the securities market are subject to market risks. Read all related documents carefully before investing.<br><br>
-                                        &copy; {{ date('Y') }} Moneyara Research. All rights reserved. This is an automated security transmission.
+                                        &copy; {{ date('Y') }} Worth Market Research. All rights reserved. This is an automated security transmission.
                                     </td>
                                 </tr>
                             </table>

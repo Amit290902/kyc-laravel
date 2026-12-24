@@ -49,17 +49,19 @@ class DashboardController extends Controller
         $rejectedMitc = MitcProfile::where('verification_status', 'rejected')->count();
 
         // 4. Inquiries metrics
-        $totalInquiries = ContactInquiry::count();
-        $newInquiries = ContactInquiry::where('status', 'new')->count();
-        $contactedInquiries = ContactInquiry::where('status', 'contacted')->count();
-        $resolvedInquiries = ContactInquiry::where('status', 'resolved')->count();
+        $hasInquiries = \Illuminate\Support\Facades\Schema::hasTable('contact_inquiries');
+        $totalInquiries = $hasInquiries ? ContactInquiry::count() : 0;
+        $newInquiries = $hasInquiries ? ContactInquiry::where('status', 'new')->count() : 0;
+        $contactedInquiries = $hasInquiries ? ContactInquiry::where('status', 'contacted')->count() : 0;
+        $resolvedInquiries = $hasInquiries ? ContactInquiry::where('status', 'resolved')->count() : 0;
 
         // 5. Offerings & Content metrics
-        $totalServices = Service::count();
-        $activeServices = Service::where('status', 'active')->count();
-        $totalCategories = ServiceCategory::count();
-        $totalPricings = ServicePricing::count();
-        $totalBlogs = BlogPost::count();
+        $hasServices = \Illuminate\Support\Facades\Schema::hasTable('services');
+        $totalServices = $hasServices ? Service::count() : 0;
+        $activeServices = $hasServices ? Service::where('status', 'active')->count() : 0;
+        $totalCategories = \Illuminate\Support\Facades\Schema::hasTable('service_categories') ? ServiceCategory::count() : 0;
+        $totalPricings = \Illuminate\Support\Facades\Schema::hasTable('service_pricings') ? ServicePricing::count() : 0;
+        $totalBlogs = \Illuminate\Support\Facades\Schema::hasTable('blog_posts') ? BlogPost::count() : 0;
 
         // Recent KYC Submissions (latest 5 with user details)
         $recentKyc = KycProfile::with(['user:id,uuid,name,email,phone,status'])
@@ -74,9 +76,9 @@ class DashboardController extends Controller
             ->get();
 
         // Recent Inquiries (latest 5)
-        $recentInquiries = ContactInquiry::latest()
-            ->take(5)
-            ->get();
+        $recentInquiries = $hasInquiries
+            ? ContactInquiry::latest()->take(5)->get()
+            : collect();
 
         // Recent Users (latest 5)
         $recentUsers = User::with('kycProfile')

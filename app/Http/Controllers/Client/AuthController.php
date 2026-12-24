@@ -76,7 +76,7 @@ class AuthController extends Controller
         ClientNotification::create([
             'user_id' => $user->id,
             'type' => 'welcome',
-            'title' => 'Welcome to Moneyara Research!',
+            'title' => 'Welcome to Worth Market Research!',
             'message' => 'Your trading account has been registered successfully. Please submit your KYC to activate advisory channels.',
             'link' => '/client/kyc',
         ]);
@@ -132,7 +132,7 @@ class AuthController extends Controller
         if (in_array($user->status, ['inactive', 'blocked'], true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Access Denied: Your account is currently inactive. Please contact the Moneyara team for assistance.',
+                'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
             ], 403);
         }
 
@@ -212,7 +212,7 @@ class AuthController extends Controller
         if (in_array($user->status, ['inactive', 'blocked'], true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Access Denied: Your account is currently inactive. Please contact the Moneyara team for assistance.',
+                'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
             ], 403);
         }
 
@@ -260,7 +260,7 @@ class AuthController extends Controller
         if (in_array($user->status, ['inactive', 'blocked'], true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Access Denied: Your account is currently inactive. Please contact the Moneyara team for assistance.',
+                'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
             ], 403);
         }
 
@@ -307,7 +307,7 @@ class AuthController extends Controller
         if (in_array($user->status, ['inactive', 'blocked'], true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Access Denied: Your account is currently inactive. Please contact the Moneyara team for assistance.',
+                'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
             ], 403);
         }
 
@@ -412,7 +412,7 @@ class AuthController extends Controller
         if (in_array($user->status, ['inactive', 'blocked'], true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Access Denied: Your account is currently inactive. Please contact the Moneyara team for assistance.',
+                'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
             ], 403);
         }
 

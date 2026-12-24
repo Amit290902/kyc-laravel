@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Moneyara Research - Account Details</title>
+    <title>Welcome to Worth Market Research - Account Details</title>
     <style>
         body { margin: 0; padding: 0; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
         table { border-collapse: collapse; }
@@ -23,7 +23,7 @@
                                 <tr>
                                     <td align="center" style="vertical-align: middle;">
                                         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #f7931a; text-transform: uppercase; line-height: 1.2;">
-                                            MONEYARA RESEARCH
+                                            WORTH MARKET RESEARCH
                                         </div>
                                         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; color: #94a3b8; text-transform: uppercase; margin-top: 5px;">
                                             SEBI REGISTERED RESEARCH ANALYST &bull; STATUTORY COMPLIANCE
@@ -156,7 +156,7 @@
                             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 20px; background-color: #f8fafc; border-left: 4px solid #f7931a; border-radius: 4px;">
                                 <tr>
                                     <td style="padding: 14px 18px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 13px; color: #475569; line-height: 1.6;">
-                                        <strong style="color: #0f172a;">Confidentiality Advisory:</strong> Never disclose your credentials to third parties. If you did not register for this account, please immediately contact our compliance desk at <a href="mailto:noreply@moneyararesearch.in" style="color: #f7931a;">noreply@moneyararesearch.in</a>.
+                                        <strong style="color: #0f172a;">Confidentiality Advisory:</strong> Never disclose your credentials to third parties. If you did not register for this account, please immediately contact our compliance desk at <a href="mailto:noreply@worthmarketresearch.in" style="color: #f7931a;">noreply@worthmarketresearch.in</a>.
                                     </td>
                                 </tr>
                             </table>
@@ -169,7 +169,7 @@
                             <table width="100%" cellpadding="0" cellspacing="0" border="0">
                                 <tr>
                                     <td align="center" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 13px; color: #e2e8f0; line-height: 1.6; text-align: center;">
-                                        <strong style="color: #f7931a; font-size: 14px; letter-spacing: 0.8px;">MONEYARA RESEARCH</strong><br>
+                                        <strong style="color: #f7931a; font-size: 14px; letter-spacing: 0.8px;">WORTH MARKET RESEARCH</strong><br>
                                         <span style="color: #94a3b8; font-size: 12px;">SEBI Registration No. {{ \App\Models\Setting::get('sebi_reg_number', \App\Models\Setting::get('sebi_registration_no', 'N/A')) }} &bull; BSE Enlistment No. {{ \App\Models\Setting::get('bse_enlistment_number', \App\Models\Setting::get('bse_enlistment_no', 'N/A')) }}</span><br>
                                         <span style="color: #64748b; font-size: 11.5px;">Registered Address: {{ \App\Models\Setting::get('company_address') ?: (\App\Models\Setting::get('office_address') ?: 'Seoni, Madhya Pradesh, 480661, India') }}</span>
                                     </td>
@@ -200,7 +200,7 @@
                                 <tr>
                                     <td align="center" style="padding-top: 14px; border-top: 1px solid #1e293b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 11px; color: #64748b; line-height: 1.5; text-align: center;">
                                         <strong>SEBI Risk Disclosure:</strong> Investments in the securities market are subject to market risks. Read all related documents carefully before investing.<br><br>
-                                        &copy; {{ date('Y') }} Moneyara Research. All rights reserved. This is an official onboarding transmission.
+                                        &copy; {{ date('Y') }} Worth Market Research. All rights reserved. This is an official onboarding transmission.
                                     </td>
                                 </tr>
                             </table>

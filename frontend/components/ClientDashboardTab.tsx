@@ -467,7 +467,7 @@ export default function ClientDashboardTab({
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <a
-              href="mailto:support@moneyara.com"
+              href="mailto:support@worthmarket.com"
               className="upzet-btn-primary"
               style={{
                 padding: '12px 28px',

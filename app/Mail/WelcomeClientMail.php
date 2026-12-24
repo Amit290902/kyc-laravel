@@ -27,7 +27,7 @@ class WelcomeClientMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: $this->customSubject ?: 'Welcome to Moneyara Research - Your Client Account Details',
+            subject: $this->customSubject ?: 'Welcome to Worth Market Research - Your Client Account Details',
         );
     }
 

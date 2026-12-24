@@ -4,9 +4,9 @@
     $isFooter = $variant === 'footer';
     $isIconOrLoader = in_array($variant, ['icon', 'loader']);
     
-    $defaultLogo = asset('moneyara-logo-transparent.webp');
+    $defaultLogo = asset('worthmarket-logo-transparent.webp');
     $defaultLoader = asset('loader-logo-mark.png');
-    $siteName = \App\Models\Setting::get('site_name', 'Moneyara Research') ?: 'Moneyara Research';
+    $siteName = \App\Models\Setting::get('site_name', 'Worth Market Research') ?: 'Worth Market Research';
 
     $rawLogo = \App\Models\Setting::get('site_logo') ?: \App\Models\Setting::get('logo');
     $rawLoader = \App\Models\Setting::get('site_loader');

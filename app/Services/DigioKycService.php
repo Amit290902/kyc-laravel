@@ -474,7 +474,7 @@ class DigioKycService
         }
 
         $pdfBinary = $this->resolveAgreementPdfBinary($kyc);
-        $fileName = 'Moneyara_KYC_MITC_' . ($kyc->uuid ?: $kyc->id) . '.pdf';
+        $fileName = 'Worth Market_KYC_MITC_' . ($kyc->uuid ?: $kyc->id) . '.pdf';
 
         $payload = [
             'signers' => [
@@ -1004,13 +1004,13 @@ class DigioKycService
         }
 
         $html = '<html><body style="font-family: DejaVu Sans, sans-serif; padding: 24px;">'
-            . '<h2>Moneyara Research — SEBI Client KYC &amp; MITC Consent</h2>'
+            . '<h2>Worth Market Research — SEBI Client KYC &amp; MITC Consent</h2>'
             . '<p><strong>Client Name:</strong> ' . e($kyc->full_name) . '</p>'
             . '<p><strong>Email:</strong> ' . e($kyc->email) . '</p>'
             . '<p><strong>Mobile:</strong> ' . e($kyc->phone) . '</p>'
             . '<p><strong>PAN:</strong> ' . e($kyc->pan_number ?: 'N/A') . '</p>'
             . '<p><strong>Date:</strong> ' . now()->format('d M Y, h:i A') . '</p>'
-            . '<p>I hereby confirm that my KYC details are accurate and I accept the Most Important Terms &amp; Conditions (MITC) of Moneyara Research.</p>'
+            . '<p>I hereby confirm that my KYC details are accurate and I accept the Most Important Terms &amp; Conditions (MITC) of Worth Market Research.</p>'
             . '</body></html>';
 
         return Pdf::loadHTML($html)->output();
@@ -1041,7 +1041,7 @@ class DigioKycService
                     $attachments[] = [
                         'path' => $resolvedPath,
                         'data' => $pdfBinary,
-                        'name' => $result['file_name'] ?? 'Moneyara_MITC_Agreement.pdf',
+                        'name' => $result['file_name'] ?? 'Worth Market_MITC_Agreement.pdf',
                     ];
                 }
             } catch (\Throwable $e) {
@@ -1052,7 +1052,7 @@ class DigioKycService
         if (! empty($kyc->signed_kyc_pdf_path) && Storage::disk('local')->exists($kyc->signed_kyc_pdf_path)) {
             $attachments[] = [
                 'path' => Storage::disk('local')->path($kyc->signed_kyc_pdf_path),
-                'name' => 'Moneyara_Aadhaar_Signed_KYC.pdf',
+                'name' => 'Worth Market_Aadhaar_Signed_KYC.pdf',
             ];
         }
 

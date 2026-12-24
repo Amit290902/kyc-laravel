@@ -1,6 +1,6 @@
 <x-layouts.app
-    :title="$legalPage->title . ' | Moneyara Research'"
-    :description="'Statutory ' . $legalPage->title . ' and compliance policies governing research interactions at Moneyara Research.'"
+    :title="$legalPage->title . ' | Worth Market Research'"
+    :description="'Statutory ' . $legalPage->title . ' and compliance policies governing research interactions at Worth Market Research.'"
 >
     @push('styles')
     <style>

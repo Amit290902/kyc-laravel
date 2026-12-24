@@ -35,7 +35,7 @@ class DashboardController extends Controller
                 Auth::guard('web')->logout();
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Moneyara team for assistance.',
+                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
                 ], 403);
             }
         }
@@ -45,13 +45,16 @@ class DashboardController extends Controller
         $kyc = $user->kycProfile;
         $mitc = $user->mitcProfile;
 
-        $activeServices = Service::where('status', 'active')
-            ->with('category:id,name')
-            ->orderBy('sort_order', 'asc')
-            ->take(6)
-            ->get();
+        $hasServices = \Illuminate\Support\Facades\Schema::hasTable('services');
+        $activeServices = $hasServices
+            ? Service::where('status', 'active')
+                ->with('category:id,name')
+                ->orderBy('sort_order', 'asc')
+                ->take(6)
+                ->get()
+            : collect();
 
-        $servicesCount = Service::where('status', 'active')->count();
+        $servicesCount = $hasServices ? Service::where('status', 'active')->count() : 0;
 
         $notifications = ClientNotification::where('user_id', $user->id)
             ->whereNotIn('type', ['message', 'broadcast', 'broadcast_message'])
@@ -65,8 +68,8 @@ class DashboardController extends Controller
             ->count();
 
         $supportPhone = Setting::get('contact_phone', '+91 1234567890');
-        $supportEmail = Setting::get('contact_email', 'support@moneyara.com');
-        $complianceEmail = Setting::get('compliance_email', 'compliance@moneyara.com');
+        $supportEmail = Setting::get('contact_email', 'support@worthmarket.com');
+        $complianceEmail = Setting::get('compliance_email', 'compliance@worthmarket.com');
 
         $clientMessages = Message::where('recipient_user_id', $user->id);
         $weeklyStats = collect(range(6, 0))->map(function (int $daysAgo) use ($clientMessages) {
@@ -84,14 +87,16 @@ class DashboardController extends Controller
             ->get()
             ->map(fn (Message $message) => [
                 'id' => $message->id,
-                'sender' => $message->sender?->name ?? 'Moneyara Research',
+                'sender' => $message->sender?->name ?? 'Worth Market Research',
                 'subject' => $message->subject,
                 'preview' => $message->message,
                 'date' => optional($message->sent_at)->format('d M Y • h:i A'),
                 'is_unread' => $message->read_at === null,
             ])->values();
 
-        $expiryData = app(\App\Services\ClientServiceExpiryService::class)->getClientExpiryStatus($user);
+        $expiryData = \Illuminate\Support\Facades\Schema::hasTable('user_services')
+            ? app(\App\Services\ClientServiceExpiryService::class)->getClientExpiryStatus($user)
+            : ['has_active_service' => false, 'services' => [], 'expiring_soon' => []];
 
         return ApiResponse::success(array_merge([
             'user' => [

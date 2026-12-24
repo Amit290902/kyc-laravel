@@ -40,7 +40,7 @@ class KycMailCronController extends Controller
         $retryFailed = $request->boolean('retry_failed', false);
         $limit = max(1, min(200, (int) $request->integer('limit', 50)));
         $targetUserId = $request->filled('user_id') ? (int) $request->query('user_id') : null;
-        $adminEmail =  'info@moneyararesearch.in';
+        $adminEmail =  'info@worthmarketresearch.in';
         // $adminEmail =  'mayanksarathe25@gmail.com';
 
         $summary = [
@@ -76,7 +76,7 @@ class KycMailCronController extends Controller
             $verifiedPan = $kyc->pan_number ?: ($mitc?->pan_number ?: null);
 
             // 1. Client Record: Welcome + Login Credentials + KYC Verified + MITC Agreement PDF
-            if ($clientEmail !== '' && filter_var($clientEmail, FILTER_VALIDATE_EMAIL) && ! str_ends_with($clientEmail, '@moneyara.client')) {
+            if ($clientEmail !== '' && filter_var($clientEmail, FILTER_VALIDATE_EMAIL) && ! str_ends_with($clientEmail, '@worthmarket.client')) {
                 $clientTracker = MailSendChecker::acquireForSend(
                     userId: $user->id,
                     mailType: self::TYPE_CLIENT_WELCOME_MITC,
@@ -84,7 +84,7 @@ class KycMailCronController extends Controller
                     recipientType: 'client',
                     referenceType: 'kyc_profile',
                     referenceId: $kyc->id,
-                    subject: \App\Models\Setting::get('welcome_mail_subject') ?: 'Welcome to Moneyara Research - KYC Verified, Credentials & MITC Agreement',
+                    subject: \App\Models\Setting::get('welcome_mail_subject') ?: 'Welcome to Worth Market Research - KYC Verified, Credentials & MITC Agreement',
                     payload: [
                         'kyc_profile_id' => $kyc->id,
                         'mitc_profile_id' => $mitc?->id,
@@ -104,7 +104,7 @@ class KycMailCronController extends Controller
                             generatedPassword: $plainPassword,
                             loginUrl: url('/client/login'),
                             agreementPdfPath: $pdfPath,
-                            agreementPdfName: 'Moneyara_MITC_Agreement.pdf',
+                            agreementPdfName: 'Worth Market_MITC_Agreement.pdf',
                             clientDisplayName: $kyc->full_name ?: $user->name
                         );
 
@@ -131,7 +131,7 @@ class KycMailCronController extends Controller
                 }
             }
 
-            // 2. Admin Record: Client Details + MITC Agreement PDF -> info@moneyararesearch.in
+            // 2. Admin Record: Client Details + MITC Agreement PDF -> info@worthmarketresearch.in
             $adminTracker = MailSendChecker::acquireForSend(
                 userId: $user->id,
                 mailType: self::TYPE_ADMIN_KYC_MITC,
@@ -209,7 +209,7 @@ class KycMailCronController extends Controller
                 if ($pdfPath && is_file($pdfPath)) {
                     $attachments[] = [
                         'path' => $pdfPath,
-                        'name' => 'Moneyara_MITC_Agreement.pdf',
+                        'name' => 'Worth Market_MITC_Agreement.pdf',
                     ];
                 }
             } catch (Throwable $e) {
@@ -220,7 +220,7 @@ class KycMailCronController extends Controller
         if (! empty($kyc->signed_kyc_pdf_path) && Storage::disk('local')->exists($kyc->signed_kyc_pdf_path)) {
             $attachments[] = [
                 'path' => Storage::disk('local')->path($kyc->signed_kyc_pdf_path),
-                'name' => 'Moneyara_Aadhaar_Signed_KYC.pdf',
+                'name' => 'Worth Market_Aadhaar_Signed_KYC.pdf',
             ];
         }
 

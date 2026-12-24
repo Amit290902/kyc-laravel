@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moneyara Research</title>
+    <title>Worth Market Research</title>
     @php
         $siteFavicon = \App\Models\Setting::get('site_favicon') ?: asset('favicon.ico');
         $siteLogo = \App\Models\Setting::get('site_logo') ?: '/logo.png';
@@ -87,7 +87,7 @@
     <div class="card">
         <div class="badge">CLIENT PORTAL ACCESS</div>
         <div class="logo">
-            <span>Moneyara Research</span>
+            <span>Worth Market Research</span>
         </div>
         <h1>SEBI Regulatory Client Portal</h1>
         <p>

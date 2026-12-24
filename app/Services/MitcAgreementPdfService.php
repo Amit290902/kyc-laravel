@@ -102,7 +102,7 @@ class MitcAgreementPdfService
         }
 
         // 1. Resolve Brand Name & Logo Base64 (downscaled for high performance)
-        $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'Moneyara Research');
+        $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'Worth Market Research');
         $logoBase64 = $this->resolveLogoBase64();
 
         // 2. Resolve Specimen Signature Base64 (downscaled for high performance)
@@ -238,7 +238,7 @@ class MitcAgreementPdfService
             Setting::get('site_logo_transparent'),
             'branding/site_logo.png',
             'branding/logo.png',
-            'moneyara-logo-transparent.webp',
+            'worthmarket-logo-transparent.webp',
             'client-logo.png',
             'sidebar-logo.png',
             'logo.png',

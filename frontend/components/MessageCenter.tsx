@@ -1044,7 +1044,7 @@ export default function MessageCenter({ canSend = true }: { canSend?: boolean })
     }
     const printWindow = window.open('', '_blank');
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const companyTitle = 'Moneyara Research';
+    const companyTitle = 'Worth Market Research';
 
     const rows = list.map(item => {
       const readRate = Number(item.recipient_count) > 0 ? Math.round((Number(item.read_count) / Number(item.recipient_count)) * 100) : 0;

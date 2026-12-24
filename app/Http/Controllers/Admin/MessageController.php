@@ -142,7 +142,7 @@ class MessageController extends Controller
         return ApiResponse::success([
             'company_details' => [
                 'company_id' => 'MR_' . str_pad((string) $adminId, 4, '0', STR_PAD_LEFT),
-                'company_name' => \App\Models\Setting::get('site_name', \App\Models\Setting::get('company_name', 'Moneyara Research')),
+                'company_name' => \App\Models\Setting::get('site_name', \App\Models\Setting::get('company_name', 'Worth Market Research')),
                 'admin_name' => $admin->name,
                 'admin_email' => $admin->email,
                 'secure_key' => $envToken !== '' ? $envToken : $admin->getApiKey(),
@@ -299,6 +299,10 @@ class MessageController extends Controller
      * (and/or service_id), strictly verifying active & non-expired service subscriptions.
      * Never falls back to "all" clients.
      */
+    /**
+     * External API: Send a message by mobile number(s) to existing clients.
+     * No service start/end date or active-status restriction on message saving.
+     */
     public function sendExternal(Request $request): JsonResponse
     {
         $rawMobiles = $request->input('mobile')
@@ -311,14 +315,10 @@ class MessageController extends Controller
             ? ! empty(array_filter($rawMobiles, fn ($v) => trim((string) $v) !== ''))
             : trim((string) $rawMobiles) !== '';
 
-        $hasServiceIds = ! empty($request->input('service_ids')) && is_array($request->input('service_ids'));
-        $rawServiceId = $request->input('service_id');
-        $hasServiceId = ! empty($rawServiceId);
-
-        if (! $hasMobiles && ! $hasServiceIds && ! $hasServiceId) {
+        if (! $hasMobiles) {
             return response()->json([
                 'success' => false,
-                'message' => 'The mobile (comma-separated mobile numbers) or service_id field is required. Messages can only be sent to clients with active, non-expired services.',
+                'message' => 'The mobile (comma-separated mobile numbers) field is required.',
                 'errors' => [
                     'mobile' => ['The mobile field (comma-separated numbers or array) is required.'],
                 ],
@@ -330,7 +330,7 @@ class MessageController extends Controller
 
     /**
      * Parse comma/newline-separated string or array of mobile numbers into unique lookup variants
-     * and resolve active client IDs whose service subscription is active & not expired.
+     * and resolve existing client IDs (without service date or active status restrictions).
      *
      * @param array|string $rawMobiles
      * @param array<int> $serviceIds
@@ -383,10 +383,8 @@ class MessageController extends Controller
         $matchedUsersMap = [];
         $allVariants = array_keys($lookupVariants);
 
-        // Batch exact/common IN queries (safe from MySQL 65,535 placeholder limit even for 1,00,000+ numbers)
         foreach (array_chunk($allVariants, 1000) as $chunk) {
             $rows = User::query()
-                ->where('status', 'active')
                 ->whereIn('phone', $chunk)
                 ->get(['id', 'phone']);
 
@@ -399,13 +397,12 @@ class MessageController extends Controller
             }
         }
 
-        // Normalized fallback only for any remaining 10-digit numbers stored with hyphens/spaces
+        // Normalized fallback for numbers stored with hyphens/spaces
         if (! empty($tenDigitTargets)) {
             $remainingTens = array_keys($tenDigitTargets);
             foreach (array_chunk($remainingTens, 500) as $tenChunk) {
                 $placeholders = implode(',', array_fill(0, count($tenChunk), '?'));
                 $rows = User::query()
-                    ->where('status', 'active')
                     ->whereNotNull('phone')
                     ->whereRaw(
                         "RIGHT(REPLACE(REPLACE(REPLACE(REPLACE(phone, '+', ''), ' ', ''), '-', ''), '(', ''), 10) IN ({$placeholders})",
@@ -420,38 +417,9 @@ class MessageController extends Controller
         }
 
         $matchedUserIds = array_keys($matchedUsersMap);
-        if (empty($matchedUserIds)) {
-            return [
-                'valid_user_ids' => [],
-                'matched_count' => 0,
-                'total_numbers' => count($tokens),
-            ];
-        }
-
-        $today = today()->toDateString();
-        $validUserMap = [];
-
-        foreach (array_chunk($matchedUserIds, 1000) as $idChunk) {
-            $ids = \App\Models\UserService::query()
-                ->whereIn('user_id', $idChunk)
-                ->where('status', 'active')
-                ->when(! empty($serviceIds), fn ($q) => $q->whereIn('service_id', $serviceIds))
-                ->where(function ($q) use ($today) {
-                    $q->whereNull('start_date')->orWhere('start_date', '<=', $today);
-                })
-                ->where(function ($q) use ($today) {
-                    $q->whereNull('end_date')->orWhere('end_date', '>=', $today);
-                })
-                ->pluck('user_id')
-                ->all();
-
-            foreach ($ids as $uid) {
-                $validUserMap[(int) $uid] = true;
-            }
-        }
 
         return [
-            'valid_user_ids' => array_keys($validUserMap),
+            'valid_user_ids' => $matchedUserIds,
             'matched_count' => count($matchedUserIds),
             'total_numbers' => count($tokens),
         ];
@@ -476,7 +444,7 @@ class MessageController extends Controller
             'image' => ['nullable', 'file', 'image', 'mimes:jpeg,jpg,png,gif,webp', 'max:10240'],
         ]);
 
-        $adminId = Auth::guard('admin')->id();
+        $adminId = Auth::guard('admin')->id() ?? \App\Models\Admin::orderBy('id')->value('id');
         $today = today()->toDateString();
         $targetSubject = trim($validated['subject'] ?? '');
         $mobileStats = null;
@@ -511,7 +479,7 @@ class MessageController extends Controller
             $mobileStats = $this->resolveActiveUsersByMobiles($rawMobiles, $serviceIds);
 
             if (empty($targetSubject)) {
-                $targetSubject = Str::limit(strip_tags($validated['message']), 60, '...') ?: 'Moneyara Advisory';
+                $targetSubject = Str::limit(strip_tags($validated['message']), 60, '...') ?: 'Worth Market Advisory';
             }
 
             $validIds = $mobileStats['valid_user_ids'];
@@ -523,7 +491,7 @@ class MessageController extends Controller
             if (empty($validIds)) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'No active clients with a valid, non-expired service found for the provided mobile number(s). Expired or unsubscribed clients were skipped.',
+                    'message' => 'No existing client found for the provided mobile number(s).',
                     'data' => [
                         'total_numbers_received' => $mobileStats['total_numbers'],
                         'matched_clients_count' => $mobileStats['matched_count'],
@@ -544,7 +512,7 @@ class MessageController extends Controller
             if (empty($targetSubject)) {
                 $targetSubject = ! empty($validated['message'])
                     ? Str::limit(strip_tags($validated['message']), 60, '...')
-                    : 'Moneyara Advisory';
+                    : 'Worth Market Advisory';
             }
 
             // Centralized service expiry validation: only clients with active, non-expired subscription receive message
@@ -568,7 +536,7 @@ class MessageController extends Controller
             if (empty($targetSubject)) {
                 $targetSubject = ! empty($validated['message'])
                     ? Str::limit(strip_tags($validated['message']), 60, '...')
-                    : 'Moneyara Advisory';
+                    : 'Worth Market Advisory';
             }
 
             $users = User::query()->where('status', 'active')
@@ -643,11 +611,11 @@ class MessageController extends Controller
                 $pushPayload['image'] = url($attachmentUrl);
             }
 
-            // Firebase notification title is fixed to "Moneyara Research" and body contains only the entered message as per Task 3
+            // Firebase notification title is fixed to "Worth Market Research" and body contains only the entered message as per Task 3
             foreach (array_chunk($recipientUserIds, 1000) as $pushChunk) {
                 SendFirebaseMessage::dispatch(
                     $pushChunk,
-                    'Moneyara Research',
+                    'Worth Market Research',
                     trim($validated['message']),
                     $pushPayload
                 );
@@ -682,7 +650,10 @@ class MessageController extends Controller
 
     /**
      * Global REST API for external CRM integrations:
-     * Retrieve broadcast messages for a client authenticated via their SOS key.
+     * Retrieve messages with pagination.
+     * - If `client_id` (or `user_id`) is provided, returns messages for that client.
+     * - If `sos` is provided, returns messages for the client matching that SOS key.
+     * - If no `client_id`/`user_id`/`sos` is provided, returns all messages across all clients.
      */
     public function getMessages(Request $request): JsonResponse
     {
@@ -694,7 +665,6 @@ class MessageController extends Controller
             ?? ''
         ));
 
-        // If bearer token looks like an SOS key or if no sos provided
         $bearer = $request->bearerToken();
         if (empty($sos) && ! empty($bearer)) {
             if (str_starts_with($bearer, 'SOS_') || strlen($bearer) >= 16) {
@@ -715,36 +685,25 @@ class MessageController extends Controller
                 ], 401);
             }
         } else {
-            // Support Admin Bearer token inspecting a specific user
-            $admin = Auth::guard('admin')->user();
-            if ($admin) {
-                $targetUserId = $request->query('user_id') ?? $request->input('user_id');
-                if ($targetUserId) {
-                    $user = User::find($targetUserId);
-                    if (! $user) {
-                        return response()->json([
-                            'success' => false,
-                            'message' => 'Target user account not found.',
-                        ], 404);
-                    }
-                } else {
+            $targetUserId = $request->query('client_id')
+                ?? $request->input('client_id')
+                ?? $request->query('user_id')
+                ?? $request->input('user_id');
+
+            if (! empty($targetUserId)) {
+                $user = User::find($targetUserId);
+                if (! $user) {
                     return response()->json([
                         'success' => false,
-                        'message' => 'Please provide the client "sos" key (or "user_id" for admin) to retrieve messages.',
-                    ], 422);
+                        'message' => 'Target client account not found.',
+                    ], 404);
                 }
-            } else {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Authentication failed. Please provide the client "sos" key via parameter (?sos=...), body {"sos": "..."}, or X-SOS header.',
-                ], 401);
             }
         }
 
-        // Base query for messages for this user
         $query = Message::query()
-            ->where('recipient_user_id', $user->id)
-            ->with('sender:id,name,email');
+            ->when($user, fn ($q) => $q->where('recipient_user_id', $user->id))
+            ->with(['sender:id,name,email', 'recipient:id,name,email,phone']);
 
         // Optional search filter
         if ($search = trim((string) ($request->query('search') ?? $request->input('search') ?? ''))) {
@@ -762,17 +721,17 @@ class MessageController extends Controller
             $query->whereNull('read_at');
         }
 
-        // Optional auto-mark as read
-        if ($request->boolean('mark_read') || $request->input('mark_all_read') == '1') {
+        // Optional auto-mark as read when querying a specific client
+        if ($user && ($request->boolean('mark_read') || $request->input('mark_all_read') == '1')) {
             Message::where('recipient_user_id', $user->id)
                 ->whereNull('read_at')
                 ->update(['read_at' => now(), 'status' => 'read']);
         }
 
-        // Metrics for this client
-        $totalMessages = Message::where('recipient_user_id', $user->id)->count();
-        $unreadMessages = Message::where('recipient_user_id', $user->id)->whereNull('read_at')->count();
-        $readMessages = Message::where('recipient_user_id', $user->id)->whereNotNull('read_at')->count();
+        $metricsBase = Message::query()->when($user, fn ($q) => $q->where('recipient_user_id', $user->id));
+        $totalMessages = (clone $metricsBase)->count();
+        $unreadMessages = (clone $metricsBase)->whereNull('read_at')->count();
+        $readMessages = (clone $metricsBase)->whereNotNull('read_at')->count();
 
         $perPage = min(max((int) ($request->query('per_page') ?? $request->input('per_page') ?? 25), 1), 100);
         $paginator = $query->latest('sent_at')->paginate($perPage);
@@ -781,11 +740,14 @@ class MessageController extends Controller
             return [
                 'id' => $msg->id,
                 'group_id' => $msg->group_id,
+                'client_id' => $msg->recipient_user_id,
+                'client_name' => $msg->recipient?->name,
+                'client_phone' => $msg->recipient?->phone,
                 'subject' => $msg->subject ?? '',
                 'title' => $msg->subject ?? '',
                 'message' => $msg->message,
                 'attachment' => $msg->attachment ? url($msg->attachment) : null,
-                'sender' => $msg->sender?->name ?? 'Moneyara Research',
+                'sender' => $msg->sender?->name ?? 'Admin',
                 'status' => $msg->read_at ? 'read' : ($msg->status ?: 'delivered'),
                 'is_read' => $msg->read_at !== null,
                 'sent_at' => $msg->sent_at?->toIso8601String(),
@@ -796,16 +758,16 @@ class MessageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Broadcast messages fetched successfully.',
+            'message' => 'Messages fetched successfully.',
             'data' => [
-                'client' => [
+                'client' => $user ? [
                     'id' => $user->id,
                     'name' => $user->name,
                     'email' => $user->email,
                     'phone' => $user->phone,
                     'sos' => $user->sos,
                     'status' => $user->status,
-                ],
+                ] : null,
                 'metrics' => [
                     'total' => $totalMessages,
                     'unread' => $unreadMessages,

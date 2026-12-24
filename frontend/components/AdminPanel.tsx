@@ -18,13 +18,10 @@ import {
   Maximize,
   Bell,
   Settings,
-  LogOut,
-  ChevronDown,
   ChevronRight,
   Plus,
   Eye,
   Pencil,
-  Trash2,
   ArrowUpRight,
   ArrowDownRight,
   Check,
@@ -59,8 +56,16 @@ import {
   EyeOff,
   PackageCheck,
   Receipt,
+  ArrowUp,
+  ArrowDown,
+  ChevronDown,
+  MessageSquare,
+  BarChart3,
+  MessageSquareText,
   HelpCircle,
 } from 'lucide-react';
+import { LogoutIcon, ChevIcon, TrashIcon } from '@/components/v1/skiper42';
+import { MenuIcon as SkiperMenuIcon } from '@/components/ui/skiper-ui/skiper99';
 import { api, ApiError, errorMessage, getAdminToken, clearAdminToken, isSuperAdminImpersonating, exitSuperAdminImpersonation } from '@/lib/api';
 import { toast, confirmDelete } from '@/lib/alerts';
 import { formatDate, initials, timeAgo } from '@/lib/format';
@@ -142,23 +147,27 @@ import FaqForm from './FaqForm';
 import FaqShowView from './FaqShowView';
 import AdminAccountManager from './AdminAccountManager';
 import MessageCenter from './MessageCenter';
-import AdminMessagesView from './AdminMessagesView';
 import ApiDocumentationView, { type ApiCredentials } from './ApiDocumentationView';
 import DualAnalyticsChart, { type DualChartDataPoint } from './DualAnalyticsChart';
 import PermissionDeniedCard from './PermissionDeniedCard';
 import PanelLoader from './PanelLoader';
 import InvoiceManager from './InvoiceManager';
+import ServiceReportsView from './ServiceReportsView';
+import AdminMessagesView from './AdminMessagesView';
+import { SuperAdminMetricCard, SuperAdminMetricGrid } from './SuperAdminMetricCard';
+import TablePagination from './TablePagination';
 
 type NavTab =
   | 'dashboard'
   | 'send-messages'
-  | 'messages'
   | 'api-documentation'
   | 'users'
   | 'assign-services'
   | 'kyc'
   | 'mitc'
   | 'invoices'
+  | 'service-reports'
+  | 'message-reports'
   | 'services'
   | 'service-categories'
   | 'service-pricings'
@@ -187,6 +196,10 @@ function getTabDisplayName(tab: NavTab): string {
       return 'MITC Profiles';
     case 'invoices':
       return 'Invoices';
+    case 'service-reports':
+      return 'Service Reports';
+    case 'message-reports':
+      return 'Message Reports';
     case 'services':
       return 'Advisory Services';
     case 'service-categories':
@@ -208,13 +221,11 @@ function getTabDisplayName(tab: NavTab): string {
     case 'legal':
       return 'Legal Pages';
     case 'faqs':
-      return 'Frequently Asked Questions (FAQ)';
+      return 'FAQs';
     case 'inquiries':
       return 'Contact Inquiries';
     case 'send-messages':
       return 'Send Messages (Broadcast)';
-    case 'messages':
-      return 'Messages';
     case 'api-documentation':
       return 'API Documentation';
     case 'admins':
@@ -255,8 +266,8 @@ export default function AdminPanel({
   portalType = 'super_admin',
 }: AdminPanelProps = {}) {
   const isRegularAdminPortal = portalType === 'admin';
-  const superAdminSecretRoute = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'KaJkIoePWm';
-  const regularAdminSecretRoute = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'XqRkPmVzNt';
+  const superAdminSecretRoute = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK';
+  const regularAdminSecretRoute = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'bRkXwTnVzP';
   const activeSecretRoute = isRegularAdminPortal ? regularAdminSecretRoute : superAdminSecretRoute;
   const [admin, setAdmin] = useState<Admin | null>(null);
   const isSuperAdmin = !isRegularAdminPortal && (admin ? admin.role === 'super_admin' : true);
@@ -269,7 +280,7 @@ export default function AdminPanel({
   const [currentTab, setCurrentTab] = useState<NavTab>('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState<boolean>(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState<AdminNotification[]>([]);
@@ -377,9 +388,9 @@ export default function AdminPanel({
     return () => window.removeEventListener('resize', handleResize);
   }, [mobileSidebarOpen]);
 
-  // Ensure tab title shows Moneyara Research
+  // Ensure tab title shows Worth Market Research
   useEffect(() => {
-    document.title = 'Moneyara Research';
+    document.title = 'Worth Market Research';
   }, []);
 
   // Lock body scroll when mobile sidebar is open
@@ -551,14 +562,15 @@ export default function AdminPanel({
   const [viewingLegalPage, setViewingLegalPage] = useState<LegalPage | null>(null);
   const [legalReload, setLegalReload] = useState(0);
 
-  // FAQs CRUD state (Super Admin exclusive)
+  // FAQs CRUD state
   const [faqSubView, setFaqSubView] = useState<'list' | 'create' | 'edit' | 'show'>('list');
   const [editingFaq, setEditingFaq] = useState<Faq | null>(null);
   const [viewingFaq, setViewingFaq] = useState<Faq | null>(null);
   const [faqReload, setFaqReload] = useState(0);
 
   // Dynamic Branding Assets
-  const [adminLogo, setAdminLogo] = useState<string>('/admin-logo-white.png');
+  const logoSettingKey = isRegularAdminPortal ? 'regular_admin_logo' : 'admin_logo';
+  const [adminLogo, setAdminLogo] = useState<string>(`/branding-asset/${logoSettingKey}`);
   const [adminFavicon, setAdminFavicon] = useState<string>('/favicon.ico');
 
   useEffect(() => {
@@ -572,7 +584,7 @@ export default function AdminPanel({
         const favicon = isRegularAdminPortal
           ? (map['regular_admin_favicon'] || map['sub_admin_favicon'] || map['admin_favicon'] || map['site_favicon'])
           : (map['admin_favicon'] || map['site_favicon']);
-        if (logo) setAdminLogo(logo);
+        setAdminLogo(`/branding-asset/${logoSettingKey}?v=${Date.now()}`);
         if (favicon) setAdminFavicon(favicon);
       })
       .catch(() => {});
@@ -586,7 +598,7 @@ export default function AdminPanel({
       const favicon = isRegularAdminPortal
         ? (map['regular_admin_favicon'] || map['sub_admin_favicon'] || map['admin_favicon'] || map['site_favicon'])
         : (map['admin_favicon'] || map['site_favicon']);
-      if (logo) setAdminLogo(logo);
+      setAdminLogo(`/branding-asset/${logoSettingKey}?v=${Date.now()}`);
       if (favicon) setAdminFavicon(favicon);
     };
 
@@ -622,8 +634,8 @@ export default function AdminPanel({
   const applyRouteFromUrl = useCallback(async () => {
     if (typeof window === 'undefined') return;
     const pathname = window.location.pathname;
-    const secretCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'KaJkIoePWm';
-    const regularSecretCode = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'XqRkPmVzNt';
+    const secretCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK';
+    const regularSecretCode = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'bRkXwTnVzP';
     const normalizeSecret = (val: string) => val.replace(/[lL]/g, 'I').toLowerCase().trim();
 
     // Strip leading /admin and secretCode segments
@@ -644,13 +656,8 @@ export default function AdminPanel({
       return;
     }
 
-    if (module === 'send-messages' || module === 'send-message') {
+    if (module === 'send-messages' || module === 'messages' || module === 'send-message') {
       setCurrentTab('send-messages');
-      return;
-    }
-
-    if (module === 'messages' || module === 'all-messages') {
-      setCurrentTab('messages');
       return;
     }
 
@@ -748,6 +755,10 @@ export default function AdminPanel({
       }
     } else if (module === 'invoices' || module === 'invoice' || module === 'orders') {
       setCurrentTab('invoices');
+    } else if (module === 'service-reports' || module === 'service-report') {
+      setCurrentTab('service-reports');
+    } else if (module === 'message-reports' || module === 'message-report') {
+      setCurrentTab('message-reports');
     } else if (module === 'services' || module === 'service') {
       setCurrentTab('services');
       if (action === 'create') {
@@ -1033,8 +1044,8 @@ export default function AdminPanel({
   useEffect(() => {
     if (admin) {
       const path = window.location.pathname.replace(/^\/|\/$/g, '');
-      const secretCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'KaJkIoePWm';
-      const regularSecretCode = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'XqRkPmVzNt';
+      const secretCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK';
+      const regularSecretCode = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'bRkXwTnVzP';
       const normalizeSecret = (val: string) => val.replace(/[lL]/g, 'I').toLowerCase().trim();
       const firstSegment = path.split('/')[0] || '';
 
@@ -1085,15 +1096,9 @@ export default function AdminPanel({
   useEffect(() => {
     if (!admin) return;
 
-    // Task 4: Redirect Super Admin away if attempting to open send-messages or messages tab
-    if (isSuperAdmin && (currentTab === 'send-messages' || currentTab === 'messages')) {
-      setCurrentTab('dashboard');
-      syncUrl('dashboard');
-      return;
-    }
-
-    // Task 5: Redirect Normal Admin away if attempting to open api-documentation tab
-    if (!isSuperAdmin && currentTab === 'api-documentation') {
+    // Keep the Super Admin's Settings module reachable alongside the core admin tabs.
+    const superAdminAllowedTabs: NavTab[] = ['dashboard', 'message-reports', 'api-documentation', 'users', 'kyc', 'mitc', 'settings'];
+    if (isSuperAdmin && !superAdminAllowedTabs.includes(currentTab)) {
       setCurrentTab('dashboard');
       syncUrl('dashboard');
       return;
@@ -1103,35 +1108,6 @@ export default function AdminPanel({
     if (!isSuperAdmin && currentTab === 'admins') {
       setCurrentTab('dashboard');
       syncUrl('dashboard');
-      return;
-    }
-
-    // For regular admin, if current tab is not permitted, switch to first permitted tab
-    if (!isSuperAdmin && !canAccessTab(admin, currentTab)) {
-      const allTabs: NavTab[] = [
-        'dashboard',
-        'kyc',
-        'users',
-        'assign-services',
-        'mitc',
-        'invoices',
-        'services',
-        'service-categories',
-        'service-pricings',
-        'website-content',
-        'content-types',
-        'blog',
-        'legal',
-        'inquiries',
-        'send-messages',
-        'messages',
-        'settings',
-      ];
-      const firstAllowed = allTabs.find((t) => canAccessTab(admin, t));
-      if (firstAllowed) {
-        setCurrentTab(firstAllowed);
-        syncUrl(firstAllowed === 'kyc' ? 'kyc-profiles' : firstAllowed === 'mitc' ? 'mitc-profiles' : firstAllowed);
-      }
       return;
     }
   }, [admin, currentTab, isSuperAdmin, syncUrl]);
@@ -1213,12 +1189,17 @@ export default function AdminPanel({
     }
   }, []);
 
-  // Fetch Dashboard stats when on dashboard tab or on tab switch
+  // Enforce Light Theme
   useEffect(() => {
-    if (!admin) return;
-    if (currentTab === 'dashboard') {
-      void fetchDashboard();
-    }
+    try {
+      localStorage.setItem('trading_theme', 'light');
+    } catch {}
+  }, []);
+
+  // Fetch overview metrics only while the dashboard is active.
+  useEffect(() => {
+    if (!admin || currentTab !== 'dashboard') return;
+    void fetchDashboard();
   }, [admin, currentTab, fetchDashboard, reload]);
 
   // Close notifications dropdown on outside click
@@ -1994,7 +1975,7 @@ export default function AdminPanel({
   if (checking) {
     return (
       <PanelLoader
-        message={`Loading Moneyara ${isRegularAdminPortal ? 'Admin' : 'Super Admin'}…`}
+        message={`Loading ${isRegularAdminPortal ? 'Admin' : 'Super Admin'}…`}
       />
     );
   }
@@ -2043,7 +2024,7 @@ export default function AdminPanel({
   };
 
   return (
-    <div className={`upzet-layout ${darkMode ? 'dark-theme' : ''} ${sidebarCollapsed ? 'sidebar-compact' : ''} ${mobileSidebarOpen ? 'mobile-sidebar-active' : ''}`}>
+    <div className={`upzet-layout ${sidebarCollapsed ? 'sidebar-compact' : ''} ${mobileSidebarOpen ? 'mobile-sidebar-active' : ''}`}>
       {/* Mobile Drawer Backdrop */}
       {mobileSidebarOpen && (
         <div
@@ -2057,11 +2038,11 @@ export default function AdminPanel({
       <aside className={`upzet-sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`}>
         {/* Brand header */}
         <div className="upzet-sidebar-brand">
-          <div className="moneyvia-sidebar-brand-box">
+          <div className="worthmarketresearch-sidebar-brand-box">
             <img
               src={adminLogo || "/admin-logo-white.png"}
-              alt="Moneyara Research"
-              className={`moneyvia-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
+              alt="Worth Market Research"
+              className={`worthmarketresearch-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
             />
           </div>
           <button
@@ -2076,86 +2057,85 @@ export default function AdminPanel({
 
         {/* Sidebar Menu */}
         <div className="upzet-sidebar-content">
-          {/* SECTION: OVERVIEW */}
-          {(canAccessTab(admin, 'dashboard') || isSuperAdmin) && (
-            <>
-              <div className="upzet-menu-category">{!sidebarCollapsed ? 'OVERVIEW' : '—'}</div>
-              <nav className="upzet-nav-list">
-                {canAccessTab(admin, 'dashboard') && (
-                  <button
-                    type="button"
-                    className={`upzet-nav-item ${currentTab === 'dashboard' ? 'active' : ''}`}
-                    onClick={() => handleNavNavigate('dashboard')}
-                    title="Dashboard"
-                  >
-                    <LayoutDashboard size={18} className="nav-icon" />
-                    {!sidebarCollapsed && <span className="nav-title">Dashboard</span>}
-                  </button>
-                )}
-                {isSuperAdmin && (
-                  <button
-                    type="button"
-                    className={`upzet-nav-item ${currentTab === 'admins' ? 'active' : ''}`}
-                    onClick={() => handleNavNavigate('admins')}
-                    title="Admin Management"
-                  >
-                    <UserCog size={18} className="nav-icon" />
-                    {!sidebarCollapsed && <span className="nav-title">Admin</span>}
-                  </button>
-                )}
-              </nav>
-            </>
-          )}
+          <div className="upzet-menu-category">{!sidebarCollapsed ? 'OVERVIEW' : '—'}</div>
+          <nav className="upzet-nav-list">
+            <button
+              type="button"
+              className={`upzet-nav-item ${currentTab === 'dashboard' ? 'active' : ''}`}
+              onClick={() => handleNavNavigate('dashboard')}
+              title="Dashboard"
+            >
+              <LayoutDashboard size={18} className="nav-icon" />
+              {!sidebarCollapsed && <span className="nav-title">Dashboard</span>}
+            </button>
 
-          {/* SECTION: CLIENT & KYC MANAGEMENT */}
-          {(canAccessTab(admin, 'users') || canAccessTab(admin, 'kyc')) && (
-            <>
-              <div className="upzet-menu-category">{!sidebarCollapsed ? 'CLIENT & KYC' : '—'}</div>
-              <nav className="upzet-nav-list">
-                {canAccessTab(admin, 'users') && (
-                  <button
-                    type="button"
-                    className={`upzet-nav-item ${currentTab === 'users' ? 'active' : ''}`}
-                    onClick={() => handleNavNavigate('users', () => setUserSubView('list'))}
-                    title="Clients"
-                  >
-                    <Users size={18} className="nav-icon" />
-                    {!sidebarCollapsed && <span className="nav-title">Clients</span>}
-                  </button>
-                )}
+            <button
+              type="button"
+              className={`upzet-nav-item ${currentTab === 'message-reports' ? 'active' : ''}`}
+              onClick={() => handleNavNavigate('message-reports')}
+              title="Messages"
+            >
+              <MessageSquareText size={18} className="nav-icon" />
+              {!sidebarCollapsed && <span className="nav-title">Messages</span>}
+            </button>
 
-                {canAccessTab(admin, 'kyc') && (
-                  <button
-                    type="button"
-                    className={`upzet-nav-item ${currentTab === 'kyc' ? 'active' : ''}`}
-                    onClick={() => handleNavNavigate('kyc', () => setKycSubView('list'))}
-                    title="KYC Verification"
-                  >
-                    <FileCheck2 size={18} className="nav-icon" />
-                    {!sidebarCollapsed && <span className="nav-title">KYC Verification</span>}
-                  </button>
-                )}
-              </nav>
-            </>
-          )}
+            <button
+              type="button"
+              className={`upzet-nav-item ${currentTab === 'api-documentation' ? 'active' : ''}`}
+              onClick={() => handleNavNavigate('api-documentation')}
+              title="API Documentation"
+            >
+              <FileCode2 size={18} className="nav-icon" />
+              {!sidebarCollapsed && <span className="nav-title">API Documentation</span>}
+            </button>
+          </nav>
 
-          {/* SECTION: SYSTEM */}
-          {canAccessTab(admin, 'settings') && (
-            <>
-              <div className="upzet-menu-category">{!sidebarCollapsed ? 'SYSTEM' : '—'}</div>
-              <nav className="upzet-nav-list">
-                <button
-                  type="button"
-                  className={`upzet-nav-item ${currentTab === 'settings' ? 'active' : ''}`}
-                  onClick={() => handleNavNavigate('settings')}
-                  title="Settings"
-                >
-                  <Settings size={18} className="nav-icon" />
-                  {!sidebarCollapsed && <span className="nav-title">Settings</span>}
-                </button>
-              </nav>
-            </>
-          )}
+          {/* SECTION 1: COMPLIANCE & CLIENTS */}
+          <div className="upzet-menu-category">{!sidebarCollapsed ? 'COMPLIANCE & CLIENTS' : '—'}</div>
+          <nav className="upzet-nav-list">
+            <button
+              type="button"
+              className={`upzet-nav-item ${currentTab === 'users' ? 'active' : ''}`}
+              onClick={() => handleNavNavigate('users', () => setUserSubView('list'))}
+              title="Clients"
+            >
+              <Users size={18} className="nav-icon" />
+              {!sidebarCollapsed && <span className="nav-title">Clients</span>}
+            </button>
+
+            <button
+              type="button"
+              className={`upzet-nav-item ${currentTab === 'kyc' ? 'active' : ''}`}
+              onClick={() => handleNavNavigate('kyc', () => setKycSubView('list'))}
+              title="KYC Verification"
+            >
+              <FileCheck2 size={18} className="nav-icon" />
+              {!sidebarCollapsed && <span className="nav-title">KYC Verification</span>}
+            </button>
+
+            <button
+              type="button"
+              className={`upzet-nav-item ${currentTab === 'mitc' ? 'active' : ''}`}
+              onClick={() => handleNavNavigate('mitc', () => setMitcSubView('list'))}
+              title="MITC Profiles"
+            >
+              <FileSpreadsheet size={18} className="nav-icon" />
+              {!sidebarCollapsed && <span className="nav-title">MITC Profiles</span>}
+            </button>
+          </nav>
+
+          <div className="upzet-menu-category">{!sidebarCollapsed ? 'SETTINGS' : '—'}</div>
+          <nav className="upzet-nav-list">
+            <button
+              type="button"
+              className={`upzet-nav-item ${currentTab === 'settings' ? 'active' : ''}`}
+              onClick={() => handleNavNavigate('settings')}
+              title="Settings"
+            >
+              <Settings size={18} className="nav-icon" />
+              {!sidebarCollapsed && <span className="nav-title">Settings</span>}
+            </button>
+          </nav>
         </div>
       </aside>
 
@@ -2176,28 +2156,18 @@ export default function AdminPanel({
               }}
               aria-label="Toggle sidebar"
             >
-              <Menu size={20} />
+              <SkiperMenuIcon className="w-5 h-5" isOpen={mobileSidebarOpen} />
             </button>
             <div className="topbar-mobile-brand">
               <img
                 src={adminLogo || "/admin-logo-white.png"}
-                alt="Moneyara"
+                alt="Worth Market Research"
                 className="topbar-mobile-logo"
               />
             </div>
           </div>
 
           <div className="topbar-right">
-            {/* Dark Mode Switcher */}
-            <button
-              type="button"
-              className="topbar-icon-btn"
-              onClick={() => setDarkMode(!darkMode)}
-              title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
             {/* Fullscreen */}
             <button
               type="button"
@@ -2262,7 +2232,7 @@ export default function AdminPanel({
                       notifications.map((notif) => {
                         const isKyc = notif.type === 'kyc_submission';
                         const isMitc = notif.type === 'mitc_submission' || !!notif.data?.mitc_profile_id;
-                        const clientName = notif.data?.client_name || notif.kyc_profile?.full_name || notif.user?.name || 'Client';
+                        const clientName = notif.data?.client_name || notif.user?.name || 'Client';
 
                         return (
                           <div
@@ -2323,7 +2293,7 @@ export default function AdminPanel({
               >
                 <span className="profile-avatar">{initials(admin.name)}</span>
                 <span className="profile-name">{admin.name || 'Kevin'}</span>
-                <ChevronDown size={14} className="profile-arrow" />
+                <ChevIcon size={14} isOpen={userDropdownOpen} className="profile-arrow" />
               </button>
 
               {userDropdownOpen && (
@@ -2366,9 +2336,9 @@ export default function AdminPanel({
                         onClick={async () => {
                           try {
                             await exitSuperAdminImpersonation();
-                            window.location.href = `/${process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'KaJkIoePWm'}/admins`;
+                            window.location.href = `/${process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK'}/admins`;
                           } catch {
-                            window.location.href = `/${process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'KaJkIoePWm'}/admins`;
+                            window.location.href = `/${process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK'}/admins`;
                           }
                         }}
                       >
@@ -2397,7 +2367,7 @@ export default function AdminPanel({
                     onClick={logout}
                     disabled={signingOut}
                   >
-                    <LogOut size={15} />
+                    <LogoutIcon size={15} />
                     <span>Sign Out</span>
                   </button>
                 </div>
@@ -2407,65 +2377,223 @@ export default function AdminPanel({
         </header>
 
         {/* Content Area */}
-        <main className="upzet-page-body">
-          {/* Breadcrumb Header (Admin Management, Send Messages and Client Messages have their own rich headers) */}
-          {currentTab !== 'admins' && currentTab !== 'send-messages' && currentTab !== 'messages' && (
-            <div className="upzet-breadcrumb-row">
-              <h1 className="page-main-title">
-                {currentTab === 'dashboard'
-                  ? 'Dashboard'
-                  : currentTab === 'api-documentation'
-                  ? 'REST API Documentation'
-                  : currentTab === 'users'
-                  ? 'User Management'
-                  : currentTab === 'assign-services'
-                  ? 'Assigned Services Management'
-                  : currentTab === 'kyc'
-                  ? 'KYC Verification'
-                  : currentTab === 'mitc'
-                  ? 'MITC Compliance Management'
-                  : currentTab === 'invoices'
-                  ? 'Order Management • Invoices'
-                  : currentTab === 'services'
-                  ? 'Services Management'
-                  : currentTab === 'service-categories'
-                  ? 'Service Categories Management'
-                  : currentTab === 'service-pricings'
-                  ? 'Service Pricing Management'
-                  : currentTab === 'website-content'
-                  ? 'Website Content CMS'
-                  : currentTab === 'content-types'
-                  ? 'Content Types Management'
-                  : currentTab === 'settings'
-                  ? 'Global Website Settings'
-                  : currentTab === 'locations'
-                  ? 'Locations Management'
-                  : currentTab === 'projects'
-                  ? 'Projects Management'
-                  : currentTab === 'about-sections'
-                  ? 'About Sections Management'
-                  : currentTab === 'blog'
-                  ? 'Blog & Research Management'
-                  : currentTab === 'legal'
-                  ? 'Legal Pages Management'
-                  : currentTab === 'faqs'
-                  ? 'Frequently Asked Questions (FAQ)'
-                  : `${currentTab.toUpperCase()} Module`}
-              </h1>
-            </div>
-          )}
+        {(() => {
+          const topMetrics = dashboardData?.metrics;
+          const topTotalUsersCount = topMetrics?.users.total ?? (result?.meta.total ?? 0);
+          const topActiveUsersCount = topMetrics?.users.active ?? 0;
+          const topPendingUsersCount = topMetrics?.users.pending ?? 0;
+
+          const topTotalKycCount = topMetrics?.kyc.total ?? (kycResult?.meta.total ?? 0);
+          const topPendingKycCount = topMetrics?.kyc.pending ?? 0;
+          const topVerifiedKycCount = topMetrics?.kyc.verified ?? 0;
+
+          const topTotalMitcCount = topMetrics?.mitc.total ?? 0;
+          const topPendingMitcCount = topMetrics?.mitc.pending ?? 0;
+          const topAcceptedMitcCount = topMetrics?.mitc.accepted ?? 0;
+
+          const topTotalInquiriesCount = topMetrics?.inquiries.total ?? 0;
+          const topNewInquiriesCount = topMetrics?.inquiries.new ?? 0;
+          const topResolvedInquiriesCount = topMetrics?.inquiries.resolved ?? 0;
+
+          const topTotalServicesCount = topMetrics?.services.total ?? (serviceResult?.meta.total ?? 0);
+          const topActiveServicesCount = topMetrics?.services.active ?? 0;
+          const topTotalPricingsCount = topMetrics?.pricings.total ?? 0;
+          const topKycVerifiedPct = topTotalKycCount > 0 ? Math.round((topVerifiedKycCount / topTotalKycCount) * 100) : 0;
+
+          const topCanUsers = isSuperAdmin || canAccessModule(admin, 'users');
+          const topCanKyc = isSuperAdmin || canAccessModule(admin, 'kyc');
+          const topCanMitc = isSuperAdmin || canAccessModule(admin, 'mitc');
+          const topCanInquiries = isSuperAdmin || canAccessModule(admin, 'inquiries');
+
+          return (
+            <main className="upzet-page-body">
+              {/* Breadcrumb Header (Admin Management has its own rich header inside AdminAccountManager) */}
+              {currentTab === 'dashboard' ? (
+                <div className="dashboard-hero-header">
+                  <div>
+                    <h1 className="dashboard-hero-title" style={{ color: '#000000' }}>Dashboard</h1>
+                    <p className="dashboard-hero-subtitle">
+                      Welcome back! Here&apos;s what&apos;s happening at Worth Market Research.
+                    </p>
+                  </div>
+                  <div className="dashboard-date-badge">
+                    <Calendar size={15} />
+                    <span>
+                      {new Date().toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                      })}
+                    </span>
+                    <ChevronDown size={14} style={{ opacity: 0.7 }} />
+                  </div>
+                </div>
+              ) : currentTab !== 'admins' && canAccessTab(admin, currentTab) ? (
+                <div className="upzet-breadcrumb-row">
+                  <h1 className="page-main-title">
+                    {currentTab === 'send-messages'
+                      ? 'Client Message Center'
+                      : currentTab === 'api-documentation'
+                      ? 'REST API Documentation'
+                      : currentTab === 'users'
+                      ? 'User Management'
+                      : currentTab === 'assign-services'
+                      ? 'Assigned Services Management'
+                      : currentTab === 'kyc'
+                      ? 'KYC Verification'
+                      : currentTab === 'mitc'
+                      ? 'MITC Compliance Management'
+                      : currentTab === 'invoices'
+                      ? 'Order Management • Invoices'
+                      : currentTab === 'services'
+                      ? 'Services Management'
+                      : currentTab === 'service-categories'
+                      ? 'Service Categories Management'
+                      : currentTab === 'service-pricings'
+                      ? 'Service Pricing Management'
+                      : currentTab === 'website-content'
+                      ? 'Website Content CMS'
+                      : currentTab === 'content-types'
+                      ? 'Content Types Management'
+                      : currentTab === 'settings'
+                      ? 'Global Website Settings'
+                      : currentTab === 'locations'
+                      ? 'Locations Management'
+                      : currentTab === 'projects'
+                      ? 'Projects Management'
+                      : currentTab === 'about-sections'
+                      ? 'About Sections Management'
+                      : currentTab === 'blog'
+                      ? 'Blog & Research Management'
+                      : currentTab === 'legal'
+                      ? 'Legal Pages Management'
+                      : currentTab === 'faqs'
+                      ? 'FAQs Management'
+                      : `${currentTab.toUpperCase()} Module`}
+                  </h1>
+                </div>
+              ) : null}
+
+              {/* Cross-module overview belongs on the dashboard, not inside every module. */}
+              {currentTab === 'dashboard' && isSuperAdmin && (
+                <SuperAdminMetricGrid>
+                  <SuperAdminMetricCard
+                    label="KYC Verifications"
+                    value={topTotalKycCount}
+                    detail={`${topPendingKycCount} Pending • ${topVerifiedKycCount} Verified`}
+                    icon={FileCheck2}
+                    theme="theme-indigo"
+                    title="Click to view KYC Profiles"
+                    onClick={() => {
+                      setCurrentTab('kyc');
+                      syncUrl('kyc-profiles');
+                    }}
+                  />
+                  <SuperAdminMetricCard
+                    label="Verified KYC"
+                    value={topVerifiedKycCount}
+                    detail={`${topKycVerifiedPct}% approval rate`}
+                    icon={CheckCircle2}
+                    theme="theme-emerald"
+                    title="Click to view Verified KYC"
+                    onClick={() => {
+                      setCurrentTab('kyc');
+                      syncUrl('kyc-profiles');
+                    }}
+                  />
+                  <SuperAdminMetricCard
+                    label="Advisory Services"
+                    value={topActiveServicesCount}
+                    detail={`${topTotalServicesCount} Total Services`}
+                    icon={Briefcase}
+                    theme="theme-cyan"
+                    title="Click to view Services"
+                    onClick={() => {
+                      setCurrentTab('services');
+                      syncUrl('services');
+                    }}
+                  />
+                  <SuperAdminMetricCard
+                    label="Service Pricing"
+                    value={topTotalPricingsCount}
+                    detail="Active website pricing plans"
+                    icon={CreditCard}
+                    theme="theme-light-yellow"
+                    title="Click to view Service Pricing"
+                    onClick={() => {
+                      setCurrentTab('service-pricings');
+                      syncUrl('service-pricings');
+                    }}
+                  />
+                </SuperAdminMetricGrid>
+              )}
+
+              {currentTab === 'dashboard' && !isSuperAdmin && (topCanUsers || topCanKyc || topCanMitc || topCanInquiries) && (
+                <SuperAdminMetricGrid>
+                  {topCanUsers && (
+                    <SuperAdminMetricCard
+                      label="Registered Clients"
+                      value={topTotalUsersCount}
+                      detail={`${topActiveUsersCount} Active • ${topPendingUsersCount} Pending`}
+                      icon={Users}
+                      theme="theme-indigo"
+                      title="Click to view Users"
+                      onClick={() => {
+                        setCurrentTab('users');
+                        syncUrl('users');
+                      }}
+                    />
+                  )}
+
+                  {topCanKyc && (
+                    <SuperAdminMetricCard
+                      label="KYC Verifications"
+                      value={topTotalKycCount}
+                      detail={`${topPendingKycCount} Pending Audit • ${topVerifiedKycCount} Verified`}
+                      icon={FileCheck2}
+                      theme={topPendingKycCount > 0 ? 'theme-light-yellow' : 'theme-emerald'}
+                      title="Click to view KYC Profiles"
+                      onClick={() => {
+                        setCurrentTab('kyc');
+                        syncUrl('kyc-profiles');
+                      }}
+                    />
+                  )}
+
+                  {topCanMitc && (
+                    <SuperAdminMetricCard
+                      label="MITC Declarations"
+                      value={topTotalMitcCount}
+                      detail={`${topAcceptedMitcCount} Verified • ${topPendingMitcCount} Pending`}
+                      icon={Scale}
+                      theme={topPendingMitcCount > 0 ? 'theme-light-red' : 'theme-emerald'}
+                      title="Click to view MITC Profiles"
+                      onClick={() => {
+                        setCurrentTab('mitc');
+                        syncUrl('mitc-profiles');
+                      }}
+                    />
+                  )}
+
+                  {topCanInquiries && (
+                    <SuperAdminMetricCard
+                      label="Desk Inquiries"
+                      value={topTotalInquiriesCount}
+                      detail={`${topNewInquiriesCount} New • ${topResolvedInquiriesCount} Resolved`}
+                      icon={Mail}
+                      theme="theme-cyan"
+                      title="Click to view Inquiries"
+                      onClick={() => {
+                        setCurrentTab('inquiries');
+                        syncUrl('inquiries');
+                      }}
+                    />
+                  )}
+                </SuperAdminMetricGrid>
+              )}
 
           {/* TAB 1: DYNAMIC ADMIN DASHBOARD */}
-          {currentTab === 'dashboard' && (
-            !canAccessTab(admin, 'dashboard') ? (
-              <PermissionDeniedCard
-                moduleName="Dashboard"
-                admin={admin}
-                title="Dashboard Access Restricted"
-                message="Your administrator account does not have permission to view the Dashboard. Please contact the Super Administrator if you need access."
-                onRefresh={() => void checkSession()}
-              />
-            ) : (() => {
+          {currentTab === 'dashboard' && (() => {
             const metrics = dashboardData?.metrics;
             const totalUsersCount = metrics?.users.total ?? (result?.meta.total ?? 0);
             const activeUsersCount = metrics?.users.active ?? 0;
@@ -2513,9 +2641,8 @@ export default function AdminPanel({
                 <div className="upzet-dashboard-view">
                   <PermissionDeniedCard
                     title="No Permissions Assigned"
-                    message="Your administrator account currently does not have any active module permissions assigned. Please contact the Super Administrator or the Moneyara Support Team to activate access to your required modules."
+                    message="Your administrator account currently does not have any active module permissions assigned. Please contact the Super Administrator or the Support Team to activate access to your required modules."
                     admin={admin}
-                    onRefresh={() => void checkSession()}
                   />
                 </div>
               );
@@ -2523,188 +2650,104 @@ export default function AdminPanel({
 
             return (
               <div className="upzet-dashboard-view">
-                {/* TOP 4 DYNAMIC METRIC CARDS (Filtered by permissions) */}
-                {(canUsers || canKyc || canMitc || canInquiries) && (
-                  <div className="upzet-metrics-row">
-                    {/* 1. Total Registered Users */}
-                    {canUsers && (
-                      <div
-                        className="upzet-metric-card"
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => {
-                          setCurrentTab('users');
-                          syncUrl('users');
-                        }}
-                        title="Click to view Users"
-                      >
-                        <div className="metric-icon-circle blue">
-                          <Users size={22} />
-                        </div>
-                        <div className="metric-info">
-                          <span className="metric-label">Registered Clients</span>
-                          <strong className="metric-value">{totalUsersCount}</strong>
-                          <div className="metric-delta positive">
-                            <ArrowUpRight size={13} />
-                            <span>{activeUsersCount} Active • {pendingUsersCount} Pending</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 2. SEBI KYC Applications */}
-                    {canKyc && (
-                      <div
-                        className="upzet-metric-card"
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => {
-                          setCurrentTab('kyc');
-                          syncUrl('kyc-profiles');
-                        }}
-                        title="Click to view KYC Profiles"
-                      >
-                        <div className={`metric-icon-circle ${pendingKycCount > 0 ? 'orange' : 'green'}`}>
-                          <FileCheck2 size={22} />
-                        </div>
-                        <div className="metric-info">
-                          <span className="metric-label">KYC Verifications</span>
-                          <strong className="metric-value">{totalKycCount}</strong>
-                          <div className={`metric-delta ${pendingKycCount > 0 ? 'negative' : 'positive'}`}>
-                            {pendingKycCount > 0 ? <Clock size={13} /> : <CheckCircle2 size={13} />}
-                            <span>{pendingKycCount} Pending Audit</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 3. MITC Risk Declarations */}
-                    {canMitc && (
-                      <div
-                        className="upzet-metric-card"
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => {
-                          setCurrentTab('mitc');
-                          syncUrl('mitc-profiles');
-                        }}
-                        title="Click to view MITC Profiles"
-                      >
-                        <div className="metric-icon-circle green">
-                          <Scale size={22} />
-                        </div>
-                        <div className="metric-info">
-                          <span className="metric-label">MITC Declarations</span>
-                          <strong className="metric-value">{totalMitcCount}</strong>
-                          <div className="metric-delta positive">
-                            <ArrowUpRight size={13} />
-                            <span>{acceptedMitcCount} Verified • {pendingMitcCount} Pending</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 4. Client Inquiries & Desk Leads */}
-                    {canInquiries && (
-                      <div
-                        className="upzet-metric-card"
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => {
-                          setCurrentTab('inquiries');
-                          syncUrl('inquiries');
-                        }}
-                        title="Click to view Inquiries"
-                      >
-                        <div className="metric-icon-circle blue">
-                          <Mail size={22} />
-                        </div>
-                        <div className="metric-info">
-                          <span className="metric-label">Desk Inquiries</span>
-                          <strong className="metric-value">{totalInquiriesCount}</strong>
-                          <div className="metric-delta positive">
-                            <ArrowUpRight size={13} />
-                            <span>{newInquiriesCount} New • {resolvedInquiriesCount} Resolved</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
 
                 {/* BROADCAST TELEMETRY METRIC CARDS (Filtered by send_messages permission) */}
                 {canMessages && (
                   <div className="upzet-metrics-row" style={{ marginTop: '16px' }}>
                     <div
-                      className="upzet-metric-card"
-                      style={{ cursor: 'pointer' }}
+                      className="upzet-metric-card theme-purple"
                       onClick={() => {
                         setCurrentTab('send-messages');
                         syncUrl('send-messages');
                       }}
                       title="Click to view broadcasts"
                     >
-                      <div className="metric-icon-circle blue">
-                        <MailPlus size={22} />
+                      <div className="metric-card-top">
+                        <div className="metric-card-icon">
+                          <MailPlus size={22} />
+                        </div>
+                        <span className="metric-card-arrow" aria-hidden="true">
+                          <ArrowUpRight size={16} />
+                        </span>
                       </div>
-                      <div className="metric-info">
-                        <span className="metric-label">Total Sent</span>
-                        <strong className="metric-value">{dashboardData?.total_sent ?? 0}</strong>
-                        <small className="text-muted">All-time broadcasts</small>
+                      <div className="metric-card-body">
+                        <span className="metric-card-label">Total Sent</span>
+                        <strong className="metric-card-value">{(dashboardData?.total_sent ?? 0).toLocaleString()}</strong>
+                        <div className="metric-card-subtext">All-time broadcasts</div>
                       </div>
+                      <div className="metric-card-tab" aria-hidden="true" />
                     </div>
 
                     <div
-                      className="upzet-metric-card"
-                      style={{ cursor: 'pointer' }}
+                      className="upzet-metric-card theme-emerald"
                       onClick={() => {
                         setCurrentTab('send-messages');
                         syncUrl('send-messages');
                       }}
                       title="Click to view broadcasts"
                     >
-                      <div className="metric-icon-circle green">
-                        <Clock size={22} />
+                      <div className="metric-card-top">
+                        <div className="metric-card-icon">
+                          <Clock size={22} />
+                        </div>
+                        <span className="metric-card-arrow" aria-hidden="true">
+                          <ArrowUpRight size={16} />
+                        </span>
                       </div>
-                      <div className="metric-info">
-                        <span className="metric-label">Sent Today</span>
-                        <strong className="metric-value">{dashboardData?.sent_today ?? 0}</strong>
-                        <small className="text-muted">Broadcasted today</small>
+                      <div className="metric-card-body">
+                        <span className="metric-card-label">Sent Today</span>
+                        <strong className="metric-card-value">{(dashboardData?.sent_today ?? 0).toLocaleString()}</strong>
+                        <div className="metric-card-subtext">Broadcasted today</div>
                       </div>
+                      <div className="metric-card-tab" aria-hidden="true" />
                     </div>
 
                     <div
-                      className="upzet-metric-card"
-                      style={{ cursor: 'pointer' }}
+                      className="upzet-metric-card theme-light-yellow"
                       onClick={() => {
                         setCurrentTab('send-messages');
                         syncUrl('send-messages');
                       }}
                       title="Click to view recipients"
                     >
-                      <div className="metric-icon-circle orange">
-                        <Users size={22} />
+                      <div className="metric-card-top">
+                        <div className="metric-card-icon">
+                          <Users size={22} />
+                        </div>
+                        <span className="metric-card-arrow" aria-hidden="true">
+                          <ArrowUpRight size={16} />
+                        </span>
                       </div>
-                      <div className="metric-info">
-                        <span className="metric-label">Clients Reached</span>
-                        <strong className="metric-value">{dashboardData?.recipients_reached ?? 0}</strong>
-                        <small className="text-muted">Unique active clients</small>
+                      <div className="metric-card-body">
+                        <span className="metric-card-label">Clients Reached</span>
+                        <strong className="metric-card-value">{(dashboardData?.recipients_reached ?? 0).toLocaleString()}</strong>
+                        <div className="metric-card-subtext">Unique active clients</div>
                       </div>
+                      <div className="metric-card-tab" aria-hidden="true" />
                     </div>
 
                     <div
-                      className="upzet-metric-card"
-                      style={{ cursor: 'pointer' }}
+                      className="upzet-metric-card theme-light-red"
                       onClick={() => {
                         setCurrentTab('send-messages');
                         syncUrl('send-messages');
                       }}
                       title="Click to view unread messages"
                     >
-                      <div className="metric-icon-circle red">
-                        <EyeOff size={22} />
+                      <div className="metric-card-top">
+                        <div className="metric-card-icon">
+                          <EyeOff size={22} />
+                        </div>
+                        <span className="metric-card-arrow" aria-hidden="true">
+                          <ArrowUpRight size={16} />
+                        </span>
                       </div>
-                      <div className="metric-info">
-                        <span className="metric-label">Unread by Clients</span>
-                        <strong className="metric-value">{dashboardData?.unread ?? 0}</strong>
-                        <small className="text-muted">Pending acknowledgment</small>
+                      <div className="metric-card-body">
+                        <span className="metric-card-label">Unread by Clients</span>
+                        <strong className="metric-card-value">{(dashboardData?.unread ?? 0).toLocaleString()}</strong>
+                        <div className="metric-card-subtext highlight-red">Pending acknowledgment</div>
                       </div>
+                      <div className="metric-card-tab" aria-hidden="true" />
                     </div>
                   </div>
                 )}
@@ -2832,29 +2875,31 @@ export default function AdminPanel({
                             </div>
                           </div>
 
-                          <div
-                            style={{
-                              background: 'var(--bg-app)',
-                              border: '1px solid var(--border-color)',
-                              borderRadius: '10px',
-                              padding: '16px',
-                              cursor: 'pointer',
-                            }}
-                            onClick={() => {
-                              setCurrentTab('service-categories');
-                              syncUrl('service-categories');
-                            }}
-                          >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f0fdf4', color: '#16a34a', display: 'grid', placeItems: 'center' }}>
-                                <FolderTree size={16} />
+                          {!isSuperAdmin && (
+                            <div
+                              style={{
+                                background: 'var(--bg-app)',
+                                border: '1px solid var(--border-color)',
+                                borderRadius: '10px',
+                                padding: '16px',
+                                cursor: 'pointer',
+                              }}
+                              onClick={() => {
+                                setCurrentTab('service-categories');
+                                syncUrl('service-categories');
+                              }}
+                            >
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f0fdf4', color: '#16a34a', display: 'grid', placeItems: 'center' }}>
+                                  <FolderTree size={16} />
+                                </div>
+                                <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Service Categories</span>
                               </div>
-                              <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Service Categories</span>
+                              <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                                {totalCategoriesCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>Categories</span>
+                              </div>
                             </div>
-                            <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                              {totalCategoriesCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>Categories</span>
-                            </div>
-                          </div>
+                          )}
 
                           <div
                             style={{
@@ -2880,29 +2925,31 @@ export default function AdminPanel({
                             </div>
                           </div>
 
-                          <div
-                            style={{
-                              background: 'var(--bg-app)',
-                              border: '1px solid var(--border-color)',
-                              borderRadius: '10px',
-                              padding: '16px',
-                              cursor: 'pointer',
-                            }}
-                            onClick={() => {
-                              setCurrentTab('blog');
-                              syncUrl('blog');
-                            }}
-                          >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fae8ff', color: '#a855f7', display: 'grid', placeItems: 'center' }}>
-                                <BookOpen size={16} />
+                          {!isSuperAdmin && (
+                            <div
+                              style={{
+                                background: 'var(--bg-app)',
+                                border: '1px solid var(--border-color)',
+                                borderRadius: '10px',
+                                padding: '16px',
+                                cursor: 'pointer',
+                              }}
+                              onClick={() => {
+                                setCurrentTab('blog');
+                                syncUrl('blog');
+                              }}
+                            >
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fae8ff', color: '#a855f7', display: 'grid', placeItems: 'center' }}>
+                                  <BookOpen size={16} />
+                                </div>
+                                <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Research Articles</span>
                               </div>
-                              <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Research Articles</span>
+                              <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                                {totalBlogsCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>Published</span>
+                              </div>
                             </div>
-                            <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                              {totalBlogsCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>Published</span>
-                            </div>
-                          </div>
+                          )}
                         </div>
 
                         <div style={{ display: 'flex', gap: '10px', marginTop: '16px', flexWrap: 'wrap' }}>
@@ -3043,8 +3090,8 @@ export default function AdminPanel({
                       </div>
                     )}
 
-                    {/* Table 2: Recent MITC Declarations & Compliance Submissions */}
-                    {canMitc && (
+                    {/* Table 2: Recent MITC Declarations & Compliance Submissions (Hidden for Super Admin) */}
+                    {!isSuperAdmin && canMitc && (
                       <div className="upzet-card">
                         <div className="card-header-flex">
                           <div>
@@ -3133,8 +3180,8 @@ export default function AdminPanel({
                       </div>
                     )}
 
-                    {/* Table 3: Recent Contact Inquiries */}
-                    {canInquiries && (
+                    {/* Table 3: Recent Contact Inquiries (Hidden for Super Admin) */}
+                    {!isSuperAdmin && canInquiries && (
                       <div className="upzet-card">
                         <div className="card-header-flex">
                           <div>
@@ -3215,18 +3262,13 @@ export default function AdminPanel({
                 )}
               </div>
             );
-          })())}
+          })()}
 
           {/* PERMISSION CHECK FOR NON-DASHBOARD TABS */}
           {currentTab !== 'dashboard' && !canAccessTab(admin, currentTab) ? (
             <PermissionDeniedCard
               moduleName={getTabDisplayName(currentTab)}
               admin={admin}
-              onGoDashboard={() => {
-                setCurrentTab('dashboard');
-                syncUrl('dashboard');
-              }}
-              onRefresh={() => void checkSession()}
             />
           ) : (
             <>
@@ -3290,58 +3332,44 @@ export default function AdminPanel({
             ) : (
               <div className="upzet-users-view">
                 {/* User Stats Clickable Filter Cards (Total, Active, Inactive) */}
-                <div className="upzet-metrics-row metrics-3-col">
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${status === '' ? 'active-blue' : ''}`}
+                <SuperAdminMetricGrid columns={3}>
+                  <SuperAdminMetricCard
+                    label="Total Clients"
+                    value={stats?.total ?? '—'}
+                    detail="All registered clients"
+                    icon={Users}
+                    theme="theme-indigo"
+                    active={status === ''}
                     onClick={() => {
                       setStatus('');
                       setPage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle blue">
-                      <Users size={20} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Total Clients</span>
-                      <strong className="metric-value">{stats?.total?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">All registered clients</small>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${status === 'active' ? 'active-green' : ''}`}
+                  />
+                  <SuperAdminMetricCard
+                    label="Active Clients"
+                    value={stats?.active ?? '—'}
+                    detail="Active accounts"
+                    icon={UserCheck}
+                    theme="theme-emerald"
+                    active={status === 'active'}
                     onClick={() => {
                       setStatus('active');
                       setPage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle green">
-                      <UserCheck size={20} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Active Clients</span>
-                      <strong className="metric-value">{stats?.active?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Active accounts</small>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${status === 'inactive' ? 'active-orange' : ''}`}
+                  />
+                  <SuperAdminMetricCard
+                    label="Inactive Clients"
+                    value={stats?.inactive ?? '—'}
+                    detail="Paused / inactive"
+                    icon={UserX}
+                    theme="theme-light-yellow"
+                    active={status === 'inactive'}
                     onClick={() => {
                       setStatus('inactive');
                       setPage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle orange">
-                      <UserX size={20} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Inactive Clients</span>
-                      <strong className="metric-value">{stats?.inactive?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Paused / inactive</small>
-                    </div>
-                  </div>
-                </div>
+                  />
+                </SuperAdminMetricGrid>
 
                 {/* Grid.js Style Directory Card */}
                 <div className="upzet-card gridjs-table-card">
@@ -3428,7 +3456,7 @@ export default function AdminPanel({
                     <table className="upzet-table gridjs-table" style={{ tableLayout: 'fixed', width: '100%' }}>
                       <thead>
                         <tr>
-                          <th style={{ width: '24%' }}>
+                          <th style={{ width: '28%' }}>
                             <button
                               type="button"
                               className="gridjs-th-sort"
@@ -3438,7 +3466,7 @@ export default function AdminPanel({
                               {renderSortIcon('name')}
                             </button>
                           </th>
-                          <th style={{ width: '24%' }}>
+                          <th style={{ width: '28%' }}>
                             <button
                               type="button"
                               className="gridjs-th-sort"
@@ -3448,7 +3476,7 @@ export default function AdminPanel({
                               {renderSortIcon('email')}
                             </button>
                           </th>
-                          <th style={{ width: '15%' }}>
+                          <th style={{ width: '20%' }}>
                             <button
                               type="button"
                               className="gridjs-th-sort"
@@ -3458,10 +3486,7 @@ export default function AdminPanel({
                               {renderSortIcon('phone')}
                             </button>
                           </th>
-                          <th style={{ width: '15%' }}>
-                            <span>Password</span>
-                          </th>
-                          <th style={{ width: '12%' }}>
+                          <th style={{ width: '14%' }}>
                             <button
                               type="button"
                               className="gridjs-th-sort"
@@ -3479,7 +3504,7 @@ export default function AdminPanel({
                           <ShimmerTable rowCount={Math.min(perPage, 5)} />
                         ) : loadError ? (
                           <tr>
-                            <td colSpan={6}>
+                            <td colSpan={5}>
                               <div className="upzet-empty-cell">
                                 <p className="text-danger">{loadError}</p>
                                 <button className="upzet-btn-secondary" onClick={() => setReload(v => v + 1)}>
@@ -3490,7 +3515,7 @@ export default function AdminPanel({
                           </tr>
                         ) : !result?.data.length ? (
                           <tr>
-                            <td colSpan={6}>
+                            <td colSpan={5}>
                               <div className="upzet-empty-cell">
                                 <Users size={32} className="text-muted" />
                                 <p>No users found matching your search.</p>
@@ -3554,30 +3579,6 @@ export default function AdminPanel({
                                 <span className="cell-email">{user.email}</span>
                               </td>
                               <td>{user.phone || '—'}</td>
-                              <td>
-                                {user.password ? (
-                                  <span
-                                    style={{
-                                      cursor: 'pointer',
-                                      display: 'inline-block',
-                                      maxWidth: '100%',
-                                      overflow: 'hidden',
-                                      textOverflow: 'ellipsis',
-                                      whiteSpace: 'nowrap',
-                                    }}
-                                    title="Click to copy password"
-                                    onClick={e => {
-                                      e.stopPropagation();
-                                      navigator.clipboard.writeText(user.password || '');
-                                      void toast('Password copied to clipboard');
-                                    }}
-                                  >
-                                    {user.password}
-                                  </span>
-                                ) : (
-                                  '—'
-                                )}
-                              </td>
                               <td>
                                 <span className={`upzet-badge ${user.status}`}>
                                   <span className={`status-dot ${user.status}`} />
@@ -3713,7 +3714,7 @@ export default function AdminPanel({
                                               removeUser(user);
                                             }}
                                           >
-                                            <Trash2 size={14} />
+                                            <TrashIcon size={14} />
                                             <span>Delete</span>
                                           </button>
                                         </>
@@ -3791,7 +3792,6 @@ export default function AdminPanel({
               <PermissionDeniedCard
                 moduleName={getTabDisplayName('assign-services')}
                 admin={admin}
-                onGoDashboard={() => setCurrentTab('dashboard')}
               />
             ) : (
               <AssignedServicesManager admin={admin} />
@@ -3854,75 +3854,56 @@ export default function AdminPanel({
             ) : (
               <div className="upzet-users-view">
                 {/* KYC Stats Metrics Row */}
-                <div className="upzet-metrics-row">
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${kycStatus === '' ? 'active-blue' : ''}`}
+                <SuperAdminMetricGrid>
+                  <SuperAdminMetricCard
+                    label="Total KYC Profiles"
+                    value={kycResult?.stats?.total ?? '—'}
+                    detail="Registered client records"
+                    icon={FileCheck2}
+                    theme="theme-indigo"
+                    active={kycStatus === ''}
                     onClick={() => {
                       setKycStatus('');
                       setKycPage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle blue">
-                      <FileCheck2 size={22} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Total KYC Profiles</span>
-                      <strong className="metric-value">{kycResult?.stats?.total?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Registered client records</small>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${kycStatus === 'pending' ? 'active-orange' : ''}`}
+                  />
+                  <SuperAdminMetricCard
+                    label="Pending Review"
+                    value={kycResult?.stats?.pending ?? '—'}
+                    detail="Awaiting admin verification"
+                    icon={Clock}
+                    theme="theme-light-yellow"
+                    active={kycStatus === 'pending'}
                     onClick={() => {
                       setKycStatus('pending');
                       setKycPage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle orange">
-                      <Clock size={22} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Pending Review</span>
-                      <strong className="metric-value">{kycResult?.stats?.pending?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Awaiting admin verification</small>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${kycStatus === 'verified' ? 'active-green' : ''}`}
+                  />
+                  <SuperAdminMetricCard
+                    label="Verified Profiles"
+                    value={kycResult?.stats?.verified ?? '—'}
+                    detail="Approved documents"
+                    icon={CheckCircle2}
+                    theme="theme-emerald"
+                    active={kycStatus === 'verified'}
                     onClick={() => {
                       setKycStatus('verified');
                       setKycPage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle green">
-                      <CheckCircle2 size={22} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Verified Profiles</span>
-                      <strong className="metric-value">{kycResult?.stats?.verified?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Approved documents</small>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${kycStatus === 'rejected' ? 'active-red' : ''}`}
+                  />
+                  <SuperAdminMetricCard
+                    label="Rejected Profiles"
+                    value={kycResult?.stats?.rejected ?? '—'}
+                    detail="Action required by client"
+                    icon={XCircle}
+                    theme="theme-light-red"
+                    active={kycStatus === 'rejected'}
                     onClick={() => {
                       setKycStatus('rejected');
                       setKycPage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle red">
-                      <XCircle size={22} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Rejected Profiles</span>
-                      <strong className="metric-value">{kycResult?.stats?.rejected?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Action required by client</small>
-                    </div>
-                  </div>
-                </div>
+                  />
+                </SuperAdminMetricGrid>
 
                 {/* Grid.js Style Directory Card */}
                 <div className="upzet-card gridjs-table-card">
@@ -4202,7 +4183,7 @@ export default function AdminPanel({
                                               void removeKyc(item);
                                             }}
                                           >
-                                            <Trash2 size={14} />
+                                            <TrashIcon size={14} />
                                             <span>Delete Profile</span>
                                           </button>
                                         </>
@@ -4218,57 +4199,13 @@ export default function AdminPanel({
                     </table>
                   </div>
 
-                  {/* Grid.js Style Pagination Footer */}
-                  <div className="gridjs-footer-pagination">
-                    <div className="gridjs-results-summary">
-                      Showing <strong>{kycResult?.meta.from ?? 0}</strong> to <strong>{kycResult?.meta.to ?? 0}</strong> of <strong>{kycResult?.meta.total ?? 0}</strong> results
-                    </div>
-
-                    <div className="gridjs-pagination-controls">
-                      <button
-                        type="button"
-                        className="gridjs-nav-btn"
-                        disabled={kycPage <= 1 || kycLoading}
-                        onClick={() => setKycPage(p => Math.max(1, p - 1))}
-                      >
-                        Previous
-                      </button>
-
-                      {(() => {
-                        const lastPage = kycResult?.meta.last_page || 1;
-                        const pages: number[] = [];
-                        const maxButtons = 5;
-                        let start = Math.max(1, kycPage - 2);
-                        let end = Math.min(lastPage, start + maxButtons - 1);
-                        if (end - start < maxButtons - 1) {
-                          start = Math.max(1, end - maxButtons + 1);
-                        }
-                        for (let i = start; i <= end; i++) {
-                          pages.push(i);
-                        }
-                        return pages.map(num => (
-                          <button
-                            key={num}
-                            type="button"
-                            className={`gridjs-page-num ${num === kycPage ? 'active' : ''}`}
-                            disabled={kycLoading}
-                            onClick={() => setKycPage(num)}
-                          >
-                            {num}
-                          </button>
-                        ));
-                      })()}
-
-                      <button
-                        type="button"
-                        className="gridjs-nav-btn"
-                        disabled={!kycResult || kycPage >= (kycResult?.meta.last_page || 1) || kycLoading}
-                        onClick={() => setKycPage(p => Math.min(kycResult?.meta.last_page || 1, p + 1))}
-                      >
-                        Next
-                      </button>
-                    </div>
-                  </div>
+                  {/* Segmented SaaS Pagination Footer */}
+                  <TablePagination
+                    currentPage={kycPage}
+                    lastPage={kycResult?.meta.last_page || 1}
+                    loading={kycLoading}
+                    onPageChange={setKycPage}
+                  />
                 </div>
               </div>
             )
@@ -4356,6 +4293,24 @@ export default function AdminPanel({
             <InvoiceManager apiPrefix="/api/admin" />
           )}
 
+          {/* TAB: REPORT & INSIGHTS - SERVICE REPORTS */}
+          {currentTab === 'service-reports' && (
+            !canAccessTab(admin, 'service-reports') ? (
+              <PermissionDeniedCard
+                moduleName={getTabDisplayName('service-reports')}
+                message="You do not have permission to view Service Reports & Purchase Analytics. Please contact your Super Administrator."
+                admin={admin}
+              />
+            ) : (
+              <ServiceReportsView apiPrefix="/api/admin" />
+            )
+          )}
+
+          {/* TAB: MESSAGES (Sent Messages View from Admin/Researcher Panel) */}
+          {currentTab === 'message-reports' && (
+            <AdminMessagesView />
+          )}
+
           {/* TAB 4: SERVICES MANAGEMENT CRUD */}
           {currentTab === 'services' && (
             serviceSubView === 'create' ? (
@@ -4410,76 +4365,63 @@ export default function AdminPanel({
             ) : (
               <div className="upzet-users-view">
                 {/* Services Stats Metrics Row */}
-                <div className="upzet-metrics-row">
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${serviceStatus === '' && serviceCategoryId === '' ? 'active-blue' : ''}`}
+                <SuperAdminMetricGrid>
+                  <SuperAdminMetricCard
+                    label="Total Services"
+                    value={serviceResult?.stats?.total ?? '—'}
+                    detail="Active financial products"
+                    icon={Briefcase}
+                    theme="theme-indigo"
+                    active={serviceStatus === '' && serviceCategoryId === ''}
                     onClick={() => {
                       setServiceStatus('');
                       setServiceCategoryId('');
                       setServicePage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle blue">
-                      <Briefcase size={22} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Total Services</span>
-                      <strong className="metric-value">{serviceResult?.stats?.total?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Active financial products</small>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${serviceStatus === 'active' ? 'active-green' : ''}`}
+                  />
+                  <SuperAdminMetricCard
+                    label="Active Services"
+                    value={serviceResult?.stats?.active ?? '—'}
+                    detail="Live & client-accessible"
+                    icon={CheckCircle2}
+                    theme="theme-emerald"
+                    active={serviceStatus === 'active'}
                     onClick={() => {
                       setServiceStatus('active');
                       setServicePage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle green">
-                      <CheckCircle2 size={22} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Active Services</span>
-                      <strong className="metric-value">{serviceResult?.stats?.active?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Live & client-accessible</small>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`upzet-metric-card filter-card-clickable ${serviceStatus === 'inactive' ? 'active-red' : ''}`}
+                  />
+                  <SuperAdminMetricCard
+                    label="Inactive Services"
+                    value={serviceResult?.stats?.inactive ?? '—'}
+                    detail="Hidden or archived"
+                    icon={XCircle}
+                    theme="theme-light-red"
+                    active={serviceStatus === 'inactive'}
                     onClick={() => {
                       setServiceStatus('inactive');
                       setServicePage(1);
                     }}
-                  >
-                    <div className="metric-icon-circle red">
-                      <XCircle size={22} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Inactive Services</span>
-                      <strong className="metric-value">{serviceResult?.stats?.inactive?.toLocaleString() ?? '—'}</strong>
-                      <small className="text-muted">Hidden or archived</small>
-                    </div>
-                  </div>
-
-                  <div
-                    className="upzet-metric-card filter-card-clickable"
-                    onClick={() => {
-                      setCurrentTab('service-categories');
-                      syncUrl('service-categories');
-                    }}
-                  >
-                    <div className="metric-icon-circle orange">
-                      <FolderTree size={22} />
-                    </div>
-                    <div className="metric-info">
-                      <span className="metric-label">Service Categories</span>
-                      <strong className="metric-value">{allCategories.length || (categoryResult?.meta.total ?? '—')}</strong>
-                      <small className="text-muted">Classifications active</small>
-                    </div>
-                  </div>
-                </div>
+                  />
+                  <SuperAdminMetricCard
+                    label="Service Categories"
+                    value={allCategories.length || (categoryResult?.meta.total ?? '—')}
+                    detail="Classifications active"
+                    icon={FolderTree}
+                    theme="theme-light-yellow"
+                    onClick={
+                      !isSuperAdmin
+                        ? () => {
+                            setCurrentTab('service-categories');
+                            syncUrl('service-categories');
+                          }
+                        : () => {
+                            setCurrentTab('service-pricings');
+                            syncUrl('service-pricings');
+                          }
+                    }
+                  />
+                </SuperAdminMetricGrid>
 
                     {/* Grid.js Style Directory Card */}
                     <div className="upzet-card gridjs-table-card">
@@ -4767,7 +4709,7 @@ export default function AdminPanel({
                                                   removeService(item);
                                                 }}
                                               >
-                                                <Trash2 size={14} />
+                                                <TrashIcon size={14} />
                                                 <span>Delete</span>
                                               </button>
                                             </>
@@ -4784,56 +4726,12 @@ export default function AdminPanel({
                       </div>
 
                       {/* Services Pagination Footer */}
-                      <div className="gridjs-footer-pagination">
-                        <div className="gridjs-results-summary">
-                          Showing <strong>{serviceResult?.meta.from ?? 0}</strong> to <strong>{serviceResult?.meta.to ?? 0}</strong> of <strong>{serviceResult?.meta.total ?? 0}</strong> results
-                        </div>
-
-                        <div className="gridjs-pagination-controls">
-                          <button
-                            type="button"
-                            className="gridjs-nav-btn"
-                            disabled={servicePage <= 1 || serviceLoading}
-                            onClick={() => setServicePage(p => Math.max(1, p - 1))}
-                          >
-                            Previous
-                          </button>
-
-                          {(() => {
-                            const lastPage = serviceResult?.meta.last_page || 1;
-                            const pages: number[] = [];
-                            const maxButtons = 5;
-                            let start = Math.max(1, servicePage - 2);
-                            let end = Math.min(lastPage, start + maxButtons - 1);
-                            if (end - start < maxButtons - 1) {
-                              start = Math.max(1, end - maxButtons + 1);
-                            }
-                            for (let i = start; i <= end; i++) {
-                              pages.push(i);
-                            }
-                            return pages.map(num => (
-                              <button
-                                key={num}
-                                type="button"
-                                className={`gridjs-page-num ${num === servicePage ? 'active' : ''}`}
-                                disabled={serviceLoading}
-                                onClick={() => setServicePage(num)}
-                              >
-                                {num}
-                              </button>
-                            ));
-                          })()}
-
-                          <button
-                            type="button"
-                            className="gridjs-nav-btn"
-                            disabled={!serviceResult || servicePage >= (serviceResult?.meta.last_page || 1) || serviceLoading}
-                            onClick={() => setServicePage(p => Math.min(serviceResult?.meta.last_page || 1, p + 1))}
-                          >
-                            Next
-                          </button>
-                        </div>
-                      </div>
+                      <TablePagination
+                        currentPage={servicePage}
+                        lastPage={serviceResult?.meta.last_page || 1}
+                        loading={serviceLoading}
+                        onPageChange={setServicePage}
+                      />
                     </div>
                   </div>
                 )
@@ -4895,83 +4793,63 @@ export default function AdminPanel({
             ) : (
                   <div className="upzet-users-view">
                     {/* Categories Stats Metrics Row */}
-                    <div className="upzet-metrics-row">
-                      <div
-                        className={`upzet-metric-card filter-card-clickable ${categoryStatus === '' ? 'active-blue' : ''}`}
+                    <SuperAdminMetricGrid>
+                      <SuperAdminMetricCard
+                        label="Total Categories"
+                        value={categoryResult?.meta.total ?? allCategories.length}
+                        detail="Active product classifications"
+                        icon={FolderTree}
+                        theme="theme-indigo"
+                        active={categoryStatus === ''}
                         onClick={() => {
                           setCategoryStatus('');
                           setCategoryPage(1);
                         }}
-                      >
-                        <div className="metric-icon-circle orange">
-                          <FolderTree size={22} />
-                        </div>
-                        <div className="metric-info">
-                          <span className="metric-label">Total Categories</span>
-                          <strong className="metric-value">{categoryResult?.meta.total?.toLocaleString() ?? allCategories.length.toLocaleString() ?? '—'}</strong>
-                          <small className="text-muted">Active product classifications</small>
-                        </div>
-                      </div>
-
-                      <div
-                        className={`upzet-metric-card filter-card-clickable ${categoryStatus === 'active' ? 'active-green' : ''}`}
+                      />
+                      <SuperAdminMetricCard
+                        label="Active Categories"
+                        value={
+                          allCategories.length
+                            ? allCategories.filter(c => c.status === 'active').length
+                            : (categoryResult?.data ? categoryResult.data.filter(c => c.status === 'active').length : '—')
+                        }
+                        detail="Visible in catalog"
+                        icon={CheckCircle2}
+                        theme="theme-emerald"
+                        active={categoryStatus === 'active'}
                         onClick={() => {
                           setCategoryStatus('active');
                           setCategoryPage(1);
                         }}
-                      >
-                        <div className="metric-icon-circle green">
-                          <CheckCircle2 size={22} />
-                        </div>
-                        <div className="metric-info">
-                          <span className="metric-label">Active Categories</span>
-                          <strong className="metric-value">
-                            {allCategories.length
-                              ? allCategories.filter(c => c.status === 'active').length.toLocaleString()
-                              : (categoryResult?.data ? categoryResult.data.filter(c => c.status === 'active').length.toLocaleString() : '—')}
-                          </strong>
-                          <small className="text-muted">Visible in catalog</small>
-                        </div>
-                      </div>
-
-                      <div
-                        className={`upzet-metric-card filter-card-clickable ${categoryStatus === 'inactive' ? 'active-red' : ''}`}
+                      />
+                      <SuperAdminMetricCard
+                        label="Inactive Categories"
+                        value={
+                          allCategories.length
+                            ? allCategories.filter(c => c.status === 'inactive').length
+                            : (categoryResult?.data ? categoryResult.data.filter(c => c.status === 'inactive').length : '—')
+                        }
+                        detail="Draft or hidden"
+                        icon={XCircle}
+                        theme="theme-light-red"
+                        active={categoryStatus === 'inactive'}
                         onClick={() => {
                           setCategoryStatus('inactive');
                           setCategoryPage(1);
                         }}
-                      >
-                        <div className="metric-icon-circle red">
-                          <XCircle size={22} />
-                        </div>
-                        <div className="metric-info">
-                          <span className="metric-label">Inactive Categories</span>
-                          <strong className="metric-value">
-                            {allCategories.length
-                              ? allCategories.filter(c => c.status === 'inactive').length.toLocaleString()
-                              : (categoryResult?.data ? categoryResult.data.filter(c => c.status === 'inactive').length.toLocaleString() : '—')}
-                          </strong>
-                          <small className="text-muted">Draft or hidden</small>
-                        </div>
-                      </div>
-
-                      <div
-                        className="upzet-metric-card filter-card-clickable"
+                      />
+                      <SuperAdminMetricCard
+                        label="Total Services"
+                        value={serviceResult?.stats?.total ?? '—'}
+                        detail="Linked across all categories"
+                        icon={Briefcase}
+                        theme="theme-light-yellow"
                         onClick={() => {
                           setCurrentTab('services');
                           syncUrl('services');
                         }}
-                      >
-                        <div className="metric-icon-circle blue">
-                          <Briefcase size={22} />
-                        </div>
-                        <div className="metric-info">
-                          <span className="metric-label">Total Services</span>
-                          <strong className="metric-value">{serviceResult?.stats?.total?.toLocaleString() ?? '—'}</strong>
-                          <small className="text-muted">Linked across all categories</small>
-                        </div>
-                      </div>
-                    </div>
+                      />
+                    </SuperAdminMetricGrid>
 
                     {/* Grid.js Style Category Directory Card */}
                     <div className="upzet-card gridjs-table-card">
@@ -5240,7 +5118,7 @@ export default function AdminPanel({
                                                   removeCategory(item);
                                                 }}
                                               >
-                                                <Trash2 size={14} />
+                                                <TrashIcon size={14} />
                                                 <span>Delete</span>
                                               </button>
                                             </>
@@ -5671,7 +5549,7 @@ export default function AdminPanel({
                                           void removeLocation(item);
                                         }}
                                       >
-                                        <Trash2 size={14} />
+                                        <TrashIcon size={14} />
                                         <span>Delete</span>
                                       </button>
                                     </div>
@@ -6136,7 +6014,7 @@ export default function AdminPanel({
                                           void removeProject(item);
                                         }}
                                       >
-                                        <Trash2 size={14} />
+                                        <TrashIcon size={14} />
                                         <span>Delete</span>
                                       </button>
                                     </div>
@@ -6594,7 +6472,7 @@ export default function AdminPanel({
                                           void removeAboutSection(item);
                                         }}
                                       >
-                                        <Trash2 size={14} />
+                                        <TrashIcon size={14} />
                                         <span>Delete</span>
                                       </button>
                                     </div>
@@ -7014,33 +6892,33 @@ export default function AdminPanel({
             )
           )}
 
-          {/* TAB: FAQ MANAGEMENT CRUD (Super Admin Exclusive) */}
+          {/* TAB: FAQS */}
           {currentTab === 'faqs' && isSuperAdmin && (
             faqSubView === 'create' ? (
               <FaqForm
                 faq={null}
-                onBack={() => {
-                  setFaqSubView('list');
-                  syncUrl('faqs');
-                }}
                 onSaved={() => {
                   setFaqSubView('list');
-                  setFaqReload(v => v + 1);
+                  setFaqReload((r) => r + 1);
+                  syncUrl('faqs');
+                }}
+                onBack={() => {
+                  setFaqSubView('list');
                   syncUrl('faqs');
                 }}
               />
             ) : faqSubView === 'edit' && editingFaq ? (
               <FaqForm
                 faq={editingFaq}
-                onBack={() => {
-                  setFaqSubView('list');
-                  setEditingFaq(null);
-                  syncUrl('faqs');
-                }}
                 onSaved={() => {
                   setFaqSubView('list');
                   setEditingFaq(null);
-                  setFaqReload(v => v + 1);
+                  setFaqReload((r) => r + 1);
+                  syncUrl('faqs');
+                }}
+                onBack={() => {
+                  setFaqSubView('list');
+                  setEditingFaq(null);
                   syncUrl('faqs');
                 }}
               />
@@ -7055,12 +6933,12 @@ export default function AdminPanel({
                 onEdit={(f) => {
                   setEditingFaq(f);
                   setFaqSubView('edit');
-                  syncUrl(`faq/edit/${encodeSecureId(f.id)}`);
+                  syncUrl(`faqs/edit/${encodeSecureId(f.id)}`);
                 }}
                 onDelete={() => {
                   setFaqSubView('list');
                   setViewingFaq(null);
-                  setFaqReload(v => v + 1);
+                  setFaqReload((r) => r + 1);
                   syncUrl('faqs');
                 }}
               />
@@ -7070,17 +6948,17 @@ export default function AdminPanel({
                 onCreateClick={() => {
                   setEditingFaq(null);
                   setFaqSubView('create');
-                  syncUrl('faq/create');
+                  syncUrl('faqs/create');
                 }}
                 onEditClick={(f) => {
                   setEditingFaq(f);
                   setFaqSubView('edit');
-                  syncUrl(`faq/edit/${encodeSecureId(f.id)}`);
+                  syncUrl(`faqs/edit/${encodeSecureId(f.id)}`);
                 }}
                 onViewClick={(f) => {
                   setViewingFaq(f);
                   setFaqSubView('show');
-                  syncUrl(`faq/show/${encodeSecureId(f.id)}`);
+                  syncUrl(`faqs/show/${encodeSecureId(f.id)}`);
                 }}
               />
             )
@@ -7091,13 +6969,8 @@ export default function AdminPanel({
             <MessageCenter canSend={hasPermission(admin, 'send_messages', 'create')} />
           )}
 
-          {/* TAB: CLIENT MESSAGES (Card View - 3 per row) - Hidden for Super Admin */}
-          {currentTab === 'messages' && !isSuperAdmin && (
-            <AdminMessagesView />
-          )}
-
-          {/* TAB: API DOCUMENTATION - Hidden for Normal Admin as per Task 5 */}
-          {currentTab === 'api-documentation' && isSuperAdmin && (
+          {/* TAB: API DOCUMENTATION */}
+          {currentTab === 'api-documentation' && (
             <ApiDocumentationView
               apiDocs={apiDocs}
               loading={loadingDocs}
@@ -7107,6 +6980,8 @@ export default function AdminPanel({
             </>
           )}
         </main>
+          );
+        })()}
       </div>
 
     </div>

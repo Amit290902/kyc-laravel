@@ -1,9 +1,13 @@
 'use client';
 
 import { useState, useRef, useEffect, type FormEvent } from 'react';
-import { ArrowRight, Lock, Mail, KeyRound, ArrowLeft, RefreshCw, ShieldCheck, ShieldAlert, Eye, EyeOff } from 'lucide-react';
+import { motion, easeOut } from 'framer-motion';
+import { MoveRight, Lock, Mail, KeyRound, ArrowLeft, RefreshCw, ShieldCheck, ShieldAlert, Eye, EyeOff } from 'lucide-react';
+import { ArrowIcon } from '@/components/ui/skiper-ui/skiper99';
+import { SkiperInput, SkiperOtpDigit } from '@/components/v1/skiper68';
 import { clientApi, ClientApiError, clientErrorMessage, setClientToken } from '@/lib/clientApi';
 import { toast } from '@/lib/alerts';
+import MarketStreamShowcase from './MarketStreamShowcase';
 import type { ClientUser, ApiResult, LoginOtpData, FieldErrors } from '@/lib/types';
 
 interface ClientLoginProps {
@@ -14,7 +18,7 @@ interface ClientLoginProps {
 export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'Moneyara Research';
+      document.title = 'Worth Market Research';
       try {
         localStorage.removeItem('admin_impersonating');
         localStorage.removeItem('impersonated_user_name');
@@ -42,6 +46,35 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
     useRef<HTMLInputElement>(null),
   ];
 
+  // Motion variants from @spectrumui/login-card
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.7,
+        staggerChildren: 0.08,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 16 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: easeOut },
+    },
+  };
+
+  const buttonVariants = {
+    hover: {
+      scale: 1.015,
+      transition: { duration: 0.2 },
+    },
+    tap: { scale: 0.985 },
+  };
+
   // Submit credentials (Step 1)
   async function submitCredentials(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,39 +83,25 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
     setNoticeMessage(null);
 
     try {
-      const result = await clientApi<ApiResult<LoginOtpData | (ClientUser & { token?: string })>>('/login', {
+      const result = await clientApi<ApiResult<LoginOtpData>>('/login', {
         method: 'POST',
         body: JSON.stringify({ email, password }),
       });
 
-      /* OTP flow temporarily disabled
-      if (result?.data && 'requires_otp' in result.data && result.data.requires_otp) {
+      if (result?.data?.requires_otp) {
         setStep('otp');
         setOtp(['', '', '', '']);
         setNoticeMessage(null);
+        if (result.data.dev_otp) {
+          const code = result.data.dev_otp.replace(/\D/g, '').slice(0, 4);
+          setOtp(code.split(''));
+          await verifyOtpCode(email, code);
+          return;
+        }
         void toast('Verification code dispatched to your registered email address.');
         setTimeout(() => {
           inputRefs[0].current?.focus();
         }, 150);
-        return;
-      }
-      */
-
-      const userData = result?.data as (ClientUser & { token?: string }) | undefined;
-      if (userData?.token) {
-        try {
-          localStorage.removeItem('admin_impersonating');
-          localStorage.removeItem('impersonated_user_name');
-          localStorage.removeItem('impersonated_user_id');
-          sessionStorage.removeItem('admin_impersonating');
-          document.cookie = 'admin_impersonating=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
-        } catch {}
-        setClientToken(userData.token);
-      }
-
-      void toast(result?.message || 'Login successful! Welcome to your Client Portal.');
-      if (userData) {
-        onLogin(userData);
       }
     } catch (error) {
       const errMsg = clientErrorMessage(error);
@@ -148,10 +167,18 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
     setErrors({});
     setNoticeMessage(null);
     try {
-      await clientApi<ApiResult<{ email: string }>>('/resend-otp', {
+      const result = await clientApi<ApiResult<{ email: string; dev_otp?: string }>>('/resend-otp', {
         method: 'POST',
         body: JSON.stringify({ email }),
       });
+
+      if (result.data?.dev_otp) {
+        const code = result.data.dev_otp.replace(/\D/g, '').slice(0, 4);
+        setOtp(code.split(''));
+        await verifyOtpCode(email, code);
+        return;
+      }
+
       setOtp(['', '', '', '']);
       void toast('A new 4-digit verification code has been dispatched to your email.');
       setTimeout(() => {
@@ -189,7 +216,23 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
   }
 
   function handleDigitChange(index: number, value: string) {
-    const char = value.replace(/\D/g, '').slice(-1);
+    const enteredDigits = value.replace(/\D/g, '').slice(0, 4);
+    if (enteredDigits.length > 1) {
+      const updated = [...otp];
+      enteredDigits.split('').forEach((digit, offset) => {
+        if (index + offset < updated.length) updated[index + offset] = digit;
+      });
+      setOtp(updated);
+      setNoticeMessage(null);
+
+      const code = updated.join('');
+      if (code.length === 4 && !updated.includes('') && !busy) {
+        void verifyOtpCode(email, code);
+      }
+      return;
+    }
+
+    const char = enteredDigits.slice(-1);
     const updated = [...otp];
     updated[index] = char;
     setOtp(updated);
@@ -205,346 +248,336 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
     }
   }
 
+  const logoSrc = logo || '/branding-asset/site_logo';
+
   return (
-    <main className="upzet-login-wrapper">
-      <div className="upzet-login-container">
-        <div className="upzet-login-card">
+    <main className="spectrum-login-wrapper">
+      <div className="spectrum-bg-glow-1" />
+      <div className="spectrum-bg-glow-2" />
+
+      <div className="spectrum-login-main-layout">
+        <div className="spectrum-login-split-container">
+          {/* Left Column: 3D Perspective Market Cards Stream (Unfold Format with Worth Market Research Data) */}
+          <div className="spectrum-showcase-column">
+            <MarketStreamShowcase />
+          </div>
+
+          {/* Right Column: Existing Login Form (Unchanged UI and Backend Connection) */}
+          <div className="spectrum-form-column">
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="spectrum-card"
+            >
           {step === 'credentials' ? (
             /* STEP 1: Email and Password */
-            <form onSubmit={submitCredentials} className="upzet-form">
-              <div className="upzet-card-title">
-                <div className="client-login-logo-box">
-                  <img src={logo || "/client-logo.png"} alt="Moneyara Research" className="client-login-logo-img" />
+            <form onSubmit={submitCredentials} className="spectrum-form" autoComplete="off">
+              <motion.div variants={itemVariants} style={{ textAlign: 'center' }}>
+                <div className="spectrum-logo-badge">
+                  <img
+                    src={logoSrc}
+                    alt="Worth Market Research"
+                  />
                 </div>
-                <h2>Client Portal Login</h2>
-                <p>Sign in to access your portfolio, advisory signals, and compliance documents.</p>
-              </div>
+                <div className="spectrum-portal-tag">
+                  <span>Client Login</span>
+                </div>
+                <div className="spectrum-card-title">
+                  <h1>Welcome back</h1>
+                  <p>Sign in to access your portfolio, live advisory signals & compliance records</p>
+                </div>
+              </motion.div>
 
               {noticeMessage && (
-                <div
-                  className="client-access-notice-box"
-                  style={{
-                    padding: '12px 14px',
-                    borderRadius: '8px',
-                    background: 'rgba(239, 68, 68, 0.08)',
-                    border: '1px solid rgba(239, 68, 68, 0.3)',
-                    color: '#b91c1c',
-                    fontSize: '13px',
-                    lineHeight: '1.45',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '10px',
-                    marginBottom: '18px',
-                    boxShadow: '0 1px 3px rgba(239, 68, 68, 0.08)',
-                  }}
-                >
-                  <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: '2px', color: '#dc2626' }} />
+                <motion.div variants={itemVariants} className="spectrum-alert-notice">
+                  <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: '2px', color: '#f87171' }} />
                   <div>
-                    <strong style={{ display: 'block', fontWeight: 700, marginBottom: '2px', color: '#991b1b' }}>
-                      Access Denied
+                    <strong style={{ display: 'block', fontWeight: 600, color: '#ffffff', marginBottom: '2px' }}>
+                      Access Notice
                     </strong>
                     <span>{noticeMessage}</span>
                   </div>
-                </div>
+                </motion.div>
               )}
 
-              <div className="upzet-field-group">
+              <motion.div variants={itemVariants} className="spectrum-field">
                 <label htmlFor="client-email">Registered Email</label>
-                <div className="upzet-input-icon-box">
-                  <Mail className="input-icon" size={16} />
-                  <input
+                <div className="spectrum-input-wrapper">
+                  <SkiperInput
                     id="client-email"
                     name="email"
                     type="email"
-                    autoComplete="email"
-                    placeholder="client@example.com"
+                    autoComplete="new-password"
+                    placeholder="Enter your email address"
                     value={email}
                     onChange={e => {
                       setEmail(e.target.value);
                       setNoticeMessage(null);
                     }}
                     required
+                    className="spectrum-input"
                   />
+                  <Mail className="spectrum-input-icon" size={17} />
                 </div>
-                {errors.email && <small className="upzet-field-error">{errors.email[0]}</small>}
-              </div>
+                {errors.email && <div className="spectrum-field-error">{errors.email[0]}</div>}
+              </motion.div>
 
-              <div className="upzet-field-group">
+              <motion.div variants={itemVariants} className="spectrum-field">
                 <label htmlFor="client-password">Password</label>
-                <div className="upzet-input-icon-box">
-                  <Lock className="input-icon" size={16} />
+                <div className="spectrum-input-wrapper">
                   <input
                     id="client-password"
                     name="password"
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="current-password"
-                    placeholder="Enter password"
+                    placeholder="Enter your password"
                     value={password}
                     onChange={e => {
                       setPassword(e.target.value);
                       setNoticeMessage(null);
                     }}
                     required
+                    className="spectrum-input"
                   />
+                  <Lock className="spectrum-input-icon" size={17} />
                   <button
                     type="button"
-                    className="password-toggle-btn"
+                    className="spectrum-input-toggle"
                     onClick={() => setShowPassword(!showPassword)}
                     tabIndex={-1}
                     aria-label="Toggle password visibility"
                   >
-                    {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
-                {errors.password && <small className="upzet-field-error">{errors.password[0]}</small>}
-              </div>
+                {errors.password && <div className="spectrum-field-error">{errors.password[0]}</div>}
+              </motion.div>
 
-              <div className="upzet-form-remember" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <label className="remember-checkbox">
+              <motion.div variants={itemVariants} className="spectrum-form-row">
+                <label className="spectrum-checkbox-label">
                   <input type="checkbox" defaultChecked />
                   <span>Remember me</span>
                 </label>
                 <button
                   type="button"
-                  onClick={() => { setStep('forgot'); setErrors({}); }}
-                  className="client-forgot-btn"
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--primary-teal, #10b981)',
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    cursor: 'pointer',
-                    textDecoration: 'underline',
-                    textUnderlineOffset: '3px',
-                    transition: 'all 0.25s ease-in-out',
+                  onClick={() => {
+                    setEmail('');
+                    setStep('forgot');
+                    setErrors({});
+                    setNoticeMessage(null);
                   }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.color = '#34d399';
-                    e.currentTarget.style.textShadow = '0 0 8px rgba(16, 185, 129, 0.75), 0 0 16px rgba(16, 185, 129, 0.4)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.color = 'var(--primary-teal, #10b981)';
-                    e.currentTarget.style.textShadow = 'none';
-                  }}
+                  className="spectrum-link-btn"
                 >
                   Forgot Password?
                 </button>
-              </div>
+              </motion.div>
 
-              <button type="submit" className="upzet-btn-primary" disabled={busy}>
-                {busy ? (
-                  <>
-                    <span className="upzet-spinner-sm" />
-                    <span>Verifying Credentials…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Log In</span>
-                    <ArrowRight size={16} />
-                  </>
-                )}
-              </button>
-
-              <div className="upzet-auth-footer">
-                <ShieldCheck size={14} />
-                <span>Protected by 4-digit Two-Factor Authentication</span>
-              </div>
+              <motion.div variants={itemVariants} style={{ display: 'flex', justifyContent: 'center' }}>
+                <motion.button
+                  variants={buttonVariants}
+                  whileHover="hover"
+                  whileTap="tap"
+                  type="submit"
+                  className="spectrum-btn-submit"
+                  disabled={busy}
+                >
+                  <span style={{ fontWeight: 600 }}>
+                    {busy ? 'Signing in…' : 'Sign in'}
+                  </span>
+                </motion.button>
+              </motion.div>
             </form>
           ) : step === 'otp' ? (
-            /* STEP 2: 4-Digit OTP Verification (Manual Entry) */
-            <form onSubmit={handleOtpSubmit} className="upzet-form">
-              <div className="upzet-card-title">
-                <div className="client-login-logo-box">
-                  <img src={logo || "/client-logo.png"} alt="Moneyara Research" className="client-login-logo-img" />
+            /* STEP 2: 4-Digit OTP Verification */
+            <form onSubmit={handleOtpSubmit} className="spectrum-form">
+              <motion.div variants={itemVariants} style={{ textAlign: 'center' }}>
+                <div className="spectrum-logo-badge">
+                  <KeyRound size={28} style={{ color: '#10b981' }} />
                 </div>
-                <div className="otp-icon-header">
-                  <KeyRound size={22} className="text-emerald-500" />
+                <div className="spectrum-portal-tag">
+                  <span>Step 2 of 2</span>
                 </div>
-                <h2>Two-Step Verification</h2>
-                <p>
-                  A 4-digit verification code was sent to <strong className="text-slate-800">{email}</strong>
-                </p>
-              </div>
+                <div className="spectrum-card-title">
+                  <h1>Two-Step Verification</h1>
+                  <p>
+                    A 4-digit verification code has been dispatched to{' '}
+                    <strong style={{ color: '#f8fafc' }}>{email}</strong>
+                  </p>
+                </div>
+              </motion.div>
 
               {noticeMessage && (
-                <div
-                  className="client-access-notice-box"
-                  style={{
-                    padding: '12px 14px',
-                    borderRadius: '8px',
-                    background: 'rgba(239, 68, 68, 0.08)',
-                    border: '1px solid rgba(239, 68, 68, 0.3)',
-                    color: '#b91c1c',
-                    fontSize: '13px',
-                    lineHeight: '1.45',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '10px',
-                    marginBottom: '18px',
-                    boxShadow: '0 1px 3px rgba(239, 68, 68, 0.08)',
-                  }}
-                >
-                  <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: '2px', color: '#dc2626' }} />
+                <motion.div variants={itemVariants} className="spectrum-alert-notice">
+                  <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: '2px', color: '#f87171' }} />
                   <div>
-                    <strong style={{ display: 'block', fontWeight: 700, marginBottom: '2px', color: '#991b1b' }}>
-                      Access Denied
+                    <strong style={{ display: 'block', fontWeight: 600, color: '#ffffff', marginBottom: '2px' }}>
+                      Notice
                     </strong>
                     <span>{noticeMessage}</span>
                   </div>
-                </div>
+                </motion.div>
               )}
 
-              <div className="upzet-otp-boxes">
-                {otp.map((digit, idx) => (
-                  <input
-                    key={idx}
-                    ref={inputRefs[idx]}
-                    type="text"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    maxLength={1}
-                    value={digit}
-                    onChange={e => handleDigitChange(idx, e.target.value)}
-                    onKeyDown={e => handleKeyDown(idx, e)}
-                    className={`upzet-otp-digit ${digit ? 'filled' : ''}`}
-                    disabled={busy}
-                    autoFocus={idx === 0}
-                  />
-                ))}
-              </div>
-
-              {errors.otp && <p className="upzet-field-error text-center">{errors.otp[0]}</p>}
-
-              <button type="submit" className="upzet-btn-primary" disabled={busy || otp.join('').length !== 4}>
-                {busy ? (
-                  <>
-                    <span className="upzet-spinner-sm" />
-                    <span>Entering Client Portal…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Confirm & Enter Dashboard</span>
-                    <ArrowRight size={16} />
-                  </>
+              <motion.div variants={itemVariants}>
+                <div className="spectrum-otp-container">
+                  {otp.map((digit, idx) => (
+                    <SkiperOtpDigit
+                      key={idx}
+                      ref={inputRefs[idx]}
+                      digit={digit}
+                      onChange={e => handleDigitChange(idx, e.target.value)}
+                      onKeyDown={e => handleKeyDown(idx, e)}
+                      className={`spectrum-otp-digit ${digit ? 'filled' : ''}`}
+                      autoComplete={idx === 0 ? 'one-time-code' : 'off'}
+                      maxLength={idx === 0 ? 4 : 1}
+                      disabled={busy}
+                      autoFocus={idx === 0}
+                    />
+                  ))}
+                </div>
+                {errors.otp && (
+                  <p className="spectrum-field-error" style={{ textAlign: 'center', paddingLeft: 0 }}>
+                    {errors.otp[0]}
+                  </p>
                 )}
-              </button>
+              </motion.div>
 
-              <div className="upzet-otp-actions">
+              <motion.div variants={itemVariants} style={{ display: 'flex', justifyContent: 'center' }}>
+                <motion.button
+                  variants={buttonVariants}
+                  whileHover="hover"
+                  whileTap="tap"
+                  type="submit"
+                  className="spectrum-btn-submit"
+                  disabled={busy || otp.join('').length !== 4}
+                >
+                  <span style={{ fontWeight: 600 }}>
+                    {busy ? 'Entering Client Portal…' : 'Confirm & Enter Dashboard'}
+                  </span>
+                </motion.button>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="spectrum-otp-nav">
                 <button
                   type="button"
-                  className="upzet-link-btn"
+                  className="spectrum-nav-link accent"
                   onClick={resendCode}
                   disabled={resending || busy}
                 >
-                  <RefreshCw size={14} className={resending ? 'rotating' : ''} />
+                  <RefreshCw
+                    size={14}
+                    style={{
+                      animation: resending ? 'spin 1s linear infinite' : 'none',
+                    }}
+                  />
                   <span>{resending ? 'Resending…' : 'Resend Code'}</span>
                 </button>
 
                 <button
                   type="button"
-                  className="upzet-link-btn text-muted"
+                  className="spectrum-nav-link"
                   onClick={() => {
                     setStep('credentials');
+                    setNoticeMessage(null);
                   }}
                   disabled={busy}
                 >
                   <ArrowLeft size={14} />
                   <span>Back to login</span>
                 </button>
-              </div>
+              </motion.div>
             </form>
           ) : (
             /* STEP 3: Forgot Password Request */
-            <form onSubmit={handleForgotSubmit} className="upzet-form">
-              <div className="upzet-card-title">
-                <div className="client-login-logo-box">
-                  <img src={logo || "/client-logo.png"} alt="Moneyara Research" className="client-login-logo-img" />
+            <form onSubmit={handleForgotSubmit} className="spectrum-form" autoComplete="off">
+              <motion.div variants={itemVariants} style={{ textAlign: 'center' }}>
+                <div className="spectrum-logo-badge">
+                  <Mail size={28} style={{ color: '#10b981' }} />
                 </div>
-                <h2>Reset Password</h2>
-                <p>Enter your registered email address to receive a 5-minute password reset link.</p>
-              </div>
+                <div className="spectrum-portal-tag">
+                  <span>Password Assistance</span>
+                </div>
+                <div className="spectrum-card-title">
+                  <h1>Reset Password</h1>
+                  <p>Enter your registered email address to receive a secure 5-minute recovery link</p>
+                </div>
+              </motion.div>
 
               {noticeMessage && (
-                <div
-                  className="client-access-notice-box"
-                  style={{
-                    padding: '12px 14px',
-                    borderRadius: '8px',
-                    background: 'rgba(239, 68, 68, 0.08)',
-                    border: '1px solid rgba(239, 68, 68, 0.3)',
-                    color: '#b91c1c',
-                    fontSize: '13px',
-                    lineHeight: '1.45',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '10px',
-                    marginBottom: '18px',
-                    boxShadow: '0 1px 3px rgba(239, 68, 68, 0.08)',
-                  }}
-                >
-                  <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: '2px', color: '#dc2626' }} />
+                <motion.div variants={itemVariants} className="spectrum-alert-notice">
+                  <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: '2px', color: '#f87171' }} />
                   <div>
-                    <strong style={{ display: 'block', fontWeight: 700, marginBottom: '2px', color: '#991b1b' }}>
-                      Access Denied
+                    <strong style={{ display: 'block', fontWeight: 600, color: '#ffffff', marginBottom: '2px' }}>
+                      Notice
                     </strong>
                     <span>{noticeMessage}</span>
                   </div>
-                </div>
+                </motion.div>
               )}
 
-              <div className="upzet-field-group">
+              <motion.div variants={itemVariants} className="spectrum-field">
                 <label htmlFor="client-forgot-email">Registered Email</label>
-                <div className="upzet-input-icon-box">
-                  <Mail className="input-icon" size={16} />
+                <div className="spectrum-input-wrapper">
                   <input
                     id="client-forgot-email"
+                    name="recovery-email"
                     type="email"
+                    autoComplete="new-password"
                     required
-                    placeholder="client@example.com"
+                    placeholder="Enter your email address"
                     value={email}
-                    onChange={e => setEmail(e.target.value)}
+                    onChange={e => {
+                      setEmail(e.target.value);
+                      setNoticeMessage(null);
+                    }}
+                    className="spectrum-input"
                   />
+                  <Mail className="spectrum-input-icon" size={17} />
                 </div>
-                {errors.email && <small className="upzet-field-error">{errors.email[0]}</small>}
-              </div>
+                {errors.email && <div className="spectrum-field-error">{errors.email[0]}</div>}
+              </motion.div>
 
-              <button type="submit" className="upzet-btn-primary" disabled={busy}>
-                {busy ? (
-                  <>
-                    <span className="upzet-spinner-sm" />
-                    <span>Sending Reset Link…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Send Password Reset Link</span>
-                    <ArrowRight size={16} />
-                  </>
-                )}
-              </button>
+              <motion.div variants={itemVariants} style={{ display: 'flex', justifyContent: 'center' }}>
+                <motion.button
+                  variants={buttonVariants}
+                  whileHover="hover"
+                  whileTap="tap"
+                  type="submit"
+                  className="spectrum-btn-submit"
+                  disabled={busy}
+                >
+                  <span style={{ fontWeight: 600 }}>
+                    {busy ? 'Sending Reset Link…' : 'Send Recovery Link'}
+                  </span>
+                </motion.button>
+              </motion.div>
 
-              <div className="upzet-otp-actions" style={{ justifyContent: 'center' }}>
+              <motion.div variants={itemVariants} style={{ display: 'flex', justifyContent: 'center', marginTop: '14px' }}>
                 <button
                   type="button"
-                  className="upzet-link-btn text-muted"
+                  className="spectrum-nav-link"
                   onClick={() => {
                     setStep('credentials');
                     setErrors({});
+                    setNoticeMessage(null);
                   }}
                   disabled={busy}
                 >
                   <ArrowLeft size={14} />
                   <span>Back to login</span>
                 </button>
-              </div>
+              </motion.div>
             </form>
           )}
-        </div>
-
-        <div className="upzet-copyright-note">
-          <p>© {new Date().getFullYear()} Moneyara Research. All rights reserved.</p>
+          </motion.div>
         </div>
       </div>
-    </main>
-  );
+
+      <div className="spectrum-copyright">
+        <p>© {new Date().getFullYear()} Worth Market Research. All rights reserved.</p>
+      </div>
+    </div>
+  </main>
+);
 }

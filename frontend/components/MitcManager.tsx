@@ -22,6 +22,7 @@ import { toast } from '@/lib/alerts';
 import { encodeSecureId } from '@/lib/secureId';
 import type { MitcProfile, MitcProfileList, MitcSortBy, SortDir } from '@/lib/types';
 import ShimmerTable from './ShimmerTable';
+import { SuperAdminMetricCard, SuperAdminMetricGrid } from './SuperAdminMetricCard';
 
 const REJECT_PRESETS = [
   'Signature specimen blurry / illegible',
@@ -192,75 +193,59 @@ export default function MitcManager({
   return (
     <div className="upzet-users-view">
       {/* 4 Stats Metrics Cards (Matching KYC) */}
-      <div className="upzet-metrics-row">
-        <div
-          className={`upzet-metric-card filter-card-clickable ${statusFilter === '' ? 'active-blue' : ''}`}
+      <SuperAdminMetricGrid>
+        <SuperAdminMetricCard
+          label="Total MITC Profiles"
+          value={stats.total.toLocaleString()}
+          detail="Registered agreements"
+          icon={FileSpreadsheet}
+          theme="theme-indigo"
+          active={statusFilter === ''}
           onClick={() => {
             setStatusFilter('');
             setPage(1);
           }}
-        >
-          <div className="metric-icon-circle blue">
-            <FileSpreadsheet size={22} />
-          </div>
-          <div className="metric-info">
-            <span className="metric-label">Total MITC Profiles</span>
-            <strong className="metric-value">{stats.total.toLocaleString()}</strong>
-            <small className="text-muted">Registered agreements</small>
-          </div>
-        </div>
+        />
 
-        <div
-          className={`upzet-metric-card filter-card-clickable ${statusFilter === 'pending' ? 'active-orange' : ''}`}
+        <SuperAdminMetricCard
+          label="Pending Verification"
+          value={stats.pending.toLocaleString()}
+          detail="Awaiting compliance review"
+          icon={Clock}
+          theme="theme-light-yellow"
+          active={statusFilter === 'pending'}
           onClick={() => {
             setStatusFilter('pending');
             setPage(1);
           }}
-        >
-          <div className="metric-icon-circle orange">
-            <Clock size={22} />
-          </div>
-          <div className="metric-info">
-            <span className="metric-label">Pending Verification</span>
-            <strong className="metric-value">{stats.pending.toLocaleString()}</strong>
-            <small className="text-muted">Awaiting compliance review</small>
-          </div>
-        </div>
+        />
 
-        <div
-          className={`upzet-metric-card filter-card-clickable ${statusFilter === 'verified' ? 'active-green' : ''}`}
+        <SuperAdminMetricCard
+          label="Verified Agreements"
+          value={stats.verified.toLocaleString()}
+          detail="Approved & verified"
+          icon={CheckCircle2}
+          theme="theme-emerald"
+          active={statusFilter === 'verified'}
           onClick={() => {
             setStatusFilter('verified');
             setPage(1);
           }}
-        >
-          <div className="metric-icon-circle green">
-            <CheckCircle2 size={22} />
-          </div>
-          <div className="metric-info">
-            <span className="metric-label">Verified Agreements</span>
-            <strong className="metric-value">{stats.verified.toLocaleString()}</strong>
-            <small className="text-muted">Approved &amp; verified</small>
-          </div>
-        </div>
+        />
 
-        <div
-          className={`upzet-metric-card filter-card-clickable ${statusFilter === 'rejected' ? 'active-red' : ''}`}
+        <SuperAdminMetricCard
+          label="Rejected Profiles"
+          value={stats.rejected.toLocaleString()}
+          detail="Requires client revision"
+          icon={XCircle}
+          theme="theme-light-red"
+          active={statusFilter === 'rejected'}
           onClick={() => {
             setStatusFilter('rejected');
             setPage(1);
           }}
-        >
-          <div className="metric-icon-circle red">
-            <XCircle size={22} />
-          </div>
-          <div className="metric-info">
-            <span className="metric-label">Rejected Profiles</span>
-            <strong className="metric-value">{stats.rejected.toLocaleString()}</strong>
-            <small className="text-muted">Requires client revision</small>
-          </div>
-        </div>
-      </div>
+        />
+      </SuperAdminMetricGrid>
 
       {/* Directory Card */}
       <div className="upzet-card gridjs-table-card">

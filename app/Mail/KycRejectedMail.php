@@ -22,7 +22,7 @@ class KycRejectedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Moneyara Research');
+        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
         return new Envelope(
             subject: "Action Required: KYC Verification Update - {$brand}",
         );
@@ -30,7 +30,7 @@ class KycRejectedMail extends Mailable
 
     public function content(): Content
     {
-        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Moneyara Research');
+        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
         return new Content(
             view: 'emails.kyc-rejected',
             with: [

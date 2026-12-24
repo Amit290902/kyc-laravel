@@ -3,13 +3,13 @@
 <head>
     @php
         $siteSettings = app(\App\Services\SiteDataService::class)->getSettings();
-        $defaultDescription = 'Actionable market research for disciplined traders and long-term investors by Moneyara Research. SEBI Reg. ' . ($siteSettings['sebi_registration_no'] ?? 'N/A') . ' | BSE Enlistment No. ' . ($siteSettings['bse_enlistment_number'] ?? 'N/A') . '.';
+        $defaultDescription = 'Actionable market research for disciplined traders and long-term investors by Worth Market Research. SEBI Reg. ' . ($siteSettings['sebi_registration_no'] ?? 'N/A') . ' | BSE Enlistment No. ' . ($siteSettings['bse_enlistment_number'] ?? 'N/A') . '.';
     @endphp
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ html_entity_decode((string) ($title ?? 'Moneyara Research | SEBI-Registered Market Intelligence'), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</title>
+    <title>{{ html_entity_decode((string) ($title ?? 'Worth Market Research | SEBI-Registered Market Intelligence'), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</title>
     <meta name="description" content="{{ $description ?? $defaultDescription }}">
 
     {{-- Favicon --}}
@@ -46,15 +46,19 @@
     @stack('styles')
 </head>
 <body>
-    <x-header />
+    @if (! ($hideChrome ?? false))
+        <x-header />
+    @endif
 
     <main id="main-content">
         {{ $slot }}
     </main>
 
-    <x-footer />
+    @if (! ($hideChrome ?? false))
+        <x-footer />
 
-    <x-disclaimer-modal :content="$siteSettings['site_disclaimer_content'] ?? ''" />
+        <x-disclaimer-modal :content="$siteSettings['site_disclaimer_content'] ?? ''" />
+    @endif
 
     @stack('scripts')
 </body>

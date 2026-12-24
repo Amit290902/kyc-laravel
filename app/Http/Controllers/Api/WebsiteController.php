@@ -829,7 +829,7 @@ class WebsiteController extends Controller
             } else {
                 $userEmail = !empty($email)
                     ? $email
-                    : ('client_' . time() . '_' . rand(1000, 9999) . '@moneyara.client');
+                    : ('client_' . time() . '_' . rand(1000, 9999) . '@worthmarket.client');
 
                 // Find user by email or mobile
                 $user = User::where('email', $userEmail)->first();
@@ -866,7 +866,7 @@ class WebsiteController extends Controller
                 $user->save();
 
                 // Dispatch Registration Welcome Email if valid email provided
-                if ($isNewUser && filter_var($userEmail, FILTER_VALIDATE_EMAIL) && !str_ends_with($userEmail, '@moneyara.client')) {
+                if ($isNewUser && filter_var($userEmail, FILTER_VALIDATE_EMAIL) && !str_ends_with($userEmail, '@worthmarket.client')) {
                     app(\App\Services\AuthEmailService::class)->sendWelcomeClient($user, $plainPassword, url('/client/login'));
                 }
             }

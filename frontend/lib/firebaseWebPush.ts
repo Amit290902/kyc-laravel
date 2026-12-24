@@ -25,14 +25,14 @@ declare global {
   }
 }
 
-const DEVICE_ID_KEY = 'moneyara_web_device_id';
+const DEVICE_ID_KEY = 'worthmarket_web_device_id';
 const FIREBASE_SDK_VERSION = '12.4.0';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'AIzaSyBfJQx-AjDplCQmNsOw-QnnNoeRPOGobeQ',
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || 'moneyararesearch.firebaseapp.com',
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'moneyararesearch',
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || 'moneyararesearch.firebasestorage.app',
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || 'worthmarketresearch.firebaseapp.com',
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'worthmarketresearch',
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || 'worthmarketresearch.firebasestorage.app',
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || '451282373660',
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || '1:451282373660:web:3d3d073f083fd74dca63d9',
 };

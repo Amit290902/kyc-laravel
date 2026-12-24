@@ -58,89 +58,7 @@ Route::get('/run-artisan-migrate', function () {
         $errors[] = 'Cache Clear: ' . $e->getMessage();
     }
 
-    // 3. Fallback verification: ensure user_services table exists
-    try {
-        if (!Schema::hasTable('user_services')) {
-            DB::statement("CREATE TABLE IF NOT EXISTS `user_services` (
-              `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
-              `user_id` bigint(20) UNSIGNED NOT NULL,
-              `service_id` bigint(20) UNSIGNED NOT NULL,
-              `service_category_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `service_name` varchar(255) DEFAULT NULL,
-              `category_name` varchar(255) DEFAULT NULL,
-              `service_pricing_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `plan_name` varchar(255) DEFAULT NULL,
-              `start_date` date DEFAULT NULL,
-              `end_date` date DEFAULT NULL,
-              `assigned_by_admin_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `status` varchar(30) NOT NULL DEFAULT 'active',
-              `notes` text DEFAULT NULL,
-              `created_at` timestamp NULL DEFAULT NULL,
-              `updated_at` timestamp NULL DEFAULT NULL,
-              PRIMARY KEY (`id`),
-              KEY `user_services_user_id_service_id_index` (`user_id`, `service_id`),
-              KEY `user_services_service_id_index` (`service_id`),
-              KEY `user_services_status_index` (`status`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-            $results[] = "Fallback Action: Created 'user_services' table directly in database.";
-        } else {
-            $results[] = "Check: 'user_services' table is active and verified.";
-        }
-
-        // View client_services
-        DB::statement("CREATE OR REPLACE VIEW `client_services` AS SELECT * FROM `user_services`");
-        $results[] = "Check: 'client_services' view is active.";
-    } catch (\Throwable $e) {
-        $errors[] = 'user_services table setup: ' . $e->getMessage();
-    }
-
-    // 4. Fallback verification: ensure invoices table exists
-    try {
-        if (!Schema::hasTable('invoices')) {
-            DB::statement("CREATE TABLE IF NOT EXISTS `invoices` (
-              `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
-              `uuid` char(36) NOT NULL,
-              `invoice_number` varchar(60) NOT NULL,
-              `user_id` bigint(20) UNSIGNED NOT NULL,
-              `user_service_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `service_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `service_pricing_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `service_name` varchar(255) NOT NULL,
-              `category_name` varchar(255) DEFAULT NULL,
-              `plan_name` varchar(255) DEFAULT NULL,
-              `duration` varchar(100) DEFAULT NULL,
-              `start_date` date DEFAULT NULL,
-              `end_date` date DEFAULT NULL,
-              `subtotal` decimal(12,2) NOT NULL DEFAULT 0.00,
-              `tax_rate` decimal(5,2) NOT NULL DEFAULT 18.00,
-              `tax_amount` decimal(12,2) NOT NULL DEFAULT 0.00,
-              `total_amount` decimal(12,2) NOT NULL DEFAULT 0.00,
-              `currency` varchar(10) NOT NULL DEFAULT 'INR',
-              `status` varchar(30) NOT NULL DEFAULT 'pending',
-              `cancellation_reason` text DEFAULT NULL,
-              `approved_by_admin_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `approved_at` timestamp NULL DEFAULT NULL,
-              `cancelled_by_admin_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `cancelled_at` timestamp NULL DEFAULT NULL,
-              `created_by_admin_id` bigint(20) UNSIGNED DEFAULT NULL,
-              `pdf_file_path` varchar(255) DEFAULT NULL,
-              `notes` text DEFAULT NULL,
-              `created_at` timestamp NULL DEFAULT NULL,
-              `updated_at` timestamp NULL DEFAULT NULL,
-              PRIMARY KEY (`id`),
-              UNIQUE KEY `invoices_uuid_unique` (`uuid`),
-              UNIQUE KEY `invoices_invoice_number_unique` (`invoice_number`),
-              KEY `invoices_user_id_index` (`user_id`),
-              KEY `invoices_status_index` (`status`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-            DB::statement('ALTER TABLE `invoices` ADD CONSTRAINT `invoices_user_service_id_foreign` FOREIGN KEY (`user_service_id`) REFERENCES `user_services` (`id`) ON DELETE SET NULL');
-            $results[] = "Fallback Action: Created 'invoices' table directly in database.";
-        } else {
-            $results[] = "Check: 'invoices' table is active and verified.";
-        }
-    } catch (\Throwable $e) {
-        $errors[] = 'invoices table setup: ' . $e->getMessage();
-    }
+    // 3. Unused tables (user_services, invoices) are intentionally omitted in kyc-laravel.
 
     $isOk = empty($errors);
     $html = '<!DOCTYPE html><html><head><title>Database Migration & Setup</title><meta name="viewport" content="width=device-width, initial-scale=1">';
@@ -166,8 +84,8 @@ Route::get('/run-artisan-migrate', function () {
 // without dependency on storage:link symlinks or Nginx static try_files rules.
 Route::get('/branding-asset/{key}', function (string $key) {
     $defaults = [
-        'site_logo' => 'moneyara-logo-transparent.webp',
-        'admin_logo' => 'moneyara-logo-transparent.webp',
+        'site_logo' => 'worthmarket-logo-transparent.webp',
+        'admin_logo' => 'worthmarket-logo-transparent.webp',
         'regular_admin_logo' => 'regular-admin-logo.png',
         'sub_admin_logo' => 'regular-admin-logo.png',
         'client_logo' => 'client-logo.png',
@@ -178,7 +96,7 @@ Route::get('/branding-asset/{key}', function (string $key) {
         'site_loader' => 'loader-logo-mark.png',
         'payment_qr' => 'payment-qr.png',
         'favicon' => 'favicon.ico',
-        'logo' => 'moneyara-logo-transparent.webp',
+        'logo' => 'worthmarket-logo-transparent.webp',
     ];
 
     if (!array_key_exists($key, $defaults)) {
@@ -242,7 +160,7 @@ Route::get('/branding-asset/{key}', function (string $key) {
         if (file_exists($defaultCand) && !is_dir($defaultCand)) {
             $foundFile = $defaultCand;
         } elseif (in_array($key, ['site_logo', 'admin_logo', 'logo', 'regular_admin_logo', 'sub_admin_logo'])) {
-            foreach (['moneyara-logo-transparent.webp', 'logo.png', 'admin-logo-white.png', 'sidebar-logo.png', 'client-logo.png'] as $fb) {
+            foreach (['worthmarket-logo-transparent.webp', 'logo.png', 'admin-logo-white.png', 'sidebar-logo.png', 'client-logo.png'] as $fb) {
                 $fbPath = public_path($fb);
                 if (file_exists($fbPath) && filesize($fbPath) > 1000) {
                     $foundFile = $fbPath;
@@ -489,8 +407,8 @@ Route::prefix('api/admin')->group(function () {
     });
 });
 
-// Super Admin Panel Entry (redirect root to Super Admin console)
-Route::redirect('/', '/KaJkIoePWm')->name('home');
+// Direct KYC entry on root URL
+Route::get('/', [PublicController::class, 'kyc'])->name('home');
 
 // Public Website Routes
 Route::controller(PublicController::class)->group(function () {
@@ -529,6 +447,8 @@ Route::controller(PublicController::class)->group(function () {
     // Interactive Form Submissions
     Route::post('/contact', 'submitContact')->name('contact.submit');
     Route::post('/kyc', 'submitKyc')->name('kyc.submit');
+    Route::post('/kyc/save-step', 'saveKycStep')->name('kyc.save-step');
+    Route::post('/kyc/lookup-progress', 'lookupKycProgress')->name('kyc.lookup-progress');
     Route::post('/kyc/digio/video/initiate', [\App\Http\Controllers\Client\DigioKycController::class, 'initiateVideo'])->name('kyc.digio.video');
     Route::post('/kyc/digio/video/upload', [\App\Http\Controllers\Client\DigioKycController::class, 'uploadVideo'])->name('kyc.digio.video.upload');
     Route::post('/kyc/digio/esign/initiate', [\App\Http\Controllers\Client\DigioKycController::class, 'initiateEsign'])->name('kyc.digio.esign');
@@ -559,10 +479,11 @@ Route::match(['get', 'post'], '/cron/kyc-send-mails', [\App\Http\Controllers\Cro
 // Global External REST API v1 (for CRM, Trading Bot & third-party integrations)
 Route::match(['get', 'post'], '/api/v1/get-messages', [\App\Http\Controllers\Admin\MessageController::class, 'getMessages'])->name('api.v1.get-messages');
 Route::match(['get', 'post'], '/api/get-messages', [\App\Http\Controllers\Admin\MessageController::class, 'getMessages'])->name('api.get-messages');
+Route::post('/api/v1/send-message', [\App\Http\Controllers\Admin\MessageController::class, 'sendExternal'])->name('api.v1.send-message');
+Route::post('/api/send-message', [\App\Http\Controllers\Admin\MessageController::class, 'sendExternal'])->name('api.send-message');
 
-Route::prefix('api/v1')->middleware(['external.api.token', 'auth:admin', 'regular_admin'])->group(function () {
+Route::prefix('api/v1')->middleware(['external.api.token', 'auth:admin'])->group(function () {
     Route::get('company-details', [\App\Http\Controllers\Admin\MessageController::class, 'companyDetails']);
-    Route::post('send-message', [\App\Http\Controllers\Admin\MessageController::class, 'sendExternal']);
     Route::get('messages', [\App\Http\Controllers\Admin\MessageController::class, 'index']);
     Route::get('recipients', [\App\Http\Controllers\Admin\MessageController::class, 'recipients']);
     Route::get('services', [\App\Http\Controllers\Admin\MessageController::class, 'services']);

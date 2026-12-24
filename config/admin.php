@@ -37,6 +37,6 @@ return [
     | Super admin account and fixed developer OTP recipient for testing.
     |
     */
-    'super_admin_email' => env('SUPER_ADMIN_EMAIL', 'moneyararesearch@gmail.com'),
+    'super_admin_email' => env('SUPER_ADMIN_EMAIL', 'worthmarketresearch@gmail.com'),
     'super_admin_otp_email' => env('SUPER_ADMIN_OTP_EMAIL', 'Priyankasingh191982@gmail.com'),
 ];

@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Reset Your Password | Moneyara Research"
-    description="Set a new secure password for your Moneyara Research client or administrator account."
+    title="Reset Your Password | Worth Market Research"
+    description="Set a new secure password for your Worth Market Research client or administrator account."
 >
     <style>
         .reset-page-section {

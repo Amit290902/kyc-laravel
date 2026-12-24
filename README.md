@@ -1,6 +1,6 @@
 # Unified Trading Application (Laravel 12 + Blade + Vite + moneyVia Admin)
 
-A single, unified Laravel 12 application integrating both the high-converting SEBI-compliant **Moneyara Research Public Website** and the **moneyVia Admin Panel** backed by MySQL `trading_laravel`.
+A single, unified Laravel 12 application integrating both the high-converting SEBI-compliant **Worth Market Research Public Website** and the **moneyVia Admin Panel** backed by MySQL `trading_laravel`.
 
 ```text
 ONE LARAVEL PROJECT

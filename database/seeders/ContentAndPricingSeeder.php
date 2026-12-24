@@ -237,7 +237,7 @@ class ContentAndPricingSeeder extends Seeder
                 'key' => 'about_band_eyebrow',
                 'label' => 'About Band Eyebrow',
                 'type' => 'text',
-                'value' => 'ABOUT MONEYARA RESEARCH',
+                'value' => 'ABOUT WORTH MARKET RESEARCH',
                 'sort_order' => 20,
             ],
             [
@@ -253,7 +253,7 @@ class ContentAndPricingSeeder extends Seeder
                 'key' => 'about_band_description',
                 'label' => 'About Band Description',
                 'type' => 'textarea',
-                'value' => 'Moneyara Research was founded with an unyielding commitment — to make institutional-grade research accessible, actionable, and transparent for disciplined market participants.',
+                'value' => 'Worth Market Research was founded with an unyielding commitment — to make institutional-grade research accessible, actionable, and transparent for disciplined market participants.',
                 'sort_order' => 22,
             ],
             [
@@ -333,7 +333,7 @@ class ContentAndPricingSeeder extends Seeder
                 'key' => 'about_hero_eyebrow',
                 'label' => 'About Page Eyebrow',
                 'type' => 'text',
-                'value' => 'ABOUT MONEYARA RESEARCH',
+                'value' => 'ABOUT WORTH MARKET RESEARCH',
                 'sort_order' => 1,
             ],
             [
@@ -349,7 +349,7 @@ class ContentAndPricingSeeder extends Seeder
                 'key' => 'about_hero_description',
                 'label' => 'About Page Hero Description',
                 'type' => 'textarea',
-                'value' => 'We turn complex market movement into clear, actionable insight — helping investors and traders execute decisions with total confidence under Moneyara Research.',
+                'value' => 'We turn complex market movement into clear, actionable insight — helping investors and traders execute decisions with total confidence under Worth Market Research.',
                 'sort_order' => 3,
             ],
             [
@@ -561,7 +561,7 @@ class ContentAndPricingSeeder extends Seeder
                 'key' => 'contact_hero_eyebrow',
                 'label' => 'Contact Page Eyebrow',
                 'type' => 'text',
-                'value' => 'MONEYARA RESEARCH',
+                'value' => 'WORTH MARKET RESEARCH',
                 'sort_order' => 1,
             ],
             [
@@ -577,7 +577,7 @@ class ContentAndPricingSeeder extends Seeder
                 'key' => 'contact_hero_description',
                 'label' => 'Contact Page Hero Description',
                 'type' => 'textarea',
-                'value' => 'Your information is processed in strict compliance with SEBI standards. Our compliance and onboarding specialists at Moneyara Research will guide you through every step.',
+                'value' => 'Your information is processed in strict compliance with SEBI standards. Our compliance and onboarding specialists at Worth Market Research will guide you through every step.',
                 'sort_order' => 3,
             ],
             [
@@ -585,7 +585,7 @@ class ContentAndPricingSeeder extends Seeder
                 'key' => 'contact_email_display',
                 'label' => 'Support Email Display',
                 'type' => 'text',
-                'value' => 'support@moneyara.com',
+                'value' => 'support@worthmarket.com',
                 'sort_order' => 10,
             ],
             [
@@ -668,14 +668,14 @@ class ContentAndPricingSeeder extends Seeder
 
         // 5. Initial Global Settings
         $settings = [
-            ['key' => 'site_name', 'value' => 'Moneyara Research', 'type' => 'text', 'group' => 'general', 'label' => 'Website Brand Name'],
+            ['key' => 'site_name', 'value' => 'Worth Market Research', 'type' => 'text', 'group' => 'general', 'label' => 'Website Brand Name'],
             ['key' => 'company_tagline', 'value' => 'SEBI-Registered Market Intelligence', 'type' => 'text', 'group' => 'general', 'label' => 'Company Tagline'],
-            ['key' => 'company_email', 'value' => 'support@moneyara.com', 'type' => 'text', 'group' => 'contact', 'label' => 'Support Email Address'],
+            ['key' => 'company_email', 'value' => 'support@worthmarket.com', 'type' => 'text', 'group' => 'contact', 'label' => 'Support Email Address'],
             ['key' => 'company_phone', 'value' => '+91 1234567890', 'type' => 'text', 'group' => 'contact', 'label' => 'Support Phone Number'],
             ['key' => 'company_address', 'value' => 'Seoni, Madhya Pradesh, 480661, India', 'type' => 'textarea', 'group' => 'contact', 'label' => 'Registered Office Address'],
             ['key' => 'sebi_reg_number', 'value' => 'N/A', 'type' => 'text', 'group' => 'compliance', 'label' => 'SEBI Registration Number'],
             ['key' => 'bse_enlistment_number', 'value' => 'N/A', 'type' => 'text', 'group' => 'compliance', 'label' => 'BSE Enlistment Number'],
-            ['key' => 'copyright_text', 'value' => '© 2026 Moneyara Research. All rights reserved. SEBI Registered Research Analyst.', 'type' => 'text', 'group' => 'general', 'label' => 'Footer Copyright Text'],
+            ['key' => 'copyright_text', 'value' => '© 2026 Worth Market Research. All rights reserved. SEBI Registered Research Analyst.', 'type' => 'text', 'group' => 'general', 'label' => 'Footer Copyright Text'],
             ['key' => 'site_version', 'value' => '2.1.0', 'type' => 'text', 'group' => 'general', 'label' => 'Application Version'],
         ];
 

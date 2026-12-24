@@ -46,21 +46,41 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (! Schema::hasTable('messages')) {
+            return;
+        }
+
         Schema::table('messages', function (Blueprint $table) {
-            $table->uuid('batch_uuid')->nullable()->after('id')->index();
-            $table->string('category', 30)->default('announcement')->index();
-            $table->string('priority', 20)->default('normal')->index();
+            if (! Schema::hasColumn('messages', 'batch_uuid')) {
+                $table->uuid('batch_uuid')->nullable()->after('id')->index();
+            }
+            if (! Schema::hasColumn('messages', 'category')) {
+                $table->string('category', 30)->default('announcement')->index();
+            }
+            if (! Schema::hasColumn('messages', 'priority')) {
+                $table->string('priority', 20)->default('normal')->index();
+            }
         });
 
-        DB::table('messages')->whereNull('batch_uuid')->update([
-            'batch_uuid' => DB::raw('group_id'),
-        ]);
+        if (Schema::hasColumn('messages', 'group_id')) {
+            DB::table('messages')->whereNull('batch_uuid')->update([
+                'batch_uuid' => DB::raw('group_id'),
+            ]);
+        }
 
         Schema::table('messages', function (Blueprint $table) {
-            $table->dropUnique(['group_id', 'recipient_user_id']);
-            $table->dropIndex(['group_id']);
-            $table->unique(['batch_uuid', 'recipient_user_id']);
-            $table->dropColumn('group_id');
+            if (Schema::hasIndex('messages', 'messages_group_id_recipient_user_id_unique')) {
+                $table->dropUnique('messages_group_id_recipient_user_id_unique');
+            }
+            if (Schema::hasIndex('messages', 'messages_group_id_index')) {
+                $table->dropIndex('messages_group_id_index');
+            }
+            if (! Schema::hasIndex('messages', 'messages_batch_uuid_recipient_user_id_unique')) {
+                $table->unique(['batch_uuid', 'recipient_user_id']);
+            }
+            if (Schema::hasColumn('messages', 'group_id')) {
+                $table->dropColumn('group_id');
+            }
         });
     }
 };

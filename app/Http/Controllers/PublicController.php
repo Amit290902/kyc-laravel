@@ -308,9 +308,10 @@ class PublicController extends Controller
      */
     public function mitc(Request $request): View
     {
-        $isInactive = \App\Models\LegalPage::where('slug', 'mitc')
-            ->whereNotIn('status', ['active', 'published'])
-            ->exists();
+        $isInactive = \Illuminate\Support\Facades\Schema::hasTable('legal_pages')
+            && \App\Models\LegalPage::where('slug', 'mitc')
+                ->whereNotIn('status', ['active', 'published'])
+                ->exists();
         if ($isInactive) {
             abort(404);
         }
@@ -431,6 +432,181 @@ class PublicController extends Controller
         }
 
         return back()->with('success', $msg);
+    }
+
+    /**
+     * Look up an in-progress KYC profile by email or mobile number.
+     */
+    public function lookupKycProgress(Request $request): JsonResponse
+    {
+        $email = strtolower(trim((string) $request->input('email', '')));
+        $rawPhone = preg_replace('/\D/', '', (string) $request->input('mobile', $request->input('phone', '')));
+        $phone = strlen($rawPhone) >= 10 ? substr($rawPhone, -10) : $rawPhone;
+
+        if ($email === '' && $phone === '') {
+            return response()->json(['success' => true, 'found' => false]);
+        }
+
+        $kyc = \App\Models\KycProfile::query()
+            ->where(function ($q) use ($email, $phone) {
+                if ($email !== '') {
+                    $q->where('email', $email);
+                }
+                if ($phone !== '') {
+                    $variants = [$phone, '+91' . $phone, '91' . $phone, '0' . $phone];
+                    if ($email !== '') {
+                        $q->orWhereIn('phone', $variants);
+                    } else {
+                        $q->whereIn('phone', $variants);
+                    }
+                }
+            })
+            ->latest('id')
+            ->first();
+
+        if (! $kyc) {
+            return response()->json(['success' => true, 'found' => false]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'found' => true,
+            'is_completed' => (bool) $kyc->is_completed,
+            'verification_status' => $kyc->verification_status,
+            'progress_step' => max(1, min(4, (int) ($kyc->progress_step ?: 1))),
+            'profile' => [
+                'id' => $kyc->id,
+                'fullName' => $kyc->full_name,
+                'fatherSpouseName' => $kyc->father_name,
+                'motherName' => $kyc->mother_name,
+                'dob' => $kyc->date_of_birth ? $kyc->date_of_birth->format('Y-m-d') : '',
+                'gender' => $kyc->gender,
+                'maritalStatus' => $kyc->marital_status,
+                'email' => $kyc->email,
+                'mobile' => $kyc->phone,
+                'pan' => $kyc->pan_number,
+                'aadhaar' => $kyc->aadhaar_number,
+                'address1' => $kyc->address,
+                'address2' => $kyc->address_line2,
+                'city' => $kyc->city,
+                'state' => $kyc->state,
+                'pincode' => $kyc->pincode,
+                'country' => $kyc->country ?: 'India',
+                'occupation' => $kyc->occupation,
+                'income_range' => $kyc->income_range,
+                'experience' => $kyc->experience,
+                'is_pep' => $kyc->is_pep ? 'Yes' : 'No',
+            ],
+        ]);
+    }
+
+    /**
+     * Save KYC progress step-by-step into the database on Continue/Next.
+     */
+    public function saveKycStep(Request $request): JsonResponse
+    {
+        $step = max(1, min(4, (int) $request->input('step', 1)));
+        $email = strtolower(trim((string) $request->input('email', '')));
+        $rawPhone = preg_replace('/\D/', '', (string) $request->input('mobile', $request->input('phone', '')));
+        $phone = strlen($rawPhone) >= 10 ? substr($rawPhone, -10) : $rawPhone;
+
+        if ($email === '' && $phone === '') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Email or mobile number is required to save progress.',
+            ], 422);
+        }
+
+        $user = null;
+        if ($email !== '') {
+            $user = \App\Models\User::where('email', $email)->first();
+        }
+        if (! $user && $phone !== '') {
+            $user = \App\Models\User::whereIn('phone', [$phone, '+91' . $phone, '91' . $phone, '0' . $phone])->first();
+        }
+
+        $fullName = trim((string) $request->input('fullName', $request->input('name', '')));
+        if (! $user) {
+            $user = \App\Models\User::create([
+                'name' => $fullName ?: 'KYC Applicant',
+                'email' => $email !== '' ? $email : ($phone . '@kyc.local'),
+                'phone' => $phone !== '' ? $phone : null,
+                'password' => \Illuminate\Support\Str::random(12),
+                'status' => 'active',
+            ]);
+        } else {
+            $userUpdates = [];
+            if ($fullName !== '' && ($user->name === 'KYC Applicant' || empty($user->name))) {
+                $userUpdates['name'] = $fullName;
+            }
+            if ($email !== '' && str_ends_with((string) $user->email, '@kyc.local')) {
+                $userUpdates['email'] = $email;
+            }
+            if ($phone !== '' && empty($user->phone)) {
+                $userUpdates['phone'] = $phone;
+            }
+            if (! empty($userUpdates)) {
+                $user->update($userUpdates);
+            }
+        }
+
+        $existingKyc = \App\Models\KycProfile::where('user_id', $user->id)->first();
+        $nextProgress = max((int) ($existingKyc?->progress_step ?? 1), min(4, $step + 1));
+
+        $payload = [
+            'progress_step' => $nextProgress,
+            'ip_address' => $request->ip(),
+            'user_agent' => substr((string) $request->userAgent(), 0, 500),
+        ];
+
+        if ($fullName !== '') $payload['full_name'] = $fullName;
+        if ($email !== '') $payload['email'] = $email;
+        if ($phone !== '') $payload['phone'] = $phone;
+        if ($request->filled('fatherSpouseName')) $payload['father_name'] = trim((string) $request->input('fatherSpouseName'));
+        if ($request->filled('motherName')) $payload['mother_name'] = trim((string) $request->input('motherName'));
+        if ($request->filled('dob')) $payload['date_of_birth'] = $request->input('dob');
+        if ($request->filled('gender')) $payload['gender'] = $request->input('gender');
+        if ($request->filled('maritalStatus')) $payload['marital_status'] = $request->input('maritalStatus');
+
+        if ($request->filled('pan')) {
+            $payload['pan_number'] = strtoupper(trim((string) $request->input('pan')));
+        }
+        if ($request->filled('aadhaar')) {
+            $aadhaarDigits = preg_replace('/\D/', '', (string) $request->input('aadhaar'));
+            if (strlen($aadhaarDigits) === 12) {
+                $payload['aadhaar_number'] = $aadhaarDigits;
+                $payload['aadhaar_last_four'] = substr($aadhaarDigits, -4);
+            }
+        }
+
+        if ($request->filled('address1')) $payload['address'] = trim((string) $request->input('address1'));
+        if ($request->has('address2')) $payload['address_line2'] = trim((string) $request->input('address2'));
+        if ($request->filled('city')) $payload['city'] = trim((string) $request->input('city'));
+        if ($request->filled('state')) $payload['state'] = trim((string) $request->input('state'));
+        if ($request->filled('pincode')) $payload['pincode'] = trim((string) $request->input('pincode'));
+        if ($request->filled('country')) $payload['country'] = trim((string) $request->input('country'));
+        if ($request->filled('occupation')) $payload['occupation'] = trim((string) $request->input('occupation'));
+        if ($request->filled('income_range')) $payload['income_range'] = trim((string) $request->input('income_range'));
+        if ($request->filled('experience')) $payload['experience'] = trim((string) $request->input('experience'));
+        if ($request->has('is_pep')) {
+            $pepVal = strtolower(trim((string) $request->input('is_pep')));
+            $payload['is_pep'] = in_array($pepVal, ['1', 'true', 'yes'], true);
+        }
+
+        if (! $existingKyc) {
+            $payload['verification_status'] = 'pending';
+        }
+
+        $kyc = \App\Models\KycProfile::updateOrCreate(
+            ['user_id' => $user->id],
+            $payload
+        );
+
+        return response()->json([
+            'success' => true,
+            'kyc_id' => $kyc->id,
+            'progress_step' => $kyc->progress_step,
+        ]);
     }
 
     /**
@@ -767,7 +943,7 @@ class PublicController extends Controller
             } else {
                 $userEmail = !empty($email)
                     ? $email
-                    : ('client_' . time() . '_' . rand(1000, 9999) . '@moneyara.client');
+                    : ('client_' . time() . '_' . rand(1000, 9999) . '@worthmarket.client');
 
                 $user = \App\Models\User::firstOrNew(['email' => $userEmail]);
                 $isNewUser = !$user->exists;
@@ -854,6 +1030,8 @@ class PublicController extends Controller
             'ip_address' => $request->ip(),
             'user_agent' => substr((string) $request->userAgent(), 0, 500),
             'verification_status' => 'pending',
+            'progress_step' => 4,
+            'is_completed' => true,
         ];
 
         if ($panDocPath) {
@@ -1050,7 +1228,7 @@ class PublicController extends Controller
         } else {
             $userEmail = !empty($email)
                 ? $email
-                : ('client_' . time() . '_' . rand(1000, 9999) . '@moneyara.client');
+                : ('client_' . time() . '_' . rand(1000, 9999) . '@worthmarket.client');
 
             // Find user by email or mobile
             $user = \App\Models\User::where('email', $userEmail)->first();
@@ -1087,7 +1265,7 @@ class PublicController extends Controller
             $user->save();
 
             // Dispatch Registration Welcome Email if valid email provided
-            if ($isNewUser && filter_var($userEmail, FILTER_VALIDATE_EMAIL) && !str_ends_with($userEmail, '@moneyara.client')) {
+            if ($isNewUser && filter_var($userEmail, FILTER_VALIDATE_EMAIL) && !str_ends_with($userEmail, '@worthmarket.client')) {
                 app(\App\Services\AuthEmailService::class)->sendWelcomeClient($user, $plainPassword, url('/client/login'));
             }
         }

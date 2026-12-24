@@ -188,15 +188,15 @@ export default function DualAnalyticsChart({
         >
           <defs>
             <linearGradient id={`clientGrad_${chartUid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.0" />
             </linearGradient>
             <linearGradient id={`msgGrad_${chartUid}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.25" />
               <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.0" />
             </linearGradient>
             <filter id={`glow_${chartUid}`} x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#10b981" floodOpacity="0.2" />
+              <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#6366F1" floodOpacity="0.45" />
             </filter>
           </defs>
 
@@ -289,14 +289,14 @@ export default function DualAnalyticsChart({
             />
           )}
 
-          {/* Client Area & Spline Line (Emerald Green) */}
+          {/* Client Area & Spline Line (Deep Indigo) */}
           {clientArea && <path d={clientArea} fill={`url(#clientGrad_${chartUid})`} />}
           {clientSpline && (
             <path
               d={clientSpline}
               fill="none"
-              stroke="#10b981"
-              strokeWidth={2.4}
+              stroke="#6366F1"
+              strokeWidth={2.8}
               strokeLinecap="round"
               strokeLinejoin="round"
               filter={`url(#glow_${chartUid})`}

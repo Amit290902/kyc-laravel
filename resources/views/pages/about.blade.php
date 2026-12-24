@@ -8,13 +8,13 @@
 @endphp
 
 <x-layouts.app
-    title="About Us | Moneyara Research"
-    description="Learn about Moneyara Research — research with purpose, built on regulatory integrity and disciplined market intelligence."
+    title="About Us | Worth Market Research"
+    description="Learn about Worth Market Research — research with purpose, built on regulatory integrity and disciplined market intelligence."
 >
     <x-page-hero
-        eyebrow="ABOUT MONEYARA RESEARCH"
+        eyebrow="ABOUT WORTH MARKET RESEARCH"
         title="Research with purpose.\nTrust by design."
-        desc="We turn complex market movement into clear, actionable insight — helping investors and traders execute decisions with total confidence under Moneyara Research."
+        desc="We turn complex market movement into clear, actionable insight — helping investors and traders execute decisions with total confidence under Worth Market Research."
     />
 
     <x-home.about-band />

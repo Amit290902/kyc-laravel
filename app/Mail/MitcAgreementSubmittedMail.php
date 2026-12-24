@@ -29,7 +29,7 @@ class MitcAgreementSubmittedMail extends Mailable
     {
         $subject = $this->forAdmin
             ? "New Client KYC & MITC Agreement - {$this->clientName} ({$this->referenceId})"
-            : "Moneyara Research - Your KYC & MITC Agreement Copy ({$this->referenceId})";
+            : "Worth Market Research - Your KYC & MITC Agreement Copy ({$this->referenceId})";
 
         return new Envelope(subject: $subject);
     }

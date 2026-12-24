@@ -184,7 +184,7 @@ class FirebaseNotificationService
                             'android' => [
                                 'priority' => 'high',
                                 'notification' => array_filter([
-                                    'channel_id' => 'moneyara_notifications',
+                                    'channel_id' => 'worthmarket_notifications',
                                     'sound' => 'default',
                                     'image' => $imageUrl,
                                 ]),

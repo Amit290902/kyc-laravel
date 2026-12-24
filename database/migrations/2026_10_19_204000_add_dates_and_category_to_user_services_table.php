@@ -12,14 +12,28 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('user_services', function (Blueprint $table) {
-            $table->foreignId('service_category_id')->nullable()->after('service_id')->constrained('service_categories')->nullOnDelete();
-            $table->string('service_name', 255)->nullable()->after('service_category_id');
-            $table->string('category_name', 255)->nullable()->after('service_name');
-            $table->string('plan_name', 255)->nullable()->after('service_pricing_id');
-            $table->date('start_date')->nullable()->after('plan_name');
-            $table->date('end_date')->nullable()->after('start_date');
-        });
+        if (Schema::hasTable('user_services')) {
+            Schema::table('user_services', function (Blueprint $table) {
+                if (! Schema::hasColumn('user_services', 'service_category_id')) {
+                    $table->foreignId('service_category_id')->nullable()->after('service_id')->constrained('service_categories')->nullOnDelete();
+                }
+                if (! Schema::hasColumn('user_services', 'service_name')) {
+                    $table->string('service_name', 255)->nullable()->after('service_category_id');
+                }
+                if (! Schema::hasColumn('user_services', 'category_name')) {
+                    $table->string('category_name', 255)->nullable()->after('service_name');
+                }
+                if (! Schema::hasColumn('user_services', 'plan_name')) {
+                    $table->string('plan_name', 255)->nullable()->after('service_pricing_id');
+                }
+                if (! Schema::hasColumn('user_services', 'start_date')) {
+                    $table->date('start_date')->nullable()->after('plan_name');
+                }
+                if (! Schema::hasColumn('user_services', 'end_date')) {
+                    $table->date('end_date')->nullable()->after('start_date');
+                }
+            });
+        }
 
         // Create client_services view for seamless compatibility
         try {
@@ -38,16 +52,19 @@ return new class extends Migration
             DB::statement('DROP VIEW IF EXISTS client_services');
         } catch (\Throwable $e) {}
 
-        Schema::table('user_services', function (Blueprint $table) {
-            $table->dropForeign(['service_category_id']);
-            $table->dropColumn([
-                'service_category_id',
-                'service_name',
-                'category_name',
-                'plan_name',
-                'start_date',
-                'end_date',
-            ]);
-        });
+        if (Schema::hasTable('user_services')) {
+            Schema::table('user_services', function (Blueprint $table) {
+                if (Schema::hasColumn('user_services', 'service_category_id')) {
+                    $table->dropConstrainedForeignId('service_category_id');
+                }
+                $dropCols = array_values(array_filter(
+                    ['service_name', 'category_name', 'plan_name', 'start_date', 'end_date'],
+                    fn ($col) => Schema::hasColumn('user_services', $col)
+                ));
+                if (! empty($dropCols)) {
+                    $table->dropColumn($dropCols);
+                }
+            });
+        }
     }
 };

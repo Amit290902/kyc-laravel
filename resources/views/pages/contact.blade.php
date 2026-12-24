@@ -3,22 +3,22 @@
 @endphp
 
 <x-layouts.app
-    title="Contact Us | {{ $settings['site_name'] ?? 'Moneyara Research' }}"
+    title="Contact Us | {{ $settings['site_name'] ?? 'Worth Market Research' }}"
     description="Get in touch with our senior research analysts and client support desk for queries, onboarding, and consultations."
 >
     <section class="section form-section top-form">
         <div class="wrap form-layout">
             <div>
-                <x-eyebrow>{{ strtoupper($settings['site_name'] ?? 'MONEYARA RESEARCH') }}</x-eyebrow>
+                <x-eyebrow>{{ strtoupper($settings['site_name'] ?? 'WORTH MARKET RESEARCH') }}</x-eyebrow>
                 <h2>
                     Professional Support.<br />Personal Attention.
                 </h2>
                 <br />
                 <p>
-                    Your information is processed in strict compliance with SEBI standards. Our compliance and onboarding specialists at {{ $settings['site_name'] ?? 'Moneyara Research' }} will guide you through every step.
+                    Your information is processed in strict compliance with SEBI standards. Our compliance and onboarding specialists at {{ $settings['site_name'] ?? 'Worth Market Research' }} will guide you through every step.
                 </p>
                 <div class="contact-list">
-                    <span>✉ {{ $settings['contact_email'] ?? 'support@moneyara.com' }}</span>
+                    <span>✉ {{ $settings['contact_email'] ?? 'support@worthmarket.com' }}</span>
                     <span>☎ {{ $settings['contact_phone'] ?? '+91 1234567890' }}</span>
                     <span>⌾ {{ $settings['office_address'] ?? 'Seoni, Madhya Pradesh, 480661, India' }}</span>
                 </div>

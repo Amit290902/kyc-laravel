@@ -22,7 +22,7 @@ class AdminKycCompletedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Moneyara Research');
+        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
         $clientName = $this->kyc->full_name ?: 'Client';
 
         return new Envelope(
@@ -32,7 +32,7 @@ class AdminKycCompletedMail extends Mailable
 
     public function content(): Content
     {
-        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Moneyara Research');
+        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
 
         return new Content(
             view: 'emails.admin-kyc-completed',

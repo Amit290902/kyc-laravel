@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="404 — Page Not Found | Moneyara Research"
-    description="The page you requested could not be located on Moneyara Research."
+    title="404 — Page Not Found | Worth Market Research"
+    description="The page you requested could not be located on Worth Market Research."
 >
     <section class="section" style="min-height: 60vh; display: flex; align-items: center;">
         <div class="wrap" style="text-align: center; maxWidth: 680px; margin: 0 auto;">

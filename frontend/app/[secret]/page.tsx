@@ -1,8 +1,8 @@
 import RouteGuard from '@/components/RouteGuard';
 
 export const metadata = {
-  title: 'Moneyara Research',
-  description: 'Moneyara Research Administration Workspace',
+  title: 'Worth Market Research',
+  description: 'Worth Market Research Administration Workspace',
 };
 
 export function generateStaticParams() {

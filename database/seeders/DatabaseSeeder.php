@@ -16,11 +16,11 @@ class DatabaseSeeder extends Seeder
     {
         // Ensure Super Administrator exists (strictly one super_admin account)
         Admin::updateOrCreate(
-            ['email' => 'moneyararesearch@gmail.com'],
+            ['email' => 'worthmarketresearch@gmail.com'],
             [
                 'name' => 'Super Administrator',
                 'role' => 'super_admin',
-                'password' => Hash::make(env('SUPER_ADMIN_INITIAL_PASSWORD', 'moneyara@#2026')),
+                'password' => Hash::make(env('SUPER_ADMIN_INITIAL_PASSWORD', 'worthmarket@#2026')),
             ]
         );
 
@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
         Admin::updateOrCreate(
             ['email' => 'anujnirmalkar01@gmail.com'],
             [
-                'name' => 'Moneyara Administrator',
+                'name' => 'Worth Market Administrator',
                 'role' => 'admin',
                 'password' => Hash::make('Admin@12345'),
             ]

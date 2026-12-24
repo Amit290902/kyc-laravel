@@ -1,6 +1,6 @@
 export type UserStatus = 'active' | 'inactive' | 'blocked';
 
-export type ClientTab = 'dashboard' | 'kyc' | 'mitc' | 'messages' | 'invoices' | 'profile';
+export type ClientTab = 'dashboard' | 'kyc' | 'mitc' | 'messages' | 'profile';
 
 export type User = {
   id: number;
@@ -69,6 +69,7 @@ export type LoginOtpData = {
   requires_otp: boolean;
   email: string;
   otp?: string;
+  dev_otp?: string;
 };
 
 export type ApiResult<T> = {

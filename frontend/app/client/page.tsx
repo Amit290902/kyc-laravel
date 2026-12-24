@@ -1,7 +1,7 @@
 import ClientPanel from '@/components/ClientPanel';
 
 export const metadata = {
-  title: 'Moneyara Research',
+  title: 'Worth Market Research',
   description: 'Client Workstation Portal',
 };
 

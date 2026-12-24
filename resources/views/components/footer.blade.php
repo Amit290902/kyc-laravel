@@ -31,7 +31,7 @@
                         <x-brand-logo variant="footer" />
                     </a>
                     <p class="footer-brand-p">
-                        {{ $settings['site_tagline'] ?? "Empowering active traders and discerning investors with data-driven research, risk-first discipline, and certified market intelligence from Moneyara Research." }}
+                        {{ $settings['site_tagline'] ?? "Empowering active traders and discerning investors with data-driven research, risk-first discipline, and certified market intelligence from Worth Market Research." }}
                     </p>
                     <div class="footer-reg-box">
                         <div>Prop. Priyanka Singh (Research Analyst)</div>
@@ -66,7 +66,7 @@
                         </a>
                     </div>
                     <div class="footer-app-download-wrap">
-                        <a href="{{ asset('app/Moneyara-Research.apk') }}" download="Moneyara-Research.apk" class="tv-cta-btn footer-download-app-btn" aria-label="Download Android App">
+                        <a href="{{ asset('app/Worth Market-Research.apk') }}" download="Worth Market-Research.apk" class="tv-cta-btn footer-download-app-btn" aria-label="Download Android App">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 3v12"/>
                                 <path d="m7 10 5 5 5-5"/>
@@ -117,14 +117,14 @@
                             <span>✉</span>
                             <span>
                                 <small>Official Support Desk</small>
-                                <strong>{{ $settings['contact_email'] ?? 'support@moneyara.com' }}</strong>
+                                <strong>{{ $settings['contact_email'] ?? 'support@worthmarket.com' }}</strong>
                             </span>
                         </div>
                         <div class="footer-contact-item">
                             <span>⚖</span>
                             <span>
                                 <small>Compliance Officer</small>
-                                <strong>{{ $settings['compliance_officer_email'] ?? 'compliance@moneyara.com' }}</strong>
+                                <strong>{{ $settings['compliance_officer_email'] ?? 'compliance@worthmarket.com' }}</strong>
                             </span>
                         </div>
                         <div class="footer-contact-item">
@@ -196,7 +196,7 @@
 
             {{-- Copyright Row --}}
             <div class="legal">
-                <span>{{ $settings['copyright_text'] ?? ('© ' . date('Y') . ' Moneyara Research Private Limited. All rights reserved.') }}</span>
+                <span>{{ $settings['copyright_text'] ?? ('© ' . date('Y') . ' Worth Market Research Private Limited. All rights reserved.') }}</span>
                 <span>Designed for Disciplined Market Participants</span>
             </div>
         </div>
