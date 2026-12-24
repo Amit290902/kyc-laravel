@@ -84,8 +84,8 @@ Route::get('/run-artisan-migrate', function () {
 // without dependency on storage:link symlinks or Nginx static try_files rules.
 Route::get('/branding-asset/{key}', function (string $key) {
     $defaults = [
-        'site_logo' => 'worthmarket-logo-transparent.webp',
-        'admin_logo' => 'worthmarket-logo-transparent.webp',
+        'site_logo' => 'kycportal-logo-transparent.webp',
+        'admin_logo' => 'kycportal-logo-transparent.webp',
         'regular_admin_logo' => 'regular-admin-logo.png',
         'sub_admin_logo' => 'regular-admin-logo.png',
         'client_logo' => 'client-logo.png',
@@ -96,7 +96,7 @@ Route::get('/branding-asset/{key}', function (string $key) {
         'site_loader' => 'loader-logo-mark.png',
         'payment_qr' => 'payment-qr.png',
         'favicon' => 'favicon.ico',
-        'logo' => 'worthmarket-logo-transparent.webp',
+        'logo' => 'kycportal-logo-transparent.webp',
     ];
 
     if (!array_key_exists($key, $defaults)) {
@@ -160,7 +160,7 @@ Route::get('/branding-asset/{key}', function (string $key) {
         if (file_exists($defaultCand) && !is_dir($defaultCand)) {
             $foundFile = $defaultCand;
         } elseif (in_array($key, ['site_logo', 'admin_logo', 'logo', 'regular_admin_logo', 'sub_admin_logo'])) {
-            foreach (['worthmarket-logo-transparent.webp', 'logo.png', 'admin-logo-white.png', 'sidebar-logo.png', 'client-logo.png'] as $fb) {
+            foreach (['kycportal-logo-transparent.webp', 'logo.png', 'admin-logo-white.png', 'sidebar-logo.png', 'client-logo.png'] as $fb) {
                 $fbPath = public_path($fb);
                 if (file_exists($fbPath) && filesize($fbPath) > 1000) {
                     $foundFile = $fbPath;

@@ -1,7 +1,7 @@
 import ClientPanel from '@/components/ClientPanel';
 
 export const metadata = {
-  title: 'Worth Market Research',
+  title: 'KYC Portal',
   description: 'Client Workstation Portal',
 };
 

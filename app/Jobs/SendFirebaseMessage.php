@@ -25,12 +25,12 @@ class SendFirebaseMessage implements ShouldQueue
      */
     public function __construct(
         public array $userIds,
-        public string $title = 'Worth Market Research',
+        public string $title = 'KYC Portal',
         public string $body = '',
         public array $payload = [],
     ) {
         if (empty($this->title)) {
-            $this->title = 'Worth Market Research';
+            $this->title = 'KYC Portal';
         }
         $this->afterCommit();
     }

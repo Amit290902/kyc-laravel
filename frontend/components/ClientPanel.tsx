@@ -163,7 +163,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
       try {
         if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
           void navigator.clipboard.writeText(
-            '⚠️ [RESTRICTED] Screen captures and copying are strictly restricted on Worth Market Research Client Portal to protect proprietary market intelligence.'
+            '⚠️ [RESTRICTED] Screen captures and copying are strictly restricted on KYC Portal Client Portal to protect proprietary market intelligence.'
           );
         }
       } catch {}
@@ -228,7 +228,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
         screenshotLockedRef.current = true;
         setIsPrivacyProtected(true);
         overwriteClipboard();
-        void toast('Screen capture is restricted on Worth Market Research portal due to privacy concerns.', 'error');
+        void toast('Screen capture is restricted on KYC Portal portal due to privacy concerns.', 'error');
         return;
       }
 
@@ -247,7 +247,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
           e.stopPropagation();
           setIsPrivacyProtected(true);
           overwriteClipboard();
-          void toast('Printing is restricted on Worth Market Research portal.', 'error');
+          void toast('Printing is restricted on KYC Portal portal.', 'error');
           return;
         }
 
@@ -338,7 +338,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
   // Theme Sync - Enforce Light Theme
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'Worth Market Research';
+      document.title = 'KYC Portal';
     }
     try {
       localStorage.setItem('trading_theme', 'light');
@@ -800,11 +800,11 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
       <aside className={`upzet-sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`}>
         {/* Brand Header */}
         <div className="upzet-sidebar-brand">
-          <div className="worthmarketresearch-sidebar-brand-box">
+          <div className="kycportal-sidebar-brand-box">
             <img
               src={adminLogo || "/client-logo.png"}
-              alt="Worth Market Research"
-              className={`worthmarketresearch-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
+              alt="KYC Portal"
+              className={`kycportal-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
               onError={(e) => {
                 const target = e.currentTarget;
                 if (!target.dataset.fallback) {
@@ -928,7 +928,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
             <div className="topbar-mobile-brand">
               <img
                 src={adminLogo || "/client-logo.png"}
-                alt="Worth Market Research"
+                alt="KYC Portal"
                 className="topbar-mobile-logo"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -1174,7 +1174,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               )}
             </div>
             <div className="breadcrumb-trail" style={{ fontSize: '13px', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span>Worth Market Research</span>
+              <span>KYC Portal</span>
               <span>/</span>
               <span>Client Portal</span>
               <span>/</span>

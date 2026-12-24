@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Expiry Alert - {{ !empty($brandName) ? $brandName : 'Worth Market Research' }}</title>
+    <title>Service Expiry Alert - {{ !empty($brandName) ? $brandName : 'KYC Portal' }}</title>
     <style>
         body { margin: 0; padding: 0; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
         table { border-collapse: collapse; }
@@ -35,7 +35,7 @@
                                 <tr>
                                     <td align="center" style="vertical-align: middle;">
                                         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #f7931a; text-transform: uppercase; line-height: 1.2;">
-                                            {{ !empty($brandName) ? $brandName : 'WORTH MARKET RESEARCH' }}
+                                            {{ !empty($brandName) ? $brandName : 'KYC PORTAL' }}
                                         </div>
                                         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; color: #94a3b8; text-transform: uppercase; margin-top: 5px;">
                                             SEBI REGISTERED RESEARCH ANALYST &bull; SUBSCRIPTION DESK
@@ -67,7 +67,7 @@
                             </p>
 
                             <p style="margin: 0 0 22px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; color: #475569; line-height: 1.65;">
-                                This is an automated notification regarding the status of your research and advisory services subscribed with {{ !empty($brandName) ? $brandName : 'Worth Market Research' }}. Below are the details of the service(s) reaching or past their active duration:
+                                This is an automated notification regarding the status of your research and advisory services subscribed with {{ !empty($brandName) ? $brandName : 'KYC Portal' }}. Below are the details of the service(s) reaching or past their active duration:
                             </p>
 
                             <!-- Grouped Eligible Services Table -->
@@ -159,7 +159,7 @@
                     <tr>
                         <td align="center" style="background-color: #080d1a; padding: 24px; text-align: center; border-top: 1px solid #1e293b;">
                             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 11.5px; color: #64748b; line-height: 1.6;">
-                                &copy; {{ date('Y') }} {{ !empty($brandName) ? $brandName : 'Worth Market Research' }}. All rights reserved.<br>
+                                &copy; {{ date('Y') }} {{ !empty($brandName) ? $brandName : 'KYC Portal' }}. All rights reserved.<br>
                                 SEBI Registered Research Analyst &bull; Statutory Regulatory Compliance.<br>
                                 Securities investments are subject to market risks. Please read all scheme-related documents carefully.
                             </div>

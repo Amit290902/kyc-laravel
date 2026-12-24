@@ -58,7 +58,7 @@ class AuthController extends Controller
 
         Log::info("Admin login 4-digit OTP generated for {$admin->email}");
 
-        // Send OTP email using Worth Market Research Mail system
+        // Send OTP email using KYC Portal Mail system
         app(\App\Services\AuthEmailService::class)->sendAdminLoginOtp($admin, $otp, $lifetime);
 
         return ApiResponse::success([

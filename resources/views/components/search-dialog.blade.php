@@ -48,7 +48,7 @@
         { title: "Payment & Subscription", category: "Page", href: "{{ route('payments') }}" },
         { title: "SEBI Regulatory Disclosures", category: "Compliance", href: "{{ route('regulatory') }}" },
         // { title: "MITC (Most Important Terms)", category: "Compliance", href: "{{ route('mitc') }}" },
-        { title: "About Worth Market Research", category: "Page", href: "{{ route('about') }}" },
+        { title: "About KYC Portal", category: "Page", href: "{{ route('about') }}" },
         { title: "Contact Client Desk", category: "Page", href: "{{ route('contact') }}" },
     ];
 

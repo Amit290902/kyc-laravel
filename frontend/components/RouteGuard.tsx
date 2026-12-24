@@ -20,7 +20,7 @@ export default function RouteGuard({ paramSecret }: RouteGuardProps) {
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'Worth Market Research';
+      document.title = 'KYC Portal';
     }
 
     const normalizeSecret = (value: string) => value.replace(/[lL]/g, 'I').toLowerCase().trim();

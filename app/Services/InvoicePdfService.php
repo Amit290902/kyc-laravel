@@ -191,13 +191,13 @@ class InvoicePdfService
      */
     public function getCompanyDetails(): array
     {
-        $brandName = trim((string) (Setting::get('invoice_company_name') ?: (Setting::get('site_name') ?: Setting::get('company_name', 'Worth Market Research'))));
+        $brandName = trim((string) (Setting::get('invoice_company_name') ?: (Setting::get('site_name') ?: Setting::get('company_name', 'KYC Portal'))));
         $sebiReg = trim((string) (Setting::get('invoice_sebi_reg_no') ?: Setting::get('sebi_reg_number', Setting::get('sebi_reg_no', Setting::get('sebi_registration_no', 'N/A')))));
         $defaultTerms = "1. Advisory fee once paid is non-refundable in accordance with SEBI compliance and statutory service terms.\n2. Service commences from the designated activation start date and remains valid until the recorded expiry date.\n3. This is a computer-generated tax invoice issued by {$brandName}.";
         $defaultNotice = 'Investment in securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.';
 
         return [
-            'name' => $brandName ?: 'Worth Market Research',
+            'name' => $brandName ?: 'KYC Portal',
             'sebi_reg_no' => $sebiReg ?: 'N/A',
             'gstin' => trim((string) Setting::get('company_gstin', '')),
             'pan' => trim((string) Setting::get('company_pan', '')),

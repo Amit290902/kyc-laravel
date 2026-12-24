@@ -43,7 +43,7 @@ class MitcController extends Controller
                 Auth::guard('web')->logout();
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
+                    'message' => 'Access Denied: Your account is currently inactive. Please contact the KYC Portal team for assistance.',
                 ], 403);
             }
         }
@@ -80,7 +80,7 @@ class MitcController extends Controller
         };
 
         $statusMessage = match ($rawStatus) {
-            'verified' => 'Congratulations! Your statutory MITC compliance agreement has been officially approved by Worth Market Compliance.',
+            'verified' => 'Congratulations! Your statutory MITC compliance agreement has been officially approved by KYC Portal Compliance.',
             'pending' => 'Your statutory MITC agreement and specimen signature have been securely received and are currently under compliance review.',
             'rejected' => 'Your MITC submission requires attention and was not approved: ' . ($mitc?->rejection_reason ?: 'Please review and re-submit your agreement.'),
             default => 'Please review and accept the statutory MITC agreement to complete regulatory compliance.',
@@ -172,7 +172,7 @@ class MitcController extends Controller
                 Auth::guard('web')->logout();
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
+                    'message' => 'Access Denied: Your account is currently inactive. Please contact the KYC Portal team for assistance.',
                 ], 403);
             }
         }
@@ -377,7 +377,7 @@ class MitcController extends Controller
                 Auth::guard('web')->logout();
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
+                    'message' => 'Access Denied: Your account is currently inactive. Please contact the KYC Portal team for assistance.',
                 ], 403);
             }
         }
@@ -391,7 +391,7 @@ class MitcController extends Controller
         $pdfInfo = app(MitcAgreementPdfService::class)->generateAndSave($mitc, $force);
 
         if ($request->query('preview') === '1' || $request->query('view') === 'preview') {
-            $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'Worth Market Research');
+            $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'KYC Portal');
 
             $pdfService = app(MitcAgreementPdfService::class);
             $sigBase64 = $pdfService->resolveSignatureBase64($mitc);
@@ -477,7 +477,7 @@ class MitcController extends Controller
                 Auth::guard('web')->logout();
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
+                    'message' => 'Access Denied: Your account is currently inactive. Please contact the KYC Portal team for assistance.',
                 ], 403);
             }
         }
@@ -498,7 +498,7 @@ class MitcController extends Controller
 
         // 1. If HTML / Webview preview is requested (and not download), always render the responsive HTML preview
         if (! $isDownload && $isPreview && in_array($type, ['agreement', 'agreement-doc', 'agreement_document', 'agreement-pdf', 'agreement-preview'])) {
-            $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'Worth Market Research');
+            $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'KYC Portal');
             $pdfService = app(MitcAgreementPdfService::class);
             $sigBase64 = $pdfService->resolveSignatureBase64($mitc);
             $logoBase64 = $pdfService->resolveLogoBase64();
@@ -553,7 +553,7 @@ class MitcController extends Controller
             }
 
             if ($isPreview) {
-                $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'Worth Market Research');
+                $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'KYC Portal');
                 $pdfService = app(MitcAgreementPdfService::class);
                 $sigBase64 = $pdfService->resolveSignatureBase64($mitc);
                 $logoBase64 = $pdfService->resolveLogoBase64();

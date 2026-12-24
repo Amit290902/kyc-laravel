@@ -8,13 +8,13 @@
 @endphp
 
 <x-layouts.app
-    title="About Us | Worth Market Research"
-    description="Learn about Worth Market Research — research with purpose, built on regulatory integrity and disciplined market intelligence."
+    title="About Us | KYC Portal"
+    description="Learn about KYC Portal — research with purpose, built on regulatory integrity and disciplined market intelligence."
 >
     <x-page-hero
-        eyebrow="ABOUT WORTH MARKET RESEARCH"
+        eyebrow="ABOUT KYC PORTAL"
         title="Research with purpose.\nTrust by design."
-        desc="We turn complex market movement into clear, actionable insight — helping investors and traders execute decisions with total confidence under Worth Market Research."
+        desc="We turn complex market movement into clear, actionable insight — helping investors and traders execute decisions with total confidence under KYC Portal."
     />
 
     <x-home.about-band />

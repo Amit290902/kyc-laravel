@@ -35,7 +35,7 @@ class DashboardController extends Controller
                 Auth::guard('web')->logout();
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
+                    'message' => 'Access Denied: Your account is currently inactive. Please contact the KYC Portal team for assistance.',
                 ], 403);
             }
         }
@@ -68,8 +68,8 @@ class DashboardController extends Controller
             ->count();
 
         $supportPhone = Setting::get('contact_phone', '+91 1234567890');
-        $supportEmail = Setting::get('contact_email', 'support@worthmarket.com');
-        $complianceEmail = Setting::get('compliance_email', 'compliance@worthmarket.com');
+        $supportEmail = Setting::get('contact_email', 'support@kyc-portal.local');
+        $complianceEmail = Setting::get('compliance_email', 'compliance@kyc-portal.local');
 
         $clientMessages = Message::where('recipient_user_id', $user->id);
         $weeklyStats = collect(range(6, 0))->map(function (int $daysAgo) use ($clientMessages) {
@@ -87,7 +87,7 @@ class DashboardController extends Controller
             ->get()
             ->map(fn (Message $message) => [
                 'id' => $message->id,
-                'sender' => $message->sender?->name ?? 'Worth Market Research',
+                'sender' => $message->sender?->name ?? 'KYC Portal',
                 'subject' => $message->subject,
                 'preview' => $message->message,
                 'date' => optional($message->sent_at)->format('d M Y • h:i A'),

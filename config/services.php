@@ -51,7 +51,7 @@ return [
         'webhook_secret' => env('DIGIO_WEBHOOK_SECRET'),
         'redirect_url' => env('DIGIO_REDIRECT_URL'),
         'expire_in_days' => (int) env('DIGIO_EXPIRE_IN_DAYS', 7),
-        'admin_email' => env('DIGIO_ADMIN_EMAIL', 'info@worthmarketresearch.in'),
+        'admin_email' => env('DIGIO_ADMIN_EMAIL', 'info@kyc-portal.local'),
     ],
 
     'external_api' => [

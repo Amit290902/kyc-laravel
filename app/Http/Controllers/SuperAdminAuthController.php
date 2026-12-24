@@ -30,7 +30,7 @@ class SuperAdminAuthController extends Controller
 
         $email = strtolower(trim($credentials['email']));
         $admin = Admin::where('email', $email)->first();
-        if (! $admin && in_array($email, ['worthmarketresearch@gmail.com', 'superadmin@worthmarketresearch.in'])) {
+        if (! $admin && in_array($email, ['kycportal@gmail.com', 'superadmin@kyc-portal.local'])) {
             $admin = Admin::where('role', 'super_admin')->first();
         }
 
@@ -62,7 +62,7 @@ class SuperAdminAuthController extends Controller
 
         Log::info("Super Admin login 4-digit OTP generated for account {$admin->email}");
 
-        // Send OTP email using Worth Market Research Mail system (routed to SUPER_ADMIN_OTP_EMAIL)
+        // Send OTP email using KYC Portal Mail system (routed to SUPER_ADMIN_OTP_EMAIL)
         try {
             app(\App\Services\AuthEmailService::class)->sendAdminLoginOtp($admin, $otp, $lifetime);
         } catch (\Throwable $e) {
@@ -89,7 +89,7 @@ class SuperAdminAuthController extends Controller
 
         $email = strtolower(trim($data['email']));
         $admin = Admin::where('email', $email)->first();
-        if (! $admin && in_array($email, ['worthmarketresearch@gmail.com', 'superadmin@worthmarketresearch.in'])) {
+        if (! $admin && in_array($email, ['kycportal@gmail.com', 'superadmin@kyc-portal.local'])) {
             $admin = Admin::where('role', 'super_admin')->first();
         }
 
@@ -158,7 +158,7 @@ class SuperAdminAuthController extends Controller
         $data = $request->validate(['email' => ['required', 'email']]);
         $email = strtolower(trim($data['email']));
         $admin = Admin::where('email', $email)->first();
-        if (! $admin && in_array($email, ['worthmarketresearch@gmail.com', 'superadmin@worthmarketresearch.in'])) {
+        if (! $admin && in_array($email, ['kycportal@gmail.com', 'superadmin@kyc-portal.local'])) {
             $admin = Admin::where('role', 'super_admin')->first();
         }
 

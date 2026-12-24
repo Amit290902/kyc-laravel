@@ -37,9 +37,9 @@ class ServiceExpiryAlertMail extends Mailable
     {
         $siteName = Setting::get('site_name');
         $companyName = Setting::get('company_name');
-        $brand = trim((string)($this->brandName ?: (!empty($siteName) ? $siteName : (!empty($companyName) ? $companyName : 'Worth Market Research'))));
+        $brand = trim((string)($this->brandName ?: (!empty($siteName) ? $siteName : (!empty($companyName) ? $companyName : 'KYC Portal'))));
         if (empty($brand)) {
-            $brand = 'Worth Market Research';
+            $brand = 'KYC Portal';
         }
         
         // Dynamic subject depending on whether services are expiring soon or expired
@@ -64,15 +64,15 @@ class ServiceExpiryAlertMail extends Mailable
     {
         $siteName = Setting::get('site_name');
         $companyName = Setting::get('company_name');
-        $brand = trim((string)($this->brandName ?: (!empty($siteName) ? $siteName : (!empty($companyName) ? $companyName : 'Worth Market Research'))));
+        $brand = trim((string)($this->brandName ?: (!empty($siteName) ? $siteName : (!empty($companyName) ? $companyName : 'KYC Portal'))));
         if (empty($brand)) {
-            $brand = 'Worth Market Research';
+            $brand = 'KYC Portal';
         }
         $contactPhone = Setting::get('contact_phone');
         $contactEmail = Setting::get('contact_email');
         $supportPhone = !empty($contactPhone) ? $contactPhone : '+91 1234567890';
-        $supportEmail = !empty($contactEmail) ? $contactEmail : 'support@worthmarket.com';
-        $portalUrl = rtrim(config('app.url', 'https://worthmarketresearch.in'), '/') . '/client/login';
+        $supportEmail = !empty($contactEmail) ? $contactEmail : 'support@kyc-portal.local';
+        $portalUrl = rtrim(config('app.url', 'https://kyc-portal.local'), '/') . '/client/login';
 
         return new Content(
             view: 'emails.service-expiry-alert',

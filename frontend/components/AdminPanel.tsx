@@ -388,9 +388,9 @@ export default function AdminPanel({
     return () => window.removeEventListener('resize', handleResize);
   }, [mobileSidebarOpen]);
 
-  // Ensure tab title shows Worth Market Research
+  // Ensure tab title shows KYC Portal
   useEffect(() => {
-    document.title = 'Worth Market Research';
+    document.title = 'KYC Portal';
   }, []);
 
   // Lock body scroll when mobile sidebar is open
@@ -1459,8 +1459,9 @@ export default function AdminPanel({
     return () => controller.abort();
   }, [admin, kycQuery, kycStatus, kycPage, kycPerPage, kycSortBy, kycSortDir, kycReload]);
 
-  // Fetch services
+  // Fetch services (disabled in kyc-laravel)
   useEffect(() => {
+    return;
     if (!admin) return;
     const controller = new AbortController();
     const request = ++serviceSequence.current;
@@ -1499,8 +1500,9 @@ export default function AdminPanel({
     return () => controller.abort();
   }, [admin, serviceQuery, serviceStatus, serviceCategoryId, servicePage, servicePerPage, serviceSortBy, serviceSortDir, serviceReload]);
 
-  // Fetch categories
+  // Fetch categories (disabled in kyc-laravel)
   useEffect(() => {
+    return;
     if (!admin) return;
     const controller = new AbortController();
     const request = ++categorySequence.current;
@@ -1719,8 +1721,9 @@ export default function AdminPanel({
     }
   }
 
-  // Fetch locations
+  // Fetch locations (disabled in kyc-laravel)
   useEffect(() => {
+    return;
     if (!admin) return;
     const controller = new AbortController();
     const request = ++locationSequence.current;
@@ -1789,8 +1792,9 @@ export default function AdminPanel({
     }
   }
 
-  // Fetch projects
+  // Fetch projects (disabled in kyc-laravel)
   useEffect(() => {
+    return;
     if (!admin) return;
     const controller = new AbortController();
     const request = ++projectSequence.current;
@@ -1860,8 +1864,9 @@ export default function AdminPanel({
     }
   }
 
-  // Fetch about sections
+  // Fetch about sections (disabled in kyc-laravel)
   useEffect(() => {
+    return;
     if (!admin) return;
     const controller = new AbortController();
     const request = ++aboutSectionSequence.current;
@@ -2038,11 +2043,11 @@ export default function AdminPanel({
       <aside className={`upzet-sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`}>
         {/* Brand header */}
         <div className="upzet-sidebar-brand">
-          <div className="worthmarketresearch-sidebar-brand-box">
+          <div className="kycportal-sidebar-brand-box">
             <img
               src={adminLogo || "/admin-logo-white.png"}
-              alt="Worth Market Research"
-              className={`worthmarketresearch-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
+              alt="KYC Portal"
+              className={`kycportal-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
             />
           </div>
           <button
@@ -2161,7 +2166,7 @@ export default function AdminPanel({
             <div className="topbar-mobile-brand">
               <img
                 src={adminLogo || "/admin-logo-white.png"}
-                alt="Worth Market Research"
+                alt="KYC Portal"
                 className="topbar-mobile-logo"
               />
             </div>
@@ -2413,7 +2418,7 @@ export default function AdminPanel({
                   <div>
                     <h1 className="dashboard-hero-title" style={{ color: '#000000' }}>Dashboard</h1>
                     <p className="dashboard-hero-subtitle">
-                      Welcome back! Here&apos;s what&apos;s happening at Worth Market Research.
+                      Welcome back! Here&apos;s what&apos;s happening at KYC Portal.
                     </p>
                   </div>
                   <div className="dashboard-date-badge">

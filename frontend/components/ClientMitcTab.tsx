@@ -315,7 +315,7 @@ export default function ClientMitcTab({
     const template =
       mitcTemplate ||
       `MOST IMPORTANT TERMS AND CONDITIONS (MITC) AGREEMENT\n\n` +
-      `This Most Important Terms and Conditions (MITC) Agreement is entered into between Worth Market Research and the Client:\n\n` +
+      `This Most Important Terms and Conditions (MITC) Agreement is entered into between KYC Portal and the Client:\n\n` +
       `• Full Legal Name       : {user_name}\n` +
       `• Father's Name         : {fathers_name}\n` +
       `• Date of Birth         : {dob}\n` +
@@ -323,7 +323,7 @@ export default function ClientMitcTab({
       `• Registered Mobile     : {mobile}\n` +
       `• Registered Email      : {email}\n` +
       `• Residential Address   : {address}\n\n` +
-      `1. SEBI Regulatory Compliance: Research recommendations are strictly non-discretionary. Worth Market Research does NOT offer guaranteed returns or fund management.\n` +
+      `1. SEBI Regulatory Compliance: Research recommendations are strictly non-discretionary. KYC Portal does NOT offer guaranteed returns or fund management.\n` +
       `2. Risk Disclosure: Equities and derivatives involve substantial market risk.\n` +
       `3. Client Signature: [Digitally Signed by {user_name}]\n\n` +
       `Executed on: ${new Date().toLocaleDateString('en-IN')}`;

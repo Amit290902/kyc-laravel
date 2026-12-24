@@ -11,7 +11,7 @@ class WelcomeMailHelper
      */
     public static function getDefaultSubject(): string
     {
-        return 'Welcome to Worth Market Research - Your Client Account Details';
+        return 'Welcome to KYC Portal - Your Client Account Details';
     }
 
     /**
@@ -22,7 +22,7 @@ class WelcomeMailHelper
         return "WELCOME MAIL\n\n"
             . "Greetings for the day!!!!\n\n"
             . "Dear Client {client_name},\n\n"
-            . "Priyanka Singh Proprietor of Worth Market Research is a SEBI (Securities and Exchange Boards of India) registered Research Analyst having registration number: {sebi_reg_number} offering research services.\n\n"
+            . "Priyanka Singh Proprietor of KYC Portal is a SEBI (Securities and Exchange Boards of India) registered Research Analyst having registration number: {sebi_reg_number} offering research services.\n\n"
             . "You are receiving this mail as you have subscribed to our research services.\n\n"
             . "I request you to kindly go through this Welcome mail and visit our website {website_url} and if you have any query feel free to reach out us at {contact_email}.\n\n"
             . "Important Notes:\n"
@@ -40,11 +40,11 @@ class WelcomeMailHelper
             . "• I do not offer any distribution or execution services.\n"
             . "• I do not share any information of our client with any third-party vendors and companies nor do we store details of customer debit and credit cards in our database.\n"
             . "• All the research recommendations are based on proper technical and fundamental analysis.\n"
-            . "• Any profits or losses resulting from our recommendations are solely the responsibility of the client. Priyanka Singh Proprietor of Worth Market Research shall not be liable for any trade losses incurred based on the research provided, and clients have no right to claim compensation for any losses under any circumstances.\n\n"
+            . "• Any profits or losses resulting from our recommendations are solely the responsibility of the client. Priyanka Singh Proprietor of KYC Portal shall not be liable for any trade losses incurred based on the research provided, and clients have no right to claim compensation for any losses under any circumstances.\n\n"
             . "Our scope of work is restricted to offering the trading/research recommendations.\n\n"
             . "Investment in securities is subject to market risk, though sufficient research, attempts are made for predicting markets, but there is no surety of return or accuracy of any kind is guaranteed. Clients are recommended to consider all the research recommendation as just an opinion and make investment decision on their own. In case of any query feel free to contact us. {contact_phone}.\n\n"
             . "Regards,\n"
-            . "Priyanka Singh Proprietor of Worth Market Research\n"
+            . "Priyanka Singh Proprietor of KYC Portal\n"
             . "Sebi Registered Research Analyst\n"
             . "Reg. No. {sebi_reg_number}";
     }
@@ -57,7 +57,7 @@ class WelcomeMailHelper
         $clientName = trim((string) ($data['client_name'] ?? $data['clientName'] ?? 'Valued Client'));
         $websiteUrl = trim((string) ($data['website_url'] ?? Setting::get('website_url', url('/'))));
         $contactPhone = trim((string) ($data['contact_phone'] ?? Setting::get('company_phone', Setting::get('contact_phone', '+91'))));
-        $contactEmail = trim((string) ($data['contact_email'] ?? Setting::get('company_email', Setting::get('contact_email', 'info@worthmarketresearch.in'))));
+        $contactEmail = trim((string) ($data['contact_email'] ?? Setting::get('company_email', Setting::get('contact_email', 'info@kyc-portal.local'))));
         $sebiReg = trim((string) ($data['sebi_reg_number'] ?? Setting::get('sebi_reg_number', Setting::get('sebi_registration_no', 'INH000030700'))));
         if ($sebiReg === '' || strtoupper($sebiReg) === 'N/A') {
             $sebiReg = 'INH000030700';

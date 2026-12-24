@@ -46,15 +46,15 @@ class SettingController extends Controller
 
         $defaultPaymentSettings = [
             'payment_bank_name' => 'M Small Finance Bank',
-            'payment_account_name' => 'Worth Market Research Services',
+            'payment_account_name' => 'KYC Portal Services',
             'payment_account_number' => '1234567890',
             'payment_ifsc' => 'SBI000000',
             'payment_swift_code' => 'ABCDIIII',
             'payment_account_type' => 'Current Account',
             'payment_branch' => 'Main Branch',
             'payment_upi_id' => 'money@marketservice',
-            'payment_upi_name' => 'Worth Market Research Services',
-            'payment_note' => 'Choose your preferred payment method to activate your Worth Market Research services instantly via encrypted gateway.',
+            'payment_upi_name' => 'KYC Portal Services',
+            'payment_note' => 'Choose your preferred payment method to activate your KYC Portal services instantly via encrypted gateway.',
         ];
 
         foreach ($defaultPaymentSettings as $dKey => $dVal) {
@@ -328,7 +328,7 @@ class SettingController extends Controller
                             } elseif ($fileKey === 'regular_admin_favicon' || $fileKey === 'sub_admin_favicon') {
                                 @copy($storedDiskFile, public_path('regular-admin-favicon.ico'));
                             } elseif ($fileKey === 'site_logo') {
-                                @copy($storedDiskFile, public_path('worthmarket-logo-transparent.webp'));
+                                @copy($storedDiskFile, public_path('kycportal-logo-transparent.webp'));
                                 @copy($storedDiskFile, public_path('logo.png'));
                             } elseif (in_array($fileKey, ['site_favicon', 'admin_favicon', 'favicon'])) {
                                 @copy($storedDiskFile, public_path('favicon.ico'));

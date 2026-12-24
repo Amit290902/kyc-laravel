@@ -26,8 +26,8 @@ export default function PermissionDeniedCard({
   const displayMessage =
     message ||
     (moduleName
-      ? `You currently do not have permission to access or manage "${moduleName}". Access to this module has not been granted by your administrator. If you believe this is an error or require access for your role, please contact the Super Administrator or the Worth Market Support Team.`
-      : `Your administrator account currently does not have any active module permissions assigned. Please contact the Super Administrator or the Worth Market Support Team to activate access to your required modules.`);
+      ? `You currently do not have permission to access or manage "${moduleName}". Access to this module has not been granted by your administrator. If you believe this is an error or require access for your role, please contact the Super Administrator or the KYC Portal Support Team.`
+      : `Your administrator account currently does not have any active module permissions assigned. Please contact the Super Administrator or the KYC Portal Support Team to activate access to your required modules.`);
 
   return (
     <div

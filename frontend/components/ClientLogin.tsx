@@ -18,7 +18,7 @@ interface ClientLoginProps {
 export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'Worth Market Research';
+      document.title = 'KYC Portal';
       try {
         localStorage.removeItem('admin_impersonating');
         localStorage.removeItem('impersonated_user_name');
@@ -257,7 +257,7 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
 
       <div className="spectrum-login-main-layout">
         <div className="spectrum-login-split-container">
-          {/* Left Column: 3D Perspective Market Cards Stream (Unfold Format with Worth Market Research Data) */}
+          {/* Left Column: 3D Perspective Market Cards Stream (Unfold Format with KYC Portal Data) */}
           <div className="spectrum-showcase-column">
             <MarketStreamShowcase />
           </div>
@@ -277,7 +277,7 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
                 <div className="spectrum-logo-badge">
                   <img
                     src={logoSrc}
-                    alt="Worth Market Research"
+                    alt="KYC Portal"
                   />
                 </div>
                 <div className="spectrum-portal-tag">
@@ -575,7 +575,7 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
       </div>
 
       <div className="spectrum-copyright">
-        <p>© {new Date().getFullYear()} Worth Market Research. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} KYC Portal. All rights reserved.</p>
       </div>
     </div>
   </main>

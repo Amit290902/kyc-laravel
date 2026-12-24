@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Worth Market Research</title>
+    <title>KYC Portal</title>
     @php
         $adminFavicon = \App\Models\Setting::get('admin_favicon') ?: (\App\Models\Setting::get('site_favicon') ?: asset('favicon.ico'));
         $adminLogo = \App\Models\Setting::get('admin_logo') ?: '/admin-logo-white.png';
@@ -103,15 +103,15 @@
 <body>
     <div class="card">
         <div style="margin-bottom: 24px;">
-            <img src="{{ $adminLogo }}" alt="Worth Market Research" style="max-width: 220px; height: auto; display: inline-block;">
+            <img src="{{ $adminLogo }}" alt="KYC Portal" style="max-width: 220px; height: auto; display: inline-block;">
         </div>
         <div class="badge">Super Admin Route Verified: {{ $secretCode }}</div>
-        <h1>Worth Market Super Admin Portal Ready</h1>
+        <h1>KYC Portal Super Admin Portal Ready</h1>
         <p>
             You have accessed the authorized Super Admin route. If developing locally, run the Next.js dev server at:
         </p>
         <p>
-            <a class="btn" href="http://localhost:3000/{{ $secretCode }}" target="_blank">Open Worth Market Super Admin Panel</a>
+            <a class="btn" href="http://localhost:3000/{{ $secretCode }}" target="_blank">Open KYC Portal Super Admin Panel</a>
         </p>
         <p style="font-size: 12px; color: #64748b;">
             To deploy Next.js inside Laravel without Node.js, run:<br>

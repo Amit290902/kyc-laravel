@@ -79,7 +79,7 @@ class ClientTokenAuth
                     }
                     return response()->json([
                         'success' => false,
-                        'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market team for assistance.',
+                        'message' => 'Access Denied: Your account is currently inactive. Please contact the KYC Portal team for assistance.',
                     ], 403);
                 }
             }

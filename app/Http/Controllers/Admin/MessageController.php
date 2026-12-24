@@ -142,7 +142,7 @@ class MessageController extends Controller
         return ApiResponse::success([
             'company_details' => [
                 'company_id' => 'MR_' . str_pad((string) $adminId, 4, '0', STR_PAD_LEFT),
-                'company_name' => \App\Models\Setting::get('site_name', \App\Models\Setting::get('company_name', 'Worth Market Research')),
+                'company_name' => \App\Models\Setting::get('site_name', \App\Models\Setting::get('company_name', 'KYC Portal')),
                 'admin_name' => $admin->name,
                 'admin_email' => $admin->email,
                 'secure_key' => $envToken !== '' ? $envToken : $admin->getApiKey(),
@@ -479,7 +479,7 @@ class MessageController extends Controller
             $mobileStats = $this->resolveActiveUsersByMobiles($rawMobiles, $serviceIds);
 
             if (empty($targetSubject)) {
-                $targetSubject = Str::limit(strip_tags($validated['message']), 60, '...') ?: 'Worth Market Advisory';
+                $targetSubject = Str::limit(strip_tags($validated['message']), 60, '...') ?: 'KYC Portal Advisory';
             }
 
             $validIds = $mobileStats['valid_user_ids'];
@@ -512,7 +512,7 @@ class MessageController extends Controller
             if (empty($targetSubject)) {
                 $targetSubject = ! empty($validated['message'])
                     ? Str::limit(strip_tags($validated['message']), 60, '...')
-                    : 'Worth Market Advisory';
+                    : 'KYC Portal Advisory';
             }
 
             // Centralized service expiry validation: only clients with active, non-expired subscription receive message
@@ -536,7 +536,7 @@ class MessageController extends Controller
             if (empty($targetSubject)) {
                 $targetSubject = ! empty($validated['message'])
                     ? Str::limit(strip_tags($validated['message']), 60, '...')
-                    : 'Worth Market Advisory';
+                    : 'KYC Portal Advisory';
             }
 
             $users = User::query()->where('status', 'active')
@@ -611,11 +611,11 @@ class MessageController extends Controller
                 $pushPayload['image'] = url($attachmentUrl);
             }
 
-            // Firebase notification title is fixed to "Worth Market Research" and body contains only the entered message as per Task 3
+            // Firebase notification title is fixed to "KYC Portal" and body contains only the entered message as per Task 3
             foreach (array_chunk($recipientUserIds, 1000) as $pushChunk) {
                 SendFirebaseMessage::dispatch(
                     $pushChunk,
-                    'Worth Market Research',
+                    'KYC Portal',
                     trim($validated['message']),
                     $pushPayload
                 );

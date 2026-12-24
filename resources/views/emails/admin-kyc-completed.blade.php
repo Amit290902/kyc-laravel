@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Client KYC &amp; MITC Completed - {{ $brandName ?? 'Worth Market Research' }}</title>
+    <title>Client KYC &amp; MITC Completed - {{ $brandName ?? 'KYC Portal' }}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
     <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#07090e" style="background-color: #07090e; width: 100%; padding: 36px 16px;">
@@ -13,7 +13,7 @@
                     <tr>
                         <td align="center" style="background-color: #080d1a; border-top: 4px solid #f7931a; border-bottom: 2px solid #1e293b; padding: 24px;">
                             <div style="font-size: 19px; font-weight: 800; letter-spacing: 2px; color: #f7931a; text-transform: uppercase;">
-                                {{ $brandName ?? 'WORTH MARKET RESEARCH' }}
+                                {{ $brandName ?? 'KYC PORTAL' }}
                             </div>
                             <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; color: #94a3b8; text-transform: uppercase; margin-top: 4px;">
                                 ADMIN COMPLIANCE ALERT &bull; DIGIO KYC + MITC

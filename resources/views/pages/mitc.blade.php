@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Most Important Terms and Conditions (MITC) | Worth Market Research"
+    title="Most Important Terms and Conditions (MITC) | KYC Portal"
     description="Review and complete your statutory Most Important Terms & Conditions compliance agreement."
 >
     <section class="mitc-section">

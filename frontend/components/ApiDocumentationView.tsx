@@ -50,10 +50,10 @@ export default function ApiDocumentationView({
     client_assign: 'curl',
   });
 
-  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://worthmarketresearch.in';
+  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://kyc-portal.local';
   const secureKey = apiDocs?.secure_key || 'YOUR_SECURE_API_KEY_HERE';
   const companyId = apiDocs?.company_id || 'MR_0001';
-  const companyName = apiDocs?.company_name || 'Worth Market Research';
+  const companyName = apiDocs?.company_name || 'KYC Portal';
 
   const copyToClipboard = (text: string, keyName: string) => {
     void navigator.clipboard.writeText(text);
@@ -117,7 +117,7 @@ export default function ApiDocumentationView({
       "company_id": "${companyId}",
       "company_name": "${companyName}",
       "admin_name": "${apiDocs?.admin_name ?? admin?.name ?? 'Admin Desk'}",
-      "admin_email": "${apiDocs?.admin_email ?? admin?.email ?? 'desk@worthmarketresearch.in'}",
+      "admin_email": "${apiDocs?.admin_email ?? admin?.email ?? 'desk@kyc-portal.local'}",
       "secure_key": "${showKey ? secureKey : '••••••••••••••••••••••••••••••••'}",
       "total_active_clients": ${apiDocs?.total_active_clients ?? 0},
       "total_broadcasts": ${apiDocs?.total_broadcasts ?? 0},
@@ -204,7 +204,7 @@ export default function ApiDocumentationView({
         "group_id": "8f3b2a19-c7d4-4e2b-a019-246e7f8d9a01",
         "subject": "Intraday Alert: Nifty Breakout",
         "message": "Buy NIFTY 25000 CE above 145, SL 120, Target 180/210...",
-        "sender": "Worth Market Research Desk",
+        "sender": "KYC Portal Desk",
         "status": "delivered",
         "is_read": false,
         "sent_at": "2026-10-14T14:45:00.000000Z",
@@ -304,7 +304,7 @@ export default function ApiDocumentationView({
         <div className="api-docs-header-right">
           <div className="api-telemetry-badge">
             <Globe size={16} style={{ color: 'var(--primary-teal)' }} />
-            <span>Base Domain: <strong>{typeof window !== 'undefined' ? window.location.hostname : 'worthmarketresearch.in'}</strong></span>
+            <span>Base Domain: <strong>{typeof window !== 'undefined' ? window.location.hostname : 'kyc-portal.local'}</strong></span>
           </div>
         </div>
       </div>

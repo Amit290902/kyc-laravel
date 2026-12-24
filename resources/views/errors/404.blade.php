@@ -1,12 +1,13 @@
 <x-layouts.app
-    title="404 — Page Not Found | Worth Market Research"
-    description="The page you requested could not be located on Worth Market Research."
+    title="404 — Page Not Found | KYC Portal"
+    description="The page you requested could not be located."
+    :hide-chrome="true"
 >
 @push('styles')
 <style>
     body .section.not-found-section {
         background: #ffffff !important;
-        min-height: 68vh;
+        min-height: 100vh;
         position: relative;
         overflow: hidden;
         display: flex;

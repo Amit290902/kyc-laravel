@@ -1770,7 +1770,7 @@ export default function ClientKycTab({
                     required
                   />
                   <span>
-                    I authorize Worth Market Research to authenticate and cross-verify my Aadhaar and PAN records with UIDAI, NSDL, and authorized KYC Registration Agencies (KRAs) for SEBI compliance.
+                    I authorize KYC Portal to authenticate and cross-verify my Aadhaar and PAN records with UIDAI, NSDL, and authorized KYC Registration Agencies (KRAs) for SEBI compliance.
                   </span>
                 </label>
 
@@ -1888,7 +1888,7 @@ export default function ClientKycTab({
               >
                 <img
                   src="/branding-asset/site_loader"
-                  alt="Worth Market Research"
+                  alt="KYC Portal"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', display: 'block' }}
                   onError={e => {
                     const img = e.currentTarget;

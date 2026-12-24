@@ -1,11 +1,11 @@
 <x-layouts.app
-    title="Worth Market Research"
+    title="KYC Portal"
     description="Sign in to access your active research calls, live alerts, performance tracking, and client account settings."
 >
     <section class="login-portal">
         <div class="wrap login-layout">
             <div class="login-support">
-                <x-eyebrow>WORTH MARKET RESEARCH</x-eyebrow>
+                <x-eyebrow>KYC PORTAL</x-eyebrow>
                 <h2>
                     Professional Support.<br />Personal Attention.
                 </h2>
@@ -13,7 +13,7 @@
                     Your information is processed in strict compliance with SEBI standards. Our compliance and onboarding specialists will guide you through every step.
                 </p>
                 <div class="contact-list">
-                    <span>✉ noreply@worthmarketresearch.in</span>
+                    <span>✉ noreply@kyc-portal.local</span>
                     <span>☎ +91 1234567890</span>
                     <span>⌾ Seoni, Madhya Pradesh, 480661</span>
                 </div>
@@ -109,7 +109,7 @@
                     <div class="login-success-icon">✓</div>
                     <x-eyebrow>LOGIN SUCCESSFUL</x-eyebrow>
                     <h1>You're all set!</h1>
-                    <p>You have successfully logged in to your Worth Market Research client account.</p>
+                    <p>You have successfully logged in to your KYC Portal client account.</p>
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
                         <a class="gold-btn form-submit" href="{{ route('client.dashboard') }}">
                             Go to Dashboard <x-arrow />

@@ -1,8 +1,8 @@
 import RouteGuard from '@/components/RouteGuard';
 
 export const metadata = {
-  title: 'Worth Market Research',
-  description: 'Worth Market Research Administration Workspace',
+  title: 'KYC Portal',
+  description: 'KYC Portal Administration Workspace',
 };
 
 export function generateStaticParams() {

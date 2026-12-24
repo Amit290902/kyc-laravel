@@ -180,7 +180,7 @@ class ExternalClientController extends Controller
                 ClientNotification::create([
                     'user_id' => $user->id,
                     'type' => 'welcome',
-                    'title' => 'Welcome to Worth Market Research!',
+                    'title' => 'Welcome to KYC Portal!',
                     'message' => "Your account has been created and {$service->name} has been assigned.",
                     'link' => '/client/dashboard',
                 ]);

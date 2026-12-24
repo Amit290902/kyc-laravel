@@ -1,11 +1,11 @@
 <x-layouts.app
-    title="Forgot Password | Worth Market Research"
-    description="Request a secure 5-minute password reset link for your Worth Market Research account."
+    title="Forgot Password | KYC Portal"
+    description="Request a secure 5-minute password reset link for your KYC Portal account."
 >
     <section class="login-portal">
         <div class="wrap login-layout">
             <div class="login-support">
-                <x-eyebrow>WORTH MARKET RESEARCH</x-eyebrow>
+                <x-eyebrow>KYC PORTAL</x-eyebrow>
                 <h2>
                     Account Security &amp;<br />Recovery.
                 </h2>
@@ -13,7 +13,7 @@
                     All password recovery actions are encrypted and logged in accordance with SEBI compliance standards. Reset tokens expire within 5 minutes.
                 </p>
                 <div class="contact-list">
-                    <span>✉ noreply@worthmarketresearch.in</span>
+                    <span>✉ noreply@kyc-portal.local</span>
                     <span>☎ +91 1234567890</span>
                     <span>⌾ Seoni, Madhya Pradesh, 480661</span>
                 </div>

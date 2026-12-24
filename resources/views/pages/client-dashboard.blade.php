@@ -37,7 +37,7 @@
 @endphp
 
 <x-layouts.app
-    title="Worth Market Research"
+    title="KYC Portal"
     description="Overview of your research messages and account activity."
 >
     <section class="section" style="padding-top: 120px; padding-bottom: 80px; background: #f8fafc; min-height: 85vh;">
@@ -53,7 +53,7 @@
                     </p>
                 </div>
                 <div style="font-size: 13px; color: #64748b; display: flex; align-items: center; gap: 6px;">
-                    <span>Worth Market</span>
+                    <span>KYC Portal</span>
                     <span>/</span>
                     <span>Client Portal</span>
                     <span>/</span>

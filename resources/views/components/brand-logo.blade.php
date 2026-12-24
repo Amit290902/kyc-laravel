@@ -4,9 +4,9 @@
     $isFooter = $variant === 'footer';
     $isIconOrLoader = in_array($variant, ['icon', 'loader']);
     
-    $defaultLogo = asset('worthmarket-logo-transparent.webp');
+    $defaultLogo = asset('kycportal-logo-transparent.webp');
     $defaultLoader = asset('loader-logo-mark.png');
-    $siteName = \App\Models\Setting::get('site_name', 'Worth Market Research') ?: 'Worth Market Research';
+    $siteName = \App\Models\Setting::get('site_name', 'KYC Portal') ?: 'KYC Portal';
 
     $rawLogo = \App\Models\Setting::get('site_logo') ?: \App\Models\Setting::get('logo');
     $rawLoader = \App\Models\Setting::get('site_loader');

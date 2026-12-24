@@ -151,7 +151,7 @@ button:disabled {
   margin-bottom: 24px;
 }
 
-.worthmarketresearch-login-logo-box {
+.kycportal-login-logo-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -160,7 +160,7 @@ button:disabled {
   margin-bottom: 12px;
 }
 
-.worthmarketresearch-login-img {
+.kycportal-login-img {
   height: 96px;
   max-width: 260px;
   width: auto;
@@ -565,7 +565,7 @@ button:disabled {
   justify-content: center;
 }
 
-.worthmarketresearch-sidebar-brand-box {
+.kycportal-sidebar-brand-box {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -577,13 +577,13 @@ button:disabled {
   transition: all 0.2s ease;
 }
 
-.sidebar-compact .worthmarketresearch-sidebar-brand-box {
+.sidebar-compact .kycportal-sidebar-brand-box {
   padding: 0;
   justify-content: center;
   width: 100%;
 }
 
-.worthmarketresearch-sidebar-logo {
+.kycportal-sidebar-logo {
   height: 44px;
   max-height: 46px;
   width: auto;
@@ -595,7 +595,7 @@ button:disabled {
   transition: all 0.2s ease;
 }
 
-.worthmarketresearch-sidebar-logo.compact {
+.kycportal-sidebar-logo.compact {
   max-width: 38px;
   width: 38px;
   height: 38px;
@@ -2646,7 +2646,7 @@ button.status-pill {
 }
 
 /* ========================================================
-   Worth Market Research Branded Panel Loader (Golden Orbit & White/Cream Theme)
+   KYC Portal Branded Panel Loader (Golden Orbit & White/Cream Theme)
    ======================================================== */
 .panel-loader-wrapper {
   position: fixed;
@@ -2837,7 +2837,7 @@ button.status-pill {
     display: block !important;
   }
 
-  .worthmarketresearch-sidebar-logo.compact {
+  .kycportal-sidebar-logo.compact {
     display: none !important;
   }
 

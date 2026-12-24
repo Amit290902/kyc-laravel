@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Worth Market Research | SEBI-Registered Market Intelligence"
+    title="KYC Portal | SEBI-Registered Market Intelligence"
 >
     <x-home.hero :content="$content ?? []" />
     <x-home.stats :content="$content ?? []" />

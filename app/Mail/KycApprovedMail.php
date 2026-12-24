@@ -25,7 +25,7 @@ class KycApprovedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
+        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'KYC Portal');
         return new Envelope(
             subject: "KYC Verification Approved - {$brand}",
         );
@@ -33,7 +33,7 @@ class KycApprovedMail extends Mailable
 
     public function content(): Content
     {
-        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
+        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'KYC Portal');
         return new Content(
             view: 'emails.kyc-approved',
             with: [

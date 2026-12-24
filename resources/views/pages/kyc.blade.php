@@ -11,8 +11,8 @@
 @endphp
 
 <x-layouts.app
-    title="Complete Client KYC | {{ config('app.name', 'Worth Market Research') }}"
-    description="In compliance with regulatory standards, please verify your details to activate {{ config('app.name', 'Worth Market Research') }} access immediately."
+    title="Complete Client KYC | {{ config('app.name', 'KYC Portal') }}"
+    description="In compliance with regulatory standards, please verify your details to activate {{ config('app.name', 'KYC Portal') }} access immediately."
     :hide-chrome="true"
 >
 @push('styles')
@@ -1674,7 +1674,7 @@
                                         </x-ui.uiverse-checkbox>
 
                                         <x-ui.uiverse-checkbox id="kyc-declaration2" name="declaration2" :required="true" :checked="true" wrapperClass="kyc-declaration-label">
-                                            I authorize {{ config('app.name', 'Worth Market Research') }} to cross-verify my Aadhaar and PAN records with UIDAI, NSDL, and authorized KRAs under SEBI guidelines.
+                                            I authorize {{ config('app.name', 'KYC Portal') }} to cross-verify my Aadhaar and PAN records with UIDAI, NSDL, and authorized KRAs under SEBI guidelines.
                                         </x-ui.uiverse-checkbox>
 
                                         <x-ui.uiverse-checkbox id="kyc-declaration3" name="declaration3" :required="true" :checked="true" wrapperClass="kyc-declaration-label">

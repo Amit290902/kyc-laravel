@@ -943,7 +943,7 @@ class PublicController extends Controller
             } else {
                 $userEmail = !empty($email)
                     ? $email
-                    : ('client_' . time() . '_' . rand(1000, 9999) . '@worthmarket.client');
+                    : ('client_' . time() . '_' . rand(1000, 9999) . '@kycportal.client');
 
                 $user = \App\Models\User::firstOrNew(['email' => $userEmail]);
                 $isNewUser = !$user->exists;
@@ -1228,7 +1228,7 @@ class PublicController extends Controller
         } else {
             $userEmail = !empty($email)
                 ? $email
-                : ('client_' . time() . '_' . rand(1000, 9999) . '@worthmarket.client');
+                : ('client_' . time() . '_' . rand(1000, 9999) . '@kycportal.client');
 
             // Find user by email or mobile
             $user = \App\Models\User::where('email', $userEmail)->first();
@@ -1265,7 +1265,7 @@ class PublicController extends Controller
             $user->save();
 
             // Dispatch Registration Welcome Email if valid email provided
-            if ($isNewUser && filter_var($userEmail, FILTER_VALIDATE_EMAIL) && !str_ends_with($userEmail, '@worthmarket.client')) {
+            if ($isNewUser && filter_var($userEmail, FILTER_VALIDATE_EMAIL) && !str_ends_with($userEmail, '@kycportal.client')) {
                 app(\App\Services\AuthEmailService::class)->sendWelcomeClient($user, $plainPassword, url('/client/login'));
             }
         }

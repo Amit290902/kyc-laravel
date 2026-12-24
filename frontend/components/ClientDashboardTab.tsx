@@ -467,7 +467,7 @@ export default function ClientDashboardTab({
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <a
-              href="mailto:support@worthmarket.com"
+              href="mailto:support@kyc-portal.local"
               className="upzet-btn-primary"
               style={{
                 padding: '12px 28px',

@@ -1,5 +1,5 @@
 import PanelLoader from '@/components/PanelLoader';
 
 export default function Loading() {
-  return <PanelLoader message="Loading Worth Market Workspace…" />;
+  return <PanelLoader message="Loading KYC Portal Workspace…" />;
 }

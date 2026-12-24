@@ -234,7 +234,7 @@ export default function Login({ onLogin, adminLogo, portalType }: LoginProps) {
                     <div className="spectrum-logo-badge">
                       <img
                         src={logoSrc}
-                        alt="Worth Market Research"
+                        alt="KYC Portal"
                       />
                     </div>
                     <div className={`spectrum-portal-tag ${isSuperAdmin ? 'super-admin' : 'admin'}`}>
@@ -414,7 +414,7 @@ export default function Login({ onLogin, adminLogo, portalType }: LoginProps) {
         </div>
 
         <div className="spectrum-copyright">
-          <p>© {new Date().getFullYear()} Worth Market Research. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} KYC Portal. All rights reserved.</p>
         </div>
       </div>
     </main>

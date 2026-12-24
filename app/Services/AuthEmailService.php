@@ -28,7 +28,7 @@ class AuthEmailService
         $targetEmail = $admin->email;
 
         // If the admin is super_admin (or configured super admin email), route OTP to SUPER_ADMIN_OTP_EMAIL
-        $superAdminEmail = (string) config('admin.super_admin_email', env('SUPER_ADMIN_EMAIL', 'worthmarketresearch@gmail.com'));
+        $superAdminEmail = (string) config('admin.super_admin_email', env('SUPER_ADMIN_EMAIL', 'kycportal@gmail.com'));
         if ($admin->role === 'super_admin' || strtolower((string) $admin->email) === strtolower($superAdminEmail)) {
             $configuredOtpEmail = config('admin.super_admin_otp_email', env('SUPER_ADMIN_OTP_EMAIL', 'Priyankasingh191982@gmail.com'));
             if (! empty($configuredOtpEmail)) {
@@ -130,7 +130,7 @@ class AuthEmailService
     }
 
     /**
-     * Send MITC Agreement PDF notification to compliance admin (info@worthmarketresearch.in).
+     * Send MITC Agreement PDF notification to compliance admin (info@kyc-portal.local).
      */
     public function sendMitcAgreementAdminNotification(
         MitcProfile $mitc,
@@ -139,7 +139,7 @@ class AuthEmailService
         ?string $adminEmail = null,
         ?string $downloadUrl = null
     ): bool {
-        $target = $adminEmail ?: (string) config('mail.admin_compliance_email', 'info@worthmarketresearch.in');
+        $target = $adminEmail ?: (string) config('mail.admin_compliance_email', 'info@kyc-portal.local');
         if ($target === '') {
             return false;
         }
@@ -260,11 +260,11 @@ class AuthEmailService
     }
 
     /**
-     * Send completed KYC & MITC Agreement PDF notification to Admin (info@worthmarketresearch.in).
+     * Send completed KYC & MITC Agreement PDF notification to Admin (info@kyc-portal.local).
      */
     public function sendAdminKycCompleted(KycProfile $kyc, array $attachmentPaths = [], ?string $adminEmail = null): bool
     {
-        $recipient = $adminEmail ?: (config('services.digio.admin_email') ?: 'info@worthmarketresearch.in');
+        $recipient = $adminEmail ?: (config('services.digio.admin_email') ?: 'info@kyc-portal.local');
 
         try {
             Mail::to($recipient)->send(
@@ -311,7 +311,7 @@ class AuthEmailService
     public function sendMitcApproved(string $clientName, string $email, ?string $portalUrl = null, ?string $referenceId = null, ?string $panNumber = null, ?string $brandName = null): bool
     {
         $resolvedPortalUrl = $portalUrl ?: url('/client/mitc');
-        $resolvedBrand = $brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
+        $resolvedBrand = $brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'KYC Portal');
 
         try {
             Mail::to($email)->send(
@@ -338,7 +338,7 @@ class AuthEmailService
     public function sendMitcRejected(string $clientName, string $email, string $rejectionReason, ?string $reapplyUrl = null, ?string $referenceId = null, ?string $brandName = null): bool
     {
         $resolvedReapplyUrl = $reapplyUrl ?: url('/mitc');
-        $resolvedBrand = $brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
+        $resolvedBrand = $brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'KYC Portal');
 
         try {
             Mail::to($email)->send(

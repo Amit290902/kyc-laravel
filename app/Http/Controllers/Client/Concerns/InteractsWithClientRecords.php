@@ -170,7 +170,7 @@ trait InteractsWithClientRecords
         };
 
         $statusMessage = match ($rawStatus) {
-            'verified' => 'Congratulations! Your SEBI Regulatory KYC verification has been officially approved by Worth Market Compliance. Your account and advisory channels are fully active.',
+            'verified' => 'Congratulations! Your SEBI Regulatory KYC verification has been officially approved by KYC Portal Compliance. Your account and advisory channels are fully active.',
             'pending' => 'Your regulatory KYC documents have been securely received and are currently under review by our compliance team. Once approved by the administrator, your advisory channels will be unlocked.',
             'rejected' => 'Your submitted KYC documentation requires immediate attention. Reason: ' . ($kyc?->rejection_reason ?: 'Documents were illegible, mismatched, or incomplete.') . ' Please update your records and resubmit.',
             default => 'Complete your one-time regulatory KYC identity verification to access institutional market recommendations and advisory broadcasts.',

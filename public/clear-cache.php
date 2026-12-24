@@ -1,6 +1,6 @@
 <?php
 /**
- * Worth Market Research - Artisan Cache & Maintenance Tool
+ * KYC Portal - Artisan Cache & Maintenance Tool
  * 
  * Runs Laravel artisan commands directly from Browser or CLI.
  * Works seamlessly in both local XAMPP and live cPanel/LiteSpeed environments.
@@ -245,7 +245,7 @@ $diagnostics = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artisan Cache Manager - Worth Market</title>
+    <title>Artisan Cache Manager - KYC Portal</title>
     <style>
         :root {
             --bg: #090d16;

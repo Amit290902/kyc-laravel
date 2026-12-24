@@ -11,10 +11,10 @@
 <section class="about-band">
     <div class="wrap about-grid">
         <div>
-            <x-eyebrow>{{ $content['about_band_eyebrow'] ?? 'ABOUT WORTH MARKET RESEARCH' }}</x-eyebrow>
+            <x-eyebrow>{{ $content['about_band_eyebrow'] ?? 'ABOUT KYC PORTAL' }}</x-eyebrow>
             <h2>{!! nl2br(e($content['about_band_title'] ?? "Driven by Research.\nBuilt on Trust.")) !!}</h2>
             <p>
-                {{ $content['about_band_description'] ?? 'Worth Market Research was founded with an unyielding commitment — to make institutional-grade research accessible, actionable, and transparent for disciplined market participants.' }}
+                {{ $content['about_band_description'] ?? 'KYC Portal was founded with an unyielding commitment — to make institutional-grade research accessible, actionable, and transparent for disciplined market participants.' }}
             </p>
             <a href="{{ route('about') }}" class="gold-btn">
                 Know More About Us
