@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ShieldAlert, RefreshCw, LogOut } from 'lucide-react';
+import { ShieldAlert, RefreshCw } from 'lucide-react';
+import { LogoutIcon } from '@/components/v1/skiper42';
 import { clearAdminToken } from '@/lib/api';
 
 export default function AdminError({
@@ -158,7 +159,7 @@ export default function AdminError({
               transition: 'all 0.2s',
             }}
           >
-            <LogOut size={15} />
+            <LogoutIcon size={15} />
             Reset Session &amp; Login
           </button>
         </div>

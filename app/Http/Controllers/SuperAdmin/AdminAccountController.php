@@ -111,7 +111,7 @@ class AdminAccountController extends Controller
         }
 
         $regularAdminCode = (string) config('admin.panel_route_code', env('ADMIN_PANEL_ROUTE_CODE', 'XqRkPmVzNt'));
-        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
 
         $response = ApiResponse::success([
             'token' => $targetToken,
@@ -168,7 +168,7 @@ class AdminAccountController extends Controller
                 Auth::guard('admin')->login($superAdmin, true);
             }
 
-            $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+            $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
 
             $response = ApiResponse::success([
                 'token' => $superAdminToken,
@@ -188,7 +188,7 @@ class AdminAccountController extends Controller
 
     public function exitImpersonateWeb(Request $request)
     {
-        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
 
         $originalSuperAdminId = null;
         $originalSuperAdminToken = $request->cookie('original_super_admin_token');

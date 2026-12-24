@@ -604,7 +604,7 @@ Route::any('/admin-panel/{path?}', fn () => abort(404))->where('path', '.*');
 
 // One-click cPanel database migration runner (accessible via browser when terminal is unavailable)
 Route::get('/run-migrate-setup/{secret}', function (string $secret) {
-    $expected = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+    $expected = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
     if ($secret !== $expected) {
         abort(404);
     }
@@ -617,7 +617,7 @@ Route::get('/run-migrate-setup/{secret}', function (string $secret) {
 
 // One-click cPanel DomPDF package setup & verification runner
 Route::get('/install-pdf-package/{secret}', function (string $secret) {
-    $expected = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+    $expected = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
     if ($secret !== $expected) {
         abort(404);
     }
@@ -727,7 +727,7 @@ Route::middleware(['admin.token'])->controller(AdminViewController::class)->grou
     Route::get('/message-dashboard/{subpath?}', 'authenticated')->where('subpath', '.*');
 });
 
-// Admin Secret Access Route (e.g. /KaJkIoePWm, /XqRkPmVzNt, /admin/KaJkIoePWm and any subpaths)
+// Admin Secret Access Route (e.g. /R7pQmLxN2VKa, /XqRkPmVzNt, /admin/R7pQmLxN2VKa and any subpaths)
 Route::get('/admin/{secret}/{subpath?}', [AdminViewController::class, 'index'])
     ->where('secret', '[a-zA-Z0-9_\-]{8,24}')
     ->where('subpath', '.*');
@@ -738,5 +738,5 @@ Route::get('/{secret}/{subpath?}', [AdminViewController::class, 'index'])
 
 // Explicitly block standard admin/login paths with 404
 Route::any('/admin', fn () => abort(404));
-Route::any('/admin/{path}', fn () => abort(404))->where('path', '^(?!(?i)(KaJk[IiLl]oePWm|XqRkPmVzNt)).*$');
+Route::any('/admin/{path}', fn () => abort(404))->where('path', '^(?!(?i)(R7pQmLxN2VKa|XqRkPmVzNt)).*$');
 Route::any('/login', fn () => abort(404));

@@ -62,12 +62,12 @@ class AdminViewController extends Controller
     }
 
     /**
-     * Handle the secret admin login route (e.g. /KaJkIoePWm).
+     * Handle the secret admin login route (e.g. /R7pQmLxN2VKa).
      * Only requests matching the configured 10-character secret are served.
      */
     public function index(Request $request, string $secret, ?string $subpath = null)
     {
-        $superAdminCode = (string) config('admin.route_code', 'KaJkIoePWm');
+        $superAdminCode = (string) config('admin.route_code', 'R7pQmLxN2VKa');
         $adminCode = (string) config('admin.panel_route_code', 'XqRkPmVzNt');
         $cleanSecret = trim($secret);
 
@@ -125,7 +125,7 @@ class AdminViewController extends Controller
             abort(404, 'Page not found');
         }
 
-        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
         $adminCode = (string) config('admin.panel_route_code', env('ADMIN_PANEL_ROUTE_CODE', 'XqRkPmVzNt'));
         $admin = Auth::guard('admin')->user();
 
@@ -152,7 +152,7 @@ class AdminViewController extends Controller
             return $this->superAdminLogin($request);
         }
 
-        $superAdminCode = (string) config('admin.route_code', 'KaJkIoePWm');
+        $superAdminCode = (string) config('admin.route_code', 'R7pQmLxN2VKa');
         $adminCode = (string) config('admin.panel_route_code', 'XqRkPmVzNt');
 
         $restoredSuperAdmin = $this->restoreSuperAdminIfImpersonating($request);
@@ -189,7 +189,7 @@ class AdminViewController extends Controller
      */
     protected function renderAdminApp(string $secret)
     {
-        $superAdminCode = (string) config('admin.route_code', 'KaJkIoePWm');
+        $superAdminCode = (string) config('admin.route_code', 'R7pQmLxN2VKa');
         $altSuperAdminCode = str_contains($superAdminCode, 'I') ? str_replace('I', 'l', $superAdminCode) : str_replace('l', 'I', $superAdminCode);
         $adminCode = (string) config('admin.panel_route_code', 'XqRkPmVzNt');
 

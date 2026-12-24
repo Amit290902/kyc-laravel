@@ -69,8 +69,8 @@ class ExportAdmin extends Command
                 }
             }
 
-            // Ensure both KaJkIoePWm.html and KaJkloePWm.html and lowercase exist in targetDir to prevent typo misses
-            $code = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+            // Ensure both R7pQmLxN2VKa.html and KaJkloePWm.html and lowercase exist in targetDir to prevent typo misses
+            $code = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
             $altCode = str_contains($code, 'I') ? str_replace('I', 'l', $code) : str_replace('l', 'I', $code);
             $lowerCode = strtolower($code);
             $adminCode = (string) config('admin.panel_route_code', env('ADMIN_PANEL_ROUTE_CODE', 'XqRkPmVzNt'));
@@ -140,7 +140,7 @@ class ExportAdmin extends Command
 
             // Clean up any route-named directories from public root to prevent webserver routing collisions
             // (e.g. public/KaJkloePWm, public/client, public/xqrkpmvznt collide with web routes in Apache & php artisan serve)
-            $conflictingDirs = ['KaJkIoePWm', 'KaJkloePWm', 'kajkioepwm', 'XqRkPmVzNt', 'xqrkpmvznt', 'client', '_not-found'];
+            $conflictingDirs = ['R7pQmLxN2VKa', 'KaJkloePWm', 'R7pQmLxN2VKa', 'XqRkPmVzNt', 'xqrkpmvznt', 'client', '_not-found'];
             foreach ($conflictingDirs as $cDir) {
                 $dirPath = $publicRoot . DIRECTORY_SEPARATOR . $cDir;
                 if (File::isDirectory($dirPath)) {

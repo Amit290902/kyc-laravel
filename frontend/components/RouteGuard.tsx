@@ -15,7 +15,7 @@ export default function RouteGuard({ paramSecret }: RouteGuardProps) {
   const [authorized, setAuthorized] = useState<boolean | null>(null);
   const [isClient, setIsClient] = useState<boolean>(false);
   const [isRegularAdmin, setIsRegularAdmin] = useState<boolean>(false);
-  const expectedCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'KaJkIoePWm';
+  const expectedCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'R7pQmLxN2VKa';
   const regularAdminCode = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'XqRkPmVzNt';
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export default function RouteGuard({ paramSecret }: RouteGuardProps) {
         'invoice',
       ];
 
-      // Look for secret match in any URL segment (e.g. /KaJkIoePWm, /KaJkIoePWm/dashboard, /admin/KaJkIoePWm/users)
+      // Look for secret match in any URL segment (e.g. /R7pQmLxN2VKa, /R7pQmLxN2VKa/dashboard, /admin/R7pQmLxN2VKa/users)
       const secretMatch = segments.find(s => {
         const norm = normalizeSecret(s);
         return norm === normalizeSecret(expectedCode) || norm === normalizeSecret(regularAdminCode);

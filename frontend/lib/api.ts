@@ -165,13 +165,13 @@ export function getOriginalSuperAdminToken(): string | null {
 }
 
 export function getOriginalSuperAdminCode(): string {
-  if (typeof window === 'undefined') return 'KaJkIoePWm';
+  if (typeof window === 'undefined') return 'R7pQmLxN2VKa';
   const code =
     localStorage.getItem('original_super_admin_code') ||
     sessionStorage.getItem('original_super_admin_code');
   if (code) return code;
   const match = document.cookie.match(/(?:^|;\s*)original_super_admin_code=([^;]+)/);
-  return match ? decodeURIComponent(match[1]) : 'KaJkIoePWm';
+  return match ? decodeURIComponent(match[1]) : 'R7pQmLxN2VKa';
 }
 
 export async function exitSuperAdminImpersonation(): Promise<string> {

@@ -125,7 +125,7 @@ class UserController extends Controller
             request()->session()->put('original_super_admin_token', $superAdminToken);
         }
 
-        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
 
         $response = ApiResponse::success([
             'token' => $token,
@@ -151,7 +151,7 @@ class UserController extends Controller
      */
     public function exitImpersonate(Request $request)
     {
-        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
 
         $originalSuperAdminId = null;
         $originalSuperAdminToken = $request->cookie('original_super_admin_token');
@@ -220,7 +220,7 @@ class UserController extends Controller
      */
     public function exitImpersonateWeb(Request $request)
     {
-        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+        $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
 
         $originalSuperAdminId = null;
         $originalSuperAdminToken = $request->cookie('original_super_admin_token');

@@ -5,7 +5,7 @@
     $adminUser = null;
     $clientUser = null;
 
-    $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'));
+    $superAdminCode = (string) config('admin.route_code', env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'));
     $regularAdminCode = (string) config('admin.panel_route_code', env('ADMIN_PANEL_ROUTE_CODE', 'XqRkPmVzNt'));
 
     $superAdminDashboardUrl = url('/' . $superAdminCode);

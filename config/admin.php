@@ -10,7 +10,7 @@ return [
     | Any request to standard /admin or /login paths will be rejected with 404.
     |
     */
-    'route_code' => env('ADMIN_ROUTE_CODE', 'KaJkIoePWm'),
+    'route_code' => env('ADMIN_ROUTE_CODE', 'R7pQmLxN2VKa'),
 
     /*
     |--------------------------------------------------------------------------

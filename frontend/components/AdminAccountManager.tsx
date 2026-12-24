@@ -125,7 +125,7 @@ export default function AdminAccountManager() {
 
       const targetToken = res?.data?.token;
       if (targetToken) {
-        const superCode = res?.data?.super_admin_code || 'KaJkIoePWm';
+        const superCode = res?.data?.super_admin_code || 'R7pQmLxN2VKa';
         const superToken = res?.data?.super_admin_token || superTok;
 
         // Set target admin token

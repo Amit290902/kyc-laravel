@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AlertTriangle, RefreshCw, LogOut } from 'lucide-react';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { LogoutIcon } from '@/components/v1/skiper42';
 import { clearClientToken } from '@/lib/clientApi';
 
 export default function ClientError({
@@ -162,7 +163,7 @@ export default function ClientError({
               cursor: 'pointer',
             }}
           >
-            <LogOut size={15} />
+            <LogoutIcon size={15} />
             <span>Reset & Login</span>
           </button>
 
