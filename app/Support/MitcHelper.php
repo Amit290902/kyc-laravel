@@ -10,7 +10,7 @@ class MitcHelper
     public static function getDefaultTemplate(): string
     {
         return "MOST IMPORTANT TERMS AND CONDITIONS (MITC) AGREEMENT\n\n"
-            . "This Most Important Terms and Conditions (MITC) Agreement is entered into on {agreement_date} between KYC Portal (SEBI Registered Research Analyst, Registration No: "
+            . "This Most Important Terms and Conditions (MITC) Agreement is entered into on {agreement_date} between Worth Market Research (SEBI Registered Research Analyst, Registration No: "
             . \App\Models\Setting::get('sebi_reg_number', \App\Models\Setting::get('sebi_registration_no', 'N/A'))
             . ") and the Client whose statutory particulars are set forth below:\n\n"
             . "=========================================================\n"
@@ -26,11 +26,11 @@ class MitcHelper
             . "=========================================================\n"
             . "2. STATUTORY NATURE OF RESEARCH ADVISORY SERVICES:\n"
             . "=========================================================\n"
-            . "KYC Portal provides independent research recommendations in equity cash and derivative segments in strict compliance with the SEBI (Research Analysts) Regulations, 2014. KYC Portal does NOT offer any portfolio management services (PMS), trade execution, fund management, or guaranteed returns schemes.\n\n"
+            . "Worth Market Research provides independent research recommendations in equity cash and derivative segments in strict compliance with the SEBI (Research Analysts) Regulations, 2014. Worth Market Research does NOT offer any portfolio management services (PMS), trade execution, fund management, or guaranteed returns schemes.\n\n"
             . "=========================================================\n"
             . "3. NON-DISCRETIONARY EXECUTION POLICY:\n"
             . "=========================================================\n"
-            . "All investment decisions and trade executions are strictly at the sole discretion and independent judgement of the client. KYC Portal and its team do not manage client trading accounts, passwords, demat credentials, or funds under any circumstances.\n\n"
+            . "All investment decisions and trade executions are strictly at the sole discretion and independent judgement of the client. Worth Market Research and its team do not manage client trading accounts, passwords, demat credentials, or funds under any circumstances.\n\n"
             . "=========================================================\n"
             . "4. RISK DISCLOSURE & MARKET VOLATILITY:\n"
             . "=========================================================\n"

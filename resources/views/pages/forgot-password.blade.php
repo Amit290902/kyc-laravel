@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Forgot Password | KYC Portal"
-    description="Request a secure 5-minute password reset link for your KYC Portal account."
+    title="Forgot Password | Worth Market Research"
+    description="Request a secure 5-minute password reset link for your Worth Market Research account."
 >
     <section class="login-portal">
         <div class="wrap login-layout">

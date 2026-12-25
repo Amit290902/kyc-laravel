@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MITC Compliance Agreement Approved &amp; Verified - {{ $brandName ?? 'KYC Portal' }}</title>
+    <title>MITC Compliance Agreement Approved &amp; Verified - {{ $brandName ?? 'Worth Market Research' }}</title>
     <style>
         body { margin: 0; padding: 0; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
         table { border-collapse: collapse; }
@@ -187,7 +187,7 @@
                                 <tr>
                                     <td align="center" style="padding-top: 14px; border-top: 1px solid #1e293b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 11px; color: #64748b; line-height: 1.5; text-align: center;">
                                         <strong>SEBI Risk Disclosure:</strong> Investments in the securities market are subject to market risks. Read all related documents carefully before investing.<br><br>
-                                        &copy; {{ date('Y') }} {{ $brandName ?? 'KYC Portal' }}. All rights reserved. This is an official compliance transmission.
+                                        &copy; {{ date('Y') }} {{ $brandName ?? 'Worth Market Research' }}. All rights reserved. This is an official compliance transmission.
                                     </td>
                                 </tr>
                             </table>

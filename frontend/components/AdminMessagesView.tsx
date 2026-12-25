@@ -205,7 +205,7 @@ export default function AdminMessagesView() {
     const printWindow = window.open('', '_blank');
     if (!printWindow) return;
 
-    const companyTitle = 'KYC Portal';
+    const companyTitle = 'Worth Market Research';
     const rows = items.map(item => {
       const clientName = item.recipient?.name || `Client #${item.recipient_user_id || item.id}`;
       const clientEmail = item.recipient?.email || '';

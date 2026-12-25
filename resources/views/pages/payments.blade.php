@@ -6,19 +6,19 @@
         ? (str_starts_with($qrSetting, 'http') ? $qrSetting : url('/branding-asset/payment_qr') . '?v=' . $brandVer) 
         : url('/payment-qr.png');
     $bankName = $settings['payment_bank_name'] ?? 'M Small Finance Bank';
-    $accountName = $settings['payment_account_name'] ?? ($settings['site_name'] ?? 'KYC Portal Services');
+    $accountName = $settings['payment_account_name'] ?? ($settings['site_name'] ?? 'Worth Market Research Services');
     $accountNumber = $settings['payment_account_number'] ?? '1234567890';
     $ifsc = $settings['payment_ifsc'] ?? 'SBI000000';
     $swiftCode = $settings['payment_swift_code'] ?? 'ABCDIIII';
     $accountType = $settings['payment_account_type'] ?? 'Current Account';
     $branch = $settings['payment_branch'] ?? '';
     $upiId = $settings['payment_upi_id'] ?? 'money@marketservice';
-    $upiName = $settings['payment_upi_name'] ?? ($settings['site_name'] ?? 'KYC Portal');
-    $paymentNote = $settings['payment_note'] ?? 'Choose your preferred payment method to activate your KYC Portal services instantly via encrypted gateway.';
+    $upiName = $settings['payment_upi_name'] ?? ($settings['site_name'] ?? 'Worth Market Research');
+    $paymentNote = $settings['payment_note'] ?? 'Choose your preferred payment method to activate your Worth Market Research services instantly via encrypted gateway.';
 @endphp
 
 <x-layouts.app
-    title="Make Payment | {{ $settings['site_name'] ?? 'KYC Portal' }}"
+    title="Make Payment | {{ $settings['site_name'] ?? 'Worth Market Research' }}"
     description="Official bank transfer details and UPI QR code to complete your research subscription securely."
 >
     <x-page-hero

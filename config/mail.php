@@ -111,7 +111,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'noreply@kyc-portal.local'),
-        'name' => env('MAIL_FROM_NAME', 'KYC Portal'),
+        'name' => env('MAIL_FROM_NAME', 'Worth Market Research'),
     ],
 
 ];

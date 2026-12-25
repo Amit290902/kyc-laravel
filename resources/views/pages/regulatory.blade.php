@@ -22,12 +22,12 @@
     if (empty($activeSection) || ($activeSection['id'] ?? '') !== $currentSlug) {
         $activeSection = collect($rawSections)->firstWhere('id', $currentSlug) ?? $activeSection ?? ($rawSections[0] ?? null);
     }
-    $pageTitle = ($activeSection['title'] ?? 'Legal Policy') . ' | KYC Portal';
+    $pageTitle = ($activeSection['title'] ?? 'Legal Policy') . ' | Worth Market Research';
 @endphp
 
 <x-layouts.app
     :title="$pageTitle"
-    :description="'Official ' . ($activeSection['title'] ?? 'Policy') . ' and regulatory disclosures governing KYC Portal clients.'"
+    :description="'Official ' . ($activeSection['title'] ?? 'Policy') . ' and regulatory disclosures governing Worth Market Research clients.'"
 >
     <x-page-hero
         eyebrow="STATUTORY &amp; REGULATORY COMPLIANCE"

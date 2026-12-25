@@ -17,7 +17,7 @@ interface ClientLoginProps {
 export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'KYC Portal';
+      document.title = 'Worth Market Research';
       try {
         localStorage.removeItem('admin_impersonating');
         localStorage.removeItem('impersonated_user_name');
@@ -294,7 +294,7 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
                 <div className="spectrum-logo-badge">
                   <img
                     src={logoSrc}
-                    alt="KYC Portal"
+                    alt="Worth Market Research"
                   />
                 </div>
                 <div className="spectrum-portal-tag">
@@ -592,7 +592,7 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
       </div>
 
       <div className="spectrum-copyright">
-        <p>© {new Date().getFullYear()} KYC Portal. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Worth Market Research. All rights reserved.</p>
       </div>
     </div>
   </main>

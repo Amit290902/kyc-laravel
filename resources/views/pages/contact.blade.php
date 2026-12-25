@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app
-    title="Contact Us | {{ $settings['site_name'] ?? 'KYC Portal' }}"
+    title="Contact Us | {{ $settings['site_name'] ?? 'Worth Market Research' }}"
     description="Get in touch with our senior research analysts and client support desk for queries, onboarding, and consultations."
 >
     <section class="section form-section top-form">
@@ -15,7 +15,7 @@
                 </h2>
                 <br />
                 <p>
-                    Your information is processed in strict compliance with SEBI standards. Our compliance and onboarding specialists at {{ $settings['site_name'] ?? 'KYC Portal' }} will guide you through every step.
+                    Your information is processed in strict compliance with SEBI standards. Our compliance and onboarding specialists at {{ $settings['site_name'] ?? 'Worth Market Research' }} will guide you through every step.
                 </p>
                 <div class="contact-list">
                     <span>✉ {{ $settings['contact_email'] ?? 'support@kyc-portal.local' }}</span>

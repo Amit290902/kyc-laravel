@@ -11,8 +11,8 @@
 @endphp
 
 <x-layouts.app
-    title="Complete Client KYC | {{ config('app.name', 'KYC Portal') }}"
-    description="In compliance with regulatory standards, please verify your details to activate {{ config('app.name', 'KYC Portal') }} access immediately."
+    title="Complete Client KYC | {{ config('app.name', 'Worth Market Research') }}"
+    description="In compliance with regulatory standards, please verify your details to activate {{ config('app.name', 'Worth Market Research') }} access immediately."
     :hide-chrome="true"
 >
 @push('styles')

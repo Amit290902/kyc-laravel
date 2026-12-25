@@ -9,7 +9,7 @@
 @endphp
 
 <x-layouts.app
-    title="Pricing & Plans | KYC Portal"
+    title="Pricing & Plans | Worth Market Research"
     description="Transparent pricing packages for active traders and long-term investors. Choose from consultation, half-yearly, and yearly packages."
 >
     <x-page-hero

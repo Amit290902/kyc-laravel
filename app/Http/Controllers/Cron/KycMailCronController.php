@@ -84,7 +84,7 @@ class KycMailCronController extends Controller
                     recipientType: 'client',
                     referenceType: 'kyc_profile',
                     referenceId: $kyc->id,
-                    subject: \App\Models\Setting::get('welcome_mail_subject') ?: 'Welcome to KYC Portal - KYC Verified, Credentials & MITC Agreement',
+                    subject: \App\Models\Setting::get('welcome_mail_subject') ?: 'Welcome to Worth Market Research - KYC Verified, Credentials & MITC Agreement',
                     payload: [
                         'kyc_profile_id' => $kyc->id,
                         'mitc_profile_id' => $mitc?->id,
@@ -104,7 +104,7 @@ class KycMailCronController extends Controller
                             generatedPassword: $plainPassword,
                             loginUrl: url('/client/login'),
                             agreementPdfPath: $pdfPath,
-                            agreementPdfName: 'KYC Portal_MITC_Agreement.pdf',
+                            agreementPdfName: 'Worth Market Research_MITC_Agreement.pdf',
                             clientDisplayName: $kyc->full_name ?: $user->name
                         );
 
@@ -209,7 +209,7 @@ class KycMailCronController extends Controller
                 if ($pdfPath && is_file($pdfPath)) {
                     $attachments[] = [
                         'path' => $pdfPath,
-                        'name' => 'KYC Portal_MITC_Agreement.pdf',
+                        'name' => 'Worth Market Research_MITC_Agreement.pdf',
                     ];
                 }
             } catch (Throwable $e) {
@@ -220,7 +220,7 @@ class KycMailCronController extends Controller
         if (! empty($kyc->signed_kyc_pdf_path) && Storage::disk('local')->exists($kyc->signed_kyc_pdf_path)) {
             $attachments[] = [
                 'path' => Storage::disk('local')->path($kyc->signed_kyc_pdf_path),
-                'name' => 'KYC Portal_Aadhaar_Signed_KYC.pdf',
+                'name' => 'Worth Market Research_Aadhaar_Signed_KYC.pdf',
             ];
         }
 

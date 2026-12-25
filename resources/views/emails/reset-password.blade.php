@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reset Your Password - KYC Portal</title>
+    <title>Reset Your Password - Worth Market Research</title>
     <style>
         body { margin: 0; padding: 0; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
         table { border-collapse: collapse; }
@@ -55,7 +55,7 @@
                             </p>
 
                             <p style="margin: 0 0 20px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; color: #475569; line-height: 1.65;">
-                                We received a request to reset the password associated with your KYC Portal portal account. To protect your trading portfolio and advisory data, this reset link is cryptographically protected and expires in exactly <strong>{{ $validityMinutes ?? 5 }} minutes</strong>.
+                                We received a request to reset the password associated with your Worth Market Research portal account. To protect your trading portfolio and advisory data, this reset link is cryptographically protected and expires in exactly <strong>{{ $validityMinutes ?? 5 }} minutes</strong>.
                             </p>
 
                             <!-- 5-Minute Timer Warning Box -->
@@ -142,7 +142,7 @@
                                 <tr>
                                     <td align="center" style="padding-top: 14px; border-top: 1px solid #1e293b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 11px; color: #64748b; line-height: 1.5; text-align: center;">
                                         <strong>SEBI Risk Disclosure:</strong> Investments in the securities market are subject to market risks. Read all related documents carefully before investing.<br><br>
-                                        &copy; {{ date('Y') }} KYC Portal. All rights reserved. This is an automated security transmission.
+                                        &copy; {{ date('Y') }} Worth Market Research. All rights reserved. This is an automated security transmission.
                                     </td>
                                 </tr>
                             </table>

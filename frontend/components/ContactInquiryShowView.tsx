@@ -231,7 +231,7 @@ export default function ContactInquiryShowView({
                   </a>
                   {waNumber && (
                     <a
-                      href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Hello ${currentInquiry.name}, thank you for contacting KYC Portal.`)}`}
+                      href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Hello ${currentInquiry.name}, thank you for contacting Worth Market Research.`)}`}
                       target="_blank"
                       rel="noreferrer"
                       style={{

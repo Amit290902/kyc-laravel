@@ -388,9 +388,9 @@ export default function AdminPanel({
     return () => window.removeEventListener('resize', handleResize);
   }, [mobileSidebarOpen]);
 
-  // Ensure tab title shows KYC Portal
+  // Ensure tab title shows Worth Market Research
   useEffect(() => {
-    document.title = 'KYC Portal';
+    document.title = 'Worth Market Research';
   }, []);
 
   // Lock body scroll when mobile sidebar is open
@@ -2046,7 +2046,7 @@ export default function AdminPanel({
           <div className="kycportal-sidebar-brand-box">
             <img
               src={adminLogo || "/admin-logo-white.png"}
-              alt="KYC Portal"
+              alt="Worth Market Research"
               className={`kycportal-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
             />
           </div>
@@ -2166,7 +2166,7 @@ export default function AdminPanel({
             <div className="topbar-mobile-brand">
               <img
                 src={adminLogo || "/admin-logo-white.png"}
-                alt="KYC Portal"
+                alt="Worth Market Research"
                 className="topbar-mobile-logo"
               />
             </div>
@@ -2412,7 +2412,7 @@ export default function AdminPanel({
                   <div>
                     <h1 className="dashboard-hero-title" style={{ color: '#000000' }}>Dashboard</h1>
                     <p className="dashboard-hero-subtitle">
-                      Welcome back! Here&apos;s what&apos;s happening at KYC Portal.
+                      Welcome back! Here&apos;s what&apos;s happening at Worth Market Research.
                     </p>
                   </div>
                   <div className="dashboard-date-badge">

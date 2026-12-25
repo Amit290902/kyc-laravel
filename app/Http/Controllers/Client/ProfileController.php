@@ -67,7 +67,7 @@ class ProfileController extends Controller
                 Auth::guard('web')->logout();
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access Denied: Your account is currently inactive. Please contact the KYC Portal team for assistance.',
+                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market Research team for assistance.',
                 ], 403);
             }
         }

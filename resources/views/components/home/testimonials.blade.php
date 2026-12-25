@@ -1,7 +1,7 @@
 @php
     $reviews = [
         [
-            '“KYC Portal has completely transformed my trading consistency. Their option strike selection and stop-loss levels are remarkably precise.”',
+            '“Worth Market Research has completely transformed my trading consistency. Their option strike selection and stop-loss levels are remarkably precise.”',
             'Rohit S.',
             'Full-Time Index Trader, Mumbai',
         ],

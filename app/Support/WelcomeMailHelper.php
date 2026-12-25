@@ -64,7 +64,7 @@ class WelcomeMailHelper
         }
 
         $ownerName = trim((string) ($data['owner_name'] ?? Setting::get('owner_name', Setting::get('proprietor_name', 'Proprietor'))));
-        $companyName = trim((string) ($data['company_name'] ?? Setting::get('site_name', config('app.name', 'KYC Portal'))));
+        $companyName = trim((string) ($data['company_name'] ?? Setting::get('site_name', config('app.name', 'Worth Market Research'))));
         $email = trim((string) ($data['email'] ?? ''));
         $password = trim((string) ($data['password'] ?? $data['generatedPassword'] ?? ''));
         $loginUrl = trim((string) ($data['login_url'] ?? $data['loginUrl'] ?? url('/client/login')));

@@ -62,7 +62,7 @@ class SuperAdminAuthController extends Controller
 
         Log::info("Super Admin login 4-digit OTP generated for account {$admin->email}");
 
-        // Send OTP email using KYC Portal Mail system (routed to SUPER_ADMIN_OTP_EMAIL)
+        // Send OTP email using Worth Market Research Mail system (routed to SUPER_ADMIN_OTP_EMAIL)
         try {
             app(\App\Services\AuthEmailService::class)->sendAdminLoginOtp($admin, $otp, $lifetime);
         } catch (\Throwable $e) {

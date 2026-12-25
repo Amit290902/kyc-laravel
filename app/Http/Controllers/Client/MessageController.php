@@ -72,7 +72,7 @@ class MessageController extends Controller
 
         $items = $messages->map(fn (Message $message) => [
             'id' => $message->id,
-            'sender' => $message->sender?->name ?? 'KYC Portal',
+            'sender' => $message->sender?->name ?? 'Worth Market Research',
             'subject' => $message->subject ?? '',
             'title' => $message->subject ?? '',
             'preview' => $message->message,

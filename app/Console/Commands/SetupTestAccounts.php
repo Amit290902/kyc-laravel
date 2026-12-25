@@ -11,7 +11,7 @@ class SetupTestAccounts extends Command
 {
     protected $signature = 'auth:setup-test-accounts {--admin-pass=Admin@12345} {--client-pass=Client@12345}';
 
-    protected $description = 'Configure testing accounts for KYC Portal Admin and Client OTP authentication';
+    protected $description = 'Configure testing accounts for Worth Market Research Admin and Client OTP authentication';
 
     public function handle(): int
     {
@@ -24,7 +24,7 @@ class SetupTestAccounts extends Command
         $admin = Admin::updateOrCreate(
             ['email' => $adminEmail],
             [
-                'name' => 'KYC Portal Administrator',
+                'name' => 'Worth Market Research Administrator',
                 'password' => Hash::make($adminPass),
             ]
         );

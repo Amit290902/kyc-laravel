@@ -21,7 +21,7 @@ class ResetPasswordMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Reset Your Password - KYC Portal',
+            subject: 'Reset Your Password - Worth Market Research',
         );
     }
 

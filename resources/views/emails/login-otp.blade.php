@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Login Verification Code - KYC Portal</title>
+    <title>Your Login Verification Code - Worth Market Research</title>
     <style>
         body { margin: 0; padding: 0; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
         table { border-collapse: collapse; }
@@ -55,7 +55,7 @@
                             </p>
 
                             <p style="margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; color: #475569; line-height: 1.65;">
-                                We received a request to authenticate into your KYC Portal account. Please utilize the official 4-digit verification code below to complete your secure session setup:
+                                We received a request to authenticate into your Worth Market Research account. Please utilize the official 4-digit verification code below to complete your secure session setup:
                             </p>
 
                             <!-- OTP Box -->
@@ -79,7 +79,7 @@
                             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 24px; background-color: #f8fafc; border-left: 4px solid #f7931a; border-radius: 4px;">
                                 <tr>
                                     <td style="padding: 14px 18px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 13px; color: #475569; line-height: 1.6;">
-                                        <strong style="color: #0f172a;">Strict Security Notice:</strong> Never share this verification code with anyone, including individuals claiming to represent KYC Portal. Our compliance and advisory desks will never solicit your login code via call or chat.
+                                        <strong style="color: #0f172a;">Strict Security Notice:</strong> Never share this verification code with anyone, including individuals claiming to represent Worth Market Research. Our compliance and advisory desks will never solicit your login code via call or chat.
                                     </td>
                                 </tr>
                             </table>
@@ -127,7 +127,7 @@
                                 <tr>
                                     <td align="center" style="padding-top: 14px; border-top: 1px solid #1e293b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 11px; color: #64748b; line-height: 1.5; text-align: center;">
                                         <strong>SEBI Risk Disclosure:</strong> Investments in the securities market are subject to market risks. Read all related documents carefully before investing.<br><br>
-                                        &copy; {{ date('Y') }} KYC Portal. All rights reserved. This is an automated security transmission.
+                                        &copy; {{ date('Y') }} Worth Market Research. All rights reserved. This is an automated security transmission.
                                     </td>
                                 </tr>
                             </table>

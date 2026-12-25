@@ -311,7 +311,7 @@ class AuthEmailService
     public function sendMitcApproved(string $clientName, string $email, ?string $portalUrl = null, ?string $referenceId = null, ?string $panNumber = null, ?string $brandName = null): bool
     {
         $resolvedPortalUrl = $portalUrl ?: url('/client/mitc');
-        $resolvedBrand = $brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'KYC Portal');
+        $resolvedBrand = $brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
 
         try {
             Mail::to($email)->send(
@@ -338,7 +338,7 @@ class AuthEmailService
     public function sendMitcRejected(string $clientName, string $email, string $rejectionReason, ?string $reapplyUrl = null, ?string $referenceId = null, ?string $brandName = null): bool
     {
         $resolvedReapplyUrl = $reapplyUrl ?: url('/mitc');
-        $resolvedBrand = $brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'KYC Portal');
+        $resolvedBrand = $brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
 
         try {
             Mail::to($email)->send(

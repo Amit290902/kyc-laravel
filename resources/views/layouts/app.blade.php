@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? 'KYC Portal | SEBI-Registered Market Intelligence' }}</title>
+    <title>{{ $title ?? 'Worth Market Research | SEBI-Registered Market Intelligence' }}</title>
     @php($siteSettings = app(\App\Services\SiteDataService::class)->getSettings())
-    <meta name="description" content="{{ $description ?? ('Actionable market research for disciplined traders and long-term investors by KYC Portal. SEBI Reg. ' . ($siteSettings['sebi_registration_no'] ?? 'N/A') . ' | BSE Enlistment No. ' . ($siteSettings['bse_enlistment_number'] ?? 'N/A') . '.') }}">
+    <meta name="description" content="{{ $description ?? ('Actionable market research for disciplined traders and long-term investors by Worth Market Research. SEBI Reg. ' . ($siteSettings['sebi_registration_no'] ?? 'N/A') . ' | BSE Enlistment No. ' . ($siteSettings['bse_enlistment_number'] ?? 'N/A') . '.') }}">
 
     {{-- Favicon --}}
     @php

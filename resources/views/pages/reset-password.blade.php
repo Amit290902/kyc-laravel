@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Reset Your Password | KYC Portal"
-    description="Set a new secure password for your KYC Portal client or administrator account."
+    title="Reset Your Password | Worth Market Research"
+    description="Set a new secure password for your Worth Market Research client or administrator account."
 >
     <style>
         .reset-page-section {

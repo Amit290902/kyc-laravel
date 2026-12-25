@@ -102,7 +102,7 @@ class MitcAgreementPdfService
         }
 
         // 1. Resolve Brand Name & Logo Base64 (downscaled for high performance)
-        $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'KYC Portal');
+        $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'Worth Market Research');
         $logoBase64 = $this->resolveLogoBase64();
 
         // 2. Resolve Specimen Signature Base64 (downscaled for high performance)

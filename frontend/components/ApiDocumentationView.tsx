@@ -53,7 +53,7 @@ export default function ApiDocumentationView({
   const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://kyc-portal.local';
   const secureKey = apiDocs?.secure_key || 'YOUR_SECURE_API_KEY_HERE';
   const companyId = apiDocs?.company_id || 'WM_0001';
-  const companyName = apiDocs?.company_name || 'KYC Portal';
+  const companyName = apiDocs?.company_name || 'Worth Market Research';
 
   const copyToClipboard = (text: string, keyName: string) => {
     void navigator.clipboard.writeText(text);
@@ -204,7 +204,7 @@ export default function ApiDocumentationView({
         "group_id": "8f3b2a19-c7d4-4e2b-a019-246e7f8d9a01",
         "subject": "Intraday Alert: Nifty Breakout",
         "message": "Buy NIFTY 25000 CE above 145, SL 120, Target 180/210...",
-        "sender": "KYC Portal Desk",
+        "sender": "Worth Market Research Desk",
         "status": "delivered",
         "is_read": false,
         "sent_at": "2026-10-14T14:45:00.000000Z",

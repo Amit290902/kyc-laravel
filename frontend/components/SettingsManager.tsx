@@ -45,7 +45,7 @@ interface BrandingImageState {
 
 const DEFAULT_MITC_AGREEMENT = `MOST IMPORTANT TERMS AND CONDITIONS (MITC) AGREEMENT
 
-This Most Important Terms and Conditions (MITC) Agreement is entered into on {agreement_date} between KYC Portal (SEBI Registered Research Analyst, Registration No: INH000012345) and the Client whose statutory particulars are set forth below:
+This Most Important Terms and Conditions (MITC) Agreement is entered into on {agreement_date} between Worth Market Research (SEBI Registered Research Analyst, Registration No: INH000012345) and the Client whose statutory particulars are set forth below:
 
 =========================================================
 1. CLIENT STATUTORY PARTICULARS:
@@ -61,12 +61,12 @@ This Most Important Terms and Conditions (MITC) Agreement is entered into on {ag
 =========================================================
 2. STATUTORY NATURE OF RESEARCH ADVISORY SERVICES:
 =========================================================
-KYC Portal provides independent research recommendations in equity cash and derivative segments in strict compliance with the SEBI (Research Analysts) Regulations, 2014. KYC Portal does NOT offer any portfolio management services (PMS), trade execution, fund management, or guaranteed returns schemes.
+Worth Market Research provides independent research recommendations in equity cash and derivative segments in strict compliance with the SEBI (Research Analysts) Regulations, 2014. Worth Market Research does NOT offer any portfolio management services (PMS), trade execution, fund management, or guaranteed returns schemes.
 
 =========================================================
 3. NON-DISCRETIONARY EXECUTION POLICY:
 =========================================================
-All investment decisions and trade executions are strictly at the sole discretion and independent judgement of the client. KYC Portal and its team do not manage client trading accounts, passwords, demat credentials, or funds under any circumstances.
+All investment decisions and trade executions are strictly at the sole discretion and independent judgement of the client. Worth Market Research and its team do not manage client trading accounts, passwords, demat credentials, or funds under any circumstances.
 
 =========================================================
 4. RISK DISCLOSURE & MARKET VOLATILITY:
@@ -102,13 +102,13 @@ const MITC_DYNAMIC_VARIABLES = [
 
 const DEFAULT_DISCLAIMER_CONTENT = `"Investment in securities market are subject to market risks. Read all the related documents carefully before investing."
 Registration granted by SEBI, membership of BASL and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
-KINDLY NOTE KYC Portal DO NOT PROVIDE ANY PROFIT SHARING SERVICES, GUARANTEED SERVICE AND SERVICES WHICH ARE NOT MENTIONED IN OUR WEBSITE, IF ANY PERSON TRY TO SELL SUCH TYPE OF PRODUCT KINDLY CALL ON +91 1234567890
+KINDLY NOTE Worth Market Research DO NOT PROVIDE ANY PROFIT SHARING SERVICES, GUARANTEED SERVICE AND SERVICES WHICH ARE NOT MENTIONED IN OUR WEBSITE, IF ANY PERSON TRY TO SELL SUCH TYPE OF PRODUCT KINDLY CALL ON +91 1234567890
 
-स्टॉक और कमोडिटी मार्केट में निवेश / ट्रेडिंग बाजार के जोखिम के अधीन हैं कृपया ध्यान दें ! KYC Portal ऐसी कोई सर्विस उपलब्ध नहीं कराती हैं जो हमारी वेबसाइट पर उपलब्ध नहीं हैं जैसे -, गारंटी प्रॉफिट सर्विस, प्रॉफिट और लॉस शेयरिंग सर्विस, पोर्टफोलियो मैनेजमेंट सर्विस अथवा डीमैट ट्रेडिंग सर्विस, यदि कोई व्यक्ति ऐसी कोई सर्विस आपको उपलब्ध कराने का वादा करता हैं हैं तो आप हमें हमारे आधिकारिक नंबर पर कॉल करें अथवा आप हमें support@kyc-portal.local ईमेल आईडी पर मेल करके इस बारे में जानकारी दे सकते है
+स्टॉक और कमोडिटी मार्केट में निवेश / ट्रेडिंग बाजार के जोखिम के अधीन हैं कृपया ध्यान दें ! Worth Market Research ऐसी कोई सर्विस उपलब्ध नहीं कराती हैं जो हमारी वेबसाइट पर उपलब्ध नहीं हैं जैसे -, गारंटी प्रॉफिट सर्विस, प्रॉफिट और लॉस शेयरिंग सर्विस, पोर्टफोलियो मैनेजमेंट सर्विस अथवा डीमैट ट्रेडिंग सर्विस, यदि कोई व्यक्ति ऐसी कोई सर्विस आपको उपलब्ध कराने का वादा करता हैं हैं तो आप हमें हमारे आधिकारिक नंबर पर कॉल करें अथवा आप हमें support@kyc-portal.local ईमेल आईडी पर मेल करके इस बारे में जानकारी दे सकते है
 
-Note* If you subscribed any services with us, it means you took it from your wish, we are not force you to do the same and also you read all term and condition & disclaimers of KYC Portal and agree as well. नोट *यदि आपने हमारे साथ किसी भी सेवा की सदस्यता ली है, तो इसका मतलब है कि आपने इसे अपनी इच्छा से लिया है, हम आपको ऐसा करने के लिए बाध्य नहीं कर रहे हैं और साथ ही आप KYC Portal के सभी टर्म एंड कंडीशन और अस्वीकरणों को पढ़ते हैं और साथ ही सहमत हैं।
+Note* If you subscribed any services with us, it means you took it from your wish, we are not force you to do the same and also you read all term and condition & disclaimers of Worth Market Research and agree as well. नोट *यदि आपने हमारे साथ किसी भी सेवा की सदस्यता ली है, तो इसका मतलब है कि आपने इसे अपनी इच्छा से लिया है, हम आपको ऐसा करने के लिए बाध्य नहीं कर रहे हैं और साथ ही आप Worth Market Research के सभी टर्म एंड कंडीशन और अस्वीकरणों को पढ़ते हैं और साथ ही सहमत हैं।
 
-Note - Our registered communication details are available on our official website and Email Id is support@kyc-portal.local please do not entertain any unauthorized number or email id even if they try to represent as KYC Portal.`;
+Note - Our registered communication details are available on our official website and Email Id is support@kyc-portal.local please do not entertain any unauthorized number or email id even if they try to represent as Worth Market Research.`;
 
 const DEFAULT_WELCOME_MAIL_SUBJECT = 'Welcome to {company_name} - Your Client Account Details';
 
@@ -568,7 +568,7 @@ export default function SettingsManager() {
                       type="text"
                       className="upzet-input"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                      placeholder="KYC Portal"
+                      placeholder="Worth Market Research"
                       value={settings['site_name'] ?? ''}
                       onChange={e => handleChange('site_name', e.target.value)}
                     />
@@ -599,7 +599,7 @@ export default function SettingsManager() {
                       type="text"
                       className="upzet-input"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                      placeholder="© 2026 KYC Portal. All rights reserved. SEBI Registered Research Analyst."
+                      placeholder="© 2026 Worth Market Research. All rights reserved. SEBI Registered Research Analyst."
                       value={settings['copyright_text'] ?? ''}
                       onChange={e => handleChange('copyright_text', e.target.value)}
                     />
@@ -1826,7 +1826,7 @@ export default function SettingsManager() {
                       type="text"
                       className="upzet-input"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                      placeholder="e.g. KYC Portal Services"
+                      placeholder="e.g. Worth Market Research Services"
                       value={settings.payment_account_name ?? ''}
                       onChange={e => handleChange('payment_account_name', e.target.value)}
                     />
@@ -1951,7 +1951,7 @@ export default function SettingsManager() {
                       type="text"
                       className="upzet-input"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                      placeholder="e.g. KYC Portal Services"
+                      placeholder="e.g. Worth Market Research Services"
                       value={settings.payment_upi_name ?? ''}
                       onChange={e => handleChange('payment_upi_name', e.target.value)}
                     />
@@ -2034,7 +2034,7 @@ export default function SettingsManager() {
                       rows={3}
                       className="upzet-textarea"
                       style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)', fontSize: '12.5px', lineHeight: 1.5 }}
-                      placeholder="Choose your preferred payment method to activate your KYC Portal services instantly via encrypted gateway."
+                      placeholder="Choose your preferred payment method to activate your Worth Market Research services instantly via encrypted gateway."
                       value={settings.payment_note ?? ''}
                       onChange={e => handleChange('payment_note', e.target.value)}
                     />
@@ -2097,7 +2097,7 @@ export default function SettingsManager() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '6px' }}>
                         <span style={{ color: '#94a3b8' }}>Name:</span>
-                        <strong style={{ color: '#f8fafc' }}>{settings.payment_account_name || 'KYC Portal Services'}</strong>
+                        <strong style={{ color: '#f8fafc' }}>{settings.payment_account_name || 'Worth Market Research Services'}</strong>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '6px' }}>
                         <span style={{ color: '#94a3b8' }}>Account number:</span>
@@ -2836,7 +2836,7 @@ export default function SettingsManager() {
                         className="upzet-input"
                         value={settings.invoice_company_name ?? ''}
                         onChange={e => handleChange('invoice_company_name', e.target.value)}
-                        placeholder={settings.site_name || settings.company_name || 'KYC Portal'}
+                        placeholder={settings.site_name || settings.company_name || 'Worth Market Research'}
                       />
                     </div>
 

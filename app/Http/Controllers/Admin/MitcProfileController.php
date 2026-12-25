@@ -138,7 +138,7 @@ class MitcProfileController extends Controller
                         'user_id' => $userId,
                         'type' => 'mitc_approved',
                         'title' => 'MITC Agreement Verified & Approved',
-                        'message' => 'Congratulations! Your Most Important Terms and Conditions (MITC) compliance agreement has been officially approved by KYC Portal Compliance.',
+                        'message' => 'Congratulations! Your Most Important Terms and Conditions (MITC) compliance agreement has been officially approved by Worth Market Research Compliance.',
                         'link' => '/client/mitc',
                         'data' => [
                             'target' => 'mitc',
@@ -244,7 +244,7 @@ class MitcProfileController extends Controller
                 'user_id' => $userId,
                 'type' => 'mitc_approved',
                 'title' => 'MITC Agreement Verified & Approved',
-                'message' => 'Congratulations! Your Most Important Terms and Conditions (MITC) compliance agreement has been officially approved by KYC Portal Compliance.',
+                'message' => 'Congratulations! Your Most Important Terms and Conditions (MITC) compliance agreement has been officially approved by Worth Market Research Compliance.',
                 'link' => '/client/mitc',
                 'data' => [
                     'target' => 'mitc',
@@ -498,7 +498,7 @@ class MitcProfileController extends Controller
         }
 
         if ($isPreview) {
-            $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'KYC Portal');
+            $brandName = Setting::get('site_name') ?: Setting::get('company_name', 'Worth Market Research');
             $pdfService = app(MitcAgreementPdfService::class);
             $sigBase64 = $pdfService->resolveSignatureBase64($mitc_profile);
             $logoBase64 = $pdfService->resolveLogoBase64();

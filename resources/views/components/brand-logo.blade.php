@@ -6,7 +6,7 @@
     
     $defaultLogo = asset('kycportal-logo-transparent.webp');
     $defaultLoader = asset('loader-logo-mark.png');
-    $siteName = \App\Models\Setting::get('site_name', 'KYC Portal') ?: 'KYC Portal';
+    $siteName = \App\Models\Setting::get('site_name', 'Worth Market Research') ?: 'Worth Market Research';
 
     $rawLogo = \App\Models\Setting::get('site_logo') ?: \App\Models\Setting::get('logo');
     $rawLoader = \App\Models\Setting::get('site_loader');

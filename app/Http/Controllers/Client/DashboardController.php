@@ -35,7 +35,7 @@ class DashboardController extends Controller
                 Auth::guard('web')->logout();
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access Denied: Your account is currently inactive. Please contact the KYC Portal team for assistance.',
+                    'message' => 'Access Denied: Your account is currently inactive. Please contact the Worth Market Research team for assistance.',
                 ], 403);
             }
         }
@@ -87,7 +87,7 @@ class DashboardController extends Controller
             ->get()
             ->map(fn (Message $message) => [
                 'id' => $message->id,
-                'sender' => $message->sender?->name ?? 'KYC Portal',
+                'sender' => $message->sender?->name ?? 'Worth Market Research',
                 'subject' => $message->subject,
                 'preview' => $message->message,
                 'date' => optional($message->sent_at)->format('d M Y • h:i A'),

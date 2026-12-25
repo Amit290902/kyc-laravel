@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Invoice {{ $invoice->invoice_number }} - KYC Portal</title>
+    <title>Invoice {{ $invoice->invoice_number }} - Worth Market Research</title>
     <style>
         @page {
             margin: 25px 30px;
@@ -429,10 +429,10 @@
                 <td class="header-left">
                     <div class="logo-wrap">
                         @if(!empty($logoBase64))
-                            <img src="{{ $logoBase64 }}" alt="{{ $company['name'] ?? 'KYC Portal' }}" class="logo-img">
+                            <img src="{{ $logoBase64 }}" alt="{{ $company['name'] ?? 'Worth Market Research' }}" class="logo-img">
                         @endif
                     </div>
-                    <div class="brand-name">{{ $company['name'] ?? 'KYC Portal' }}</div>
+                    <div class="brand-name">{{ $company['name'] ?? 'Worth Market Research' }}</div>
                     <div class="brand-sub">
                         SEBI Registered Research Analyst • Reg No: {{ $company['sebi_reg_no'] }}<br>
                         @if(!empty($company['gstin']) && !empty($company['pan']))
@@ -513,7 +513,7 @@
                 <td class="address-sep"></td>
                 <td class="address-box">
                     <div class="box-title">Issuer Details (Supplier)</div>
-                    <div class="client-name">{{ $company['name'] ?? 'KYC Portal' }}</div>
+                    <div class="client-name">{{ $company['name'] ?? 'Worth Market Research' }}</div>
                     <div class="box-text">
                         <strong>Category:</strong> {{ $company['category'] ?? 'Financial Market Research & Advisory Services' }}<br>
                         <strong>SAC Code:</strong> {{ $company['sac_code'] ?? '998311' }}@if(!empty($company['sac_description'])) ({{ $company['sac_description'] }})@endif<br>
@@ -616,7 +616,7 @@
                     {!! nl2br(e($company['terms'] ?? '')) !!}
                 </td>
                 <td class="footer-sign">
-                    <div class="sign-company">For {{ $company['name'] ?? 'KYC Portal' }}</div>
+                    <div class="sign-company">For {{ $company['name'] ?? 'Worth Market Research' }}</div>
                     @if(!empty($signatureBase64))
                         <div style="margin: 6px 0;">
                             <img src="{{ $signatureBase64 }}" alt="Authorized Signature" style="max-height: 48px; max-width: 160px; object-fit: contain;">

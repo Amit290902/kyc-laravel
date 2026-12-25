@@ -181,7 +181,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
   // Theme Sync - Enforce Light Theme
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'KYC Portal';
+      document.title = 'Worth Market Research';
     }
     try {
       localStorage.setItem('trading_theme', 'light');
@@ -641,7 +641,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
           <div className="kycportal-sidebar-brand-box">
             <img
               src={adminLogo || "/client-logo.png"}
-              alt="KYC Portal"
+              alt="Worth Market Research"
               className={`kycportal-sidebar-logo ${sidebarCollapsed ? 'compact' : ''}`}
               onError={(e) => {
                 const target = e.currentTarget;
@@ -766,7 +766,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
             <div className="topbar-mobile-brand">
               <img
                 src={adminLogo || "/client-logo.png"}
-                alt="KYC Portal"
+                alt="Worth Market Research"
                 className="topbar-mobile-logo"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -1017,7 +1017,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               )}
             </div>
             <div className="breadcrumb-trail" style={{ fontSize: '13px', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span>KYC Portal</span>
+              <span>Worth Market Research</span>
               <span>/</span>
               <span>Client Portal</span>
               <span>/</span>

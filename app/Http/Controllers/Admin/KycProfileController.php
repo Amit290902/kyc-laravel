@@ -118,7 +118,7 @@ class KycProfileController extends Controller
                         'user_id' => $userId,
                         'type' => 'kyc_approved',
                         'title' => 'KYC Verification Approved',
-                        'message' => 'Congratulations! Your SEBI Regulatory KYC verification has been officially approved by KYC Portal Compliance. Your account and advisory channels are now fully active.',
+                        'message' => 'Congratulations! Your SEBI Regulatory KYC verification has been officially approved by Worth Market Research Compliance. Your account and advisory channels are now fully active.',
                         'link' => '/client/kyc',
                         'data' => [
                             'target' => 'kyc',
@@ -192,7 +192,7 @@ class KycProfileController extends Controller
                 'user_id' => $userId,
                 'type' => 'kyc_approved',
                 'title' => 'KYC Verification Approved',
-                'message' => 'Congratulations! Your SEBI Regulatory KYC verification has been officially approved by KYC Portal Compliance. Your account and advisory channels are now fully active.',
+                'message' => 'Congratulations! Your SEBI Regulatory KYC verification has been officially approved by Worth Market Research Compliance. Your account and advisory channels are now fully active.',
                 'link' => '/client/kyc',
                 'data' => [
                     'target' => 'kyc',

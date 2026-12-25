@@ -21,7 +21,7 @@ class LoginOtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Login Verification Code - KYC Portal',
+            subject: 'Your Login Verification Code - Worth Market Research',
         );
     }
 

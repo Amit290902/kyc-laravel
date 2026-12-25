@@ -7,7 +7,6 @@ use App\Http\Controllers\Admin\ContactInquiryController;
 use App\Http\Controllers\Admin\KycProfileController;
 use App\Http\Controllers\Admin\MitcProfileController;
 use App\Http\Controllers\Admin\LegalPageController;
-use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ServiceCategoryController;
@@ -272,7 +271,6 @@ Route::prefix('api/super-admin')->group(function () {
         Route::post('admins/{adminAccount}/login-as', [AdminAccountController::class, 'loginAs']);
         Route::get('admins/{adminAccount}/permissions', [AdminAccountController::class, 'getPermissions']);
         Route::put('admins/{adminAccount}/permissions', [AdminAccountController::class, 'updatePermissions']);
-        Route::apiResource('faqs', FaqController::class);
     });
 });
 
@@ -348,7 +346,6 @@ Route::prefix('api/admin')->group(function () {
             Route::post('admin-accounts/{adminAccount}/login-as', [AdminAccountController::class, 'loginAs']);
             Route::get('admin-accounts/{adminAccount}/permissions', [AdminAccountController::class, 'getPermissions']);
             Route::put('admin-accounts/{adminAccount}/permissions', [AdminAccountController::class, 'updatePermissions']);
-            Route::apiResource('faqs', FaqController::class);
         });
         Route::post('users/{user}/login-as', [UserController::class, 'loginAs']);
         Route::post('users/exit-impersonate', [UserController::class, 'exitImpersonate']);

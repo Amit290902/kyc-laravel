@@ -9,7 +9,7 @@ interface PanelLoaderProps {
 
 export default function PanelLoader({
   message = 'Loading…',
-  brandTitle = 'KYC Portal',
+  brandTitle = 'Worth Market Research',
 }: PanelLoaderProps) {
   return (
     <main className="panel-loader-wrapper" role="status" aria-live="polite">

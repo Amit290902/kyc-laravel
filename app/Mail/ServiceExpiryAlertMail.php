@@ -37,9 +37,9 @@ class ServiceExpiryAlertMail extends Mailable
     {
         $siteName = Setting::get('site_name');
         $companyName = Setting::get('company_name');
-        $brand = trim((string)($this->brandName ?: (!empty($siteName) ? $siteName : (!empty($companyName) ? $companyName : 'KYC Portal'))));
+        $brand = trim((string)($this->brandName ?: (!empty($siteName) ? $siteName : (!empty($companyName) ? $companyName : 'Worth Market Research'))));
         if (empty($brand)) {
-            $brand = 'KYC Portal';
+            $brand = 'Worth Market Research';
         }
         
         // Dynamic subject depending on whether services are expiring soon or expired
@@ -64,9 +64,9 @@ class ServiceExpiryAlertMail extends Mailable
     {
         $siteName = Setting::get('site_name');
         $companyName = Setting::get('company_name');
-        $brand = trim((string)($this->brandName ?: (!empty($siteName) ? $siteName : (!empty($companyName) ? $companyName : 'KYC Portal'))));
+        $brand = trim((string)($this->brandName ?: (!empty($siteName) ? $siteName : (!empty($companyName) ? $companyName : 'Worth Market Research'))));
         if (empty($brand)) {
-            $brand = 'KYC Portal';
+            $brand = 'Worth Market Research';
         }
         $contactPhone = Setting::get('contact_phone');
         $contactEmail = Setting::get('contact_email');

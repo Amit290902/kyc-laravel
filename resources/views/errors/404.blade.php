@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="404 — Page Not Found | KYC Portal"
+    title="404 — Page Not Found | Worth Market Research"
     description="The page you requested could not be located."
     :hide-chrome="true"
 >

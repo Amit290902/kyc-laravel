@@ -15,7 +15,7 @@ export interface TestimonialCardItem {
 export const defaultTestimonials: TestimonialCardItem[] = [
   {
     quote:
-      "“KYC Portal has completely transformed my trading consistency. Their option strike selection and stop-loss levels are remarkably precise.”",
+      "“Worth Market Research has completely transformed my trading consistency. Their option strike selection and stop-loss levels are remarkably precise.”",
     name: "Rohit S.",
     role: "Full-Time Index Trader, Mumbai",
     avatarInitial: "R",
@@ -174,5 +174,5 @@ export { Skiper16, StickyCard_001 };
  * Stacked cards with scroll-triggered reveal animations and depth effects.
  *
  * Author: @gurvinder-singh02 (Skiper UI)
- * Adapted for: KYC Portal Testimonials Section
+ * Adapted for: Worth Market Research Testimonials Section
  */

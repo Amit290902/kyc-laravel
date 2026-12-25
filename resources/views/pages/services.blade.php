@@ -6,7 +6,7 @@
         'description' => 'Precision research recommendations designed for active market participants and long-term investors.',
     ];
     $cards = $cards ?? [];
-    $pageTitle = ($category['title'] ?? $category['name']) . ' | KYC Portal';
+    $pageTitle = ($category['title'] ?? $category['name']) . ' | Worth Market Research';
 @endphp
 
 <x-layouts.app

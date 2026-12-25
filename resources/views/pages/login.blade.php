@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="KYC Portal"
+    title="Worth Market Research"
     description="Sign in to access your active research calls, live alerts, performance tracking, and client account settings."
 >
     <section class="login-portal">
@@ -109,7 +109,7 @@
                     <div class="login-success-icon">✓</div>
                     <x-eyebrow>LOGIN SUCCESSFUL</x-eyebrow>
                     <h1>You're all set!</h1>
-                    <p>You have successfully logged in to your KYC Portal client account.</p>
+                    <p>You have successfully logged in to your Worth Market Research client account.</p>
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
                         <a class="gold-btn form-submit" href="{{ route('client.dashboard') }}">
                             Go to Dashboard <x-arrow />

@@ -23,7 +23,7 @@ class MitcRejectedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'KYC Portal');
+        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
         return new Envelope(
             subject: "Action Required: MITC Agreement Update - {$brand}",
         );
@@ -31,7 +31,7 @@ class MitcRejectedMail extends Mailable
 
     public function content(): Content
     {
-        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'KYC Portal');
+        $brand = $this->brandName ?: (\App\Models\Setting::get('site_name') ?: \App\Models\Setting::get('company_name') ?: 'Worth Market Research');
         return new Content(
             view: 'emails.mitc-rejected',
             with: [

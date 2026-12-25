@@ -1,6 +1,6 @@
 1:"LoadingBoundaryProvider"
 2:I[7121,[],"$1"]
-3:"static/chunks/app/loading-b23ea662043a1299.js"
+3:"static/chunks/app/loading-03b77fae0a838cfa.js"
 4:I[7632,["209","$3"],"default"]
 5:"$Sreact.fragment"
 6:I[7121,[],""]
@@ -10,8 +10,8 @@
 a:"static/chunks/739-acf880cd9408d0bc.js"
 b:"static/chunks/726-0af8d6b7996fb495.js"
 c:"static/chunks/927-a1ae97f1b802fa08.js"
-d:"static/chunks/315-36044b11448525dc.js"
-e:"static/chunks/66-531323e295482039.js"
+d:"static/chunks/315-7f52feeaff92ce73.js"
+e:"static/chunks/66-6ea2031a3b4e8b07.js"
 f:"static/chunks/app/not-found-491febb42211f077.js"
 10:I[3850,["320","$8","898","$9","739","$a","726","$b","927","$c","315","$d","66","$e","345","$f"],"default"]
 17:I[1304,[],"ClientPageRoot"]
@@ -28,7 +28,7 @@ f:"static/chunks/app/not-found-491febb42211f077.js"
 15:C
 16:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$5","c",{"children":[["$","$L17",null,{"Component":"$10","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@18","$@19"]}}],null,["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]]}],"p":"$@1d","v":null,"s":"$12"}}]]
 13:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$5","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@14","v":"$15","s":"$12"},"c":"$Q16"}]]
-0:{"t":{"t":{"s":"","h":84,"d":{"r":["$","$L2",null,{"loading":[["$","$L4","l",{"message":"Loading KYC Portal Workspace…"}],[],null],"children":["$","$5","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/5bdd1093102d78ef.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L10",null,{}],[]]}]}]}]]}]}],"p":"$@11","v":null,"s":"$12"},"c":"$Q13"},"h":{"r":["$","$5","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"KYC Portal"}],["$","meta","1",{"name":"description","content":"KYC Portal Administration Workspace"}]]}]}],null]}],null]}],"p":"$@22","v":null,"s":"$12"}},"a":"$@23","u":"$@24","b":"LTIiiCGqmB6qFr_COdkDZ"}
+0:{"t":{"t":{"s":"","h":84,"d":{"r":["$","$L2",null,{"loading":[["$","$L4","l",{"message":"Loading Worth Market Research Workspace…"}],[],null],"children":["$","$5","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/5bdd1093102d78ef.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L10",null,{}],[]]}]}]}]]}]}],"p":"$@11","v":null,"s":"$12"},"c":"$Q13"},"h":{"r":["$","$5","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Worth Market Research"}],["$","meta","1",{"name":"description","content":"Worth Market Research Administration Workspace"}]]}]}],null]}],null]}],"p":"$@22","v":null,"s":"$12"}},"a":"$@23","u":"$@24","b":"xjH6tI0NLWvZ63DlIrc-Y"}
 18:{}
 19:"$16:0:1:d:r:props:children:0:props:serverProvidedParams:params"
 1c:null

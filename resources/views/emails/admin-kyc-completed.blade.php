@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Client KYC &amp; MITC Completed - {{ $brandName ?? 'KYC Portal' }}</title>
+    <title>Client KYC &amp; MITC Completed - {{ $brandName ?? 'Worth Market Research' }}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
     <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#07090e" style="background-color: #07090e; width: 100%; padding: 36px 16px;">
