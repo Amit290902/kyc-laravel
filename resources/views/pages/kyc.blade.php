@@ -1281,6 +1281,37 @@
         cursor: pointer !important;
         padding: 4px !important;
     }
+
+    .kyc-wizard-card #kyc-step-3 strong,
+    .kyc-wizard-card #kyc-step-4 strong,
+    .kyc-wizard-card #kyc-step-5 strong {
+        color: #0f172a !important;
+    }
+    .kyc-wizard-card #kyc-step-4 .step4-green-title,
+    .kyc-wizard-card #kyc-step-4 .step4-green-title strong {
+        color: #14532d !important;
+    }
+    .kyc-wizard-card #kyc-step-4 .step4-green-desc {
+        color: #166534 !important;
+    }
+    .kyc-wizard-card #kyc-step-4 .step4-blue-note,
+    .kyc-wizard-card #kyc-step-4 .step4-blue-note strong {
+        color: #312e81 !important;
+    }
+    .kyc-wizard-card #kyc-step-3 #kraViewPanDob,
+    .kyc-wizard-card #kyc-step-4 #step4KycRef,
+    .kyc-wizard-card #kyc-step-4 #step4MitcRef {
+        color: #4338ca !important;
+    }
+    .kyc-wizard-card #kyc-step-5 .step5-script-text {
+        color: #0f172a !important;
+    }
+    .kyc-wizard-card #kyc-step-5 #kycVideoScriptName {
+        color: #4f46e5 !important;
+    }
+    .kyc-wizard-card #kyc-step-5 #kycVideoPlaceholder strong {
+        color: #ffffff !important;
+    }
 </style>
 @endpush
 
@@ -1302,17 +1333,17 @@
                             <div>
                                 <div class="kyc-sidebar-top">
                                     <div>
-                                        <h2 class="kyc-sidebar-heading">KYC</h2>
+                                        <h2 class="kyc-sidebar-heading" style="font-size: 20px; line-height: 1.25;">KYC Onboarding</h2>
                                     </div>
                                     {{-- Step label + Circular Progress Indicator (SVG) --}}
                                     <div class="kyc-top-right-progress">
-                                        <span class="kyc-top-step-label" id="kycTopStepLabel">Step 1 of 4</span>
+                                        <span class="kyc-top-step-label" id="kycTopStepLabel">Step 1 of 5</span>
                                         <div class="kyc-progress-ring-wrap" title="Current Step Progress">
                                             <svg class="kyc-progress-svg" viewBox="0 0 52 52">
                                                 <circle class="kyc-progress-circle-bg" cx="26" cy="26" r="22" />
                                                 <circle class="kyc-progress-circle-bar" id="kycProgressCircle" cx="26" cy="26" r="22" />
                                             </svg>
-                                            <div class="kyc-progress-count" id="kycProgressCount">1/4</div>
+                                            <div class="kyc-progress-count" id="kycProgressCount">1/5</div>
                                         </div>
                                     </div>
                                 </div>
@@ -1321,14 +1352,9 @@
                                 <nav class="kyc-stepper-nav" aria-label="KYC Progress Steps">
                                     {{-- STEP 1 NAV --}}
                                     <div class="kyc-step-item active" id="step-nav-1" onclick="handleStepNavClick(1)">
-                                        <div class="kyc-step-node" id="step-node-1">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                                <circle cx="12" cy="7" r="4"></circle>
-                                            </svg>
-                                        </div>
+                                        <div class="kyc-step-node" id="step-node-1">1</div>
                                         <div class="kyc-step-label-group">
-                                            <span class="kyc-step-title">1. Personal Details</span>
+                                            <span class="kyc-step-title">1. Basic Details</span>
                                         </div>
                                     </div>
                                     <div class="kyc-step-connector" id="connector-1"></div>
@@ -1337,7 +1363,7 @@
                                     <div class="kyc-step-item" id="step-nav-2" onclick="handleStepNavClick(2)">
                                         <div class="kyc-step-node" id="step-node-2">2</div>
                                         <div class="kyc-step-label-group">
-                                            <span class="kyc-step-title">Contact &amp; Identity</span>
+                                            <span class="kyc-step-title">2. PAN &amp; DOB</span>
                                         </div>
                                     </div>
                                     <div class="kyc-step-connector" id="connector-2"></div>
@@ -1346,7 +1372,7 @@
                                     <div class="kyc-step-item" id="step-nav-3" onclick="handleStepNavClick(3)">
                                         <div class="kyc-step-node" id="step-node-3">3</div>
                                         <div class="kyc-step-label-group">
-                                            <span class="kyc-step-title">Address &amp; Financial</span>
+                                            <span class="kyc-step-title">3. KRA &amp; MITC</span>
                                         </div>
                                     </div>
                                     <div class="kyc-step-connector" id="connector-3"></div>
@@ -1355,21 +1381,31 @@
                                     <div class="kyc-step-item" id="step-nav-4" onclick="handleStepNavClick(4)">
                                         <div class="kyc-step-node" id="step-node-4">4</div>
                                         <div class="kyc-step-label-group">
-                                            <span class="kyc-step-title">Document Uploads</span>
+                                            <span class="kyc-step-title">4. Confirmation</span>
+                                        </div>
+                                    </div>
+                                    <div class="kyc-step-connector" id="connector-4"></div>
+
+                                    {{-- STEP 5 NAV --}}
+                                    <div class="kyc-step-item" id="step-nav-5" onclick="handleStepNavClick(5)">
+                                        <div class="kyc-step-node" id="step-node-5">5</div>
+                                        <div class="kyc-step-label-group">
+                                            <span class="kyc-step-title">5. Video KYC</span>
                                         </div>
                                     </div>
                                 </nav>
 
-                                {{-- Mobile-only Step Summary & 4-Segment Progress Bar --}}
+                                {{-- Mobile-only Step Summary & 5-Segment Progress Bar --}}
                                 <div class="kyc-mobile-step-meta" aria-live="polite">
                                     <div class="kyc-mobile-step-text" id="kycMobileStepText">
-                                        Step 1 of 4: <strong id="kycMobileStepTitle">Personal details</strong>
+                                        Step 1 of 5: <strong id="kycMobileStepTitle">Basic Details</strong>
                                     </div>
                                     <div class="kyc-mobile-progress-bars" id="kycMobileProgressBars" aria-hidden="true">
                                         <span class="kyc-mobile-bar-seg active" data-step="1"></span>
                                         <span class="kyc-mobile-bar-seg" data-step="2"></span>
                                         <span class="kyc-mobile-bar-seg" data-step="3"></span>
                                         <span class="kyc-mobile-bar-seg" data-step="4"></span>
+                                        <span class="kyc-mobile-bar-seg" data-step="5"></span>
                                     </div>
                                 </div>
                             </div>
@@ -1396,68 +1432,25 @@
                                 <div id="kycTopError" style="display: none;" class="kyc-inline-error"></div>
                                 <div id="kycStepClientError" style="display: none;" class="kyc-inline-error"></div>
 
-                                {{-- STEP 1: PERSONAL INFORMATION --}}
+                                {{-- STEP 1: BASIC DETAILS + CLIENT IP --}}
                                 <div class="kyc-step-pane" id="kyc-step-1">
                                     <div class="kyc-step-pane-header">
-                                        <h3 class="kyc-step-heading">Personal Information</h3>
-                                        <p class="kyc-step-description">Provide your legal personal information exactly as printed on your government records.</p>
+                                        <h3 class="kyc-step-heading">Basic Details</h3>
+                                        <p class="kyc-step-description">Enter your full name, mobile number, and email address to begin your KYC onboarding.</p>
                                     </div>
+
+                                    <input type="hidden" name="kyc_id" id="kycProfileIdInput" value="" />
 
                                     <div class="kyc-form-grid-2">
                                         <div class="kyc-input-field">
-                                            <label>Full Legal Name (as per PAN) <span class="req">*</span></label>
-                                            <input type="text" name="fullName" value="{{ old('fullName', old('name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="e.g. Rajesh Kumar Sharma" />
+                                            <label>Full Legal Name <span class="req">*</span></label>
+                                            <input type="text" name="fullName" value="{{ old('fullName', old('name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed." placeholder="e.g. Rajesh Kumar Sharma" />
                                         </div>
 
                                         <div class="kyc-input-field">
-                                            <label>Father's / Spouse's Name <span class="req">*</span></label>
-                                            <input type="text" name="fatherSpouseName" value="{{ old('fatherSpouseName', old('father_name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="e.g. Anand Kumar Sharma" />
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>Mother's Name <span class="req">*</span></label>
-                                            <input type="text" name="motherName" value="{{ old('motherName', old('mother_name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="e.g. Sunita Devi" />
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>Date of Birth <span class="req">*</span></label>
-                                            <input
-                                                type="date"
-                                                name="dob"
-                                                id="kyc-dob"
-                                                class="date-picker-input"
-                                                value="{{ old('dob', old('date_of_birth')) }}"
-                                                required
-                                                max="{{ now()->subYears(18)->format('Y-m-d') }}"
-                                                onclick="try { this.showPicker && this.showPicker(); } catch (e) {}"
-                                            />
-                                            <div id="dob-age-error" style="display: none; color: #ef4444; font-size: 12.5px; font-weight: 600; margin-top: 4px;">
-                                                ⚠ You must be at least 18 years old to complete KYC verification.
-                                            </div>
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>Gender</label>
-                                            <select name="gender">
-                                                <option value="Male" {{ old('gender') === 'Male' ? 'selected' : '' }}>Male</option>
-                                                <option value="Female" {{ old('gender') === 'Female' ? 'selected' : '' }}>Female</option>
-                                                <option value="Other" {{ old('gender') === 'Other' ? 'selected' : '' }}>Other</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>Marital Status</label>
-                                            <select name="maritalStatus">
-                                                <option value="Single" {{ old('maritalStatus') === 'Single' ? 'selected' : '' }}>Single</option>
-                                                <option value="Married" {{ old('maritalStatus', 'Married') === 'Married' ? 'selected' : '' }}>Married</option>
-                                                <option value="Other" {{ old('maritalStatus') === 'Other' ? 'selected' : '' }}>Other</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>Mobile Number (WhatsApp Enabled) <span class="req">*</span></label>
+                                            <label>Mobile Number <span class="req">*</span></label>
                                             <input type="tel" name="mobile" id="kyc-mobile-input" value="{{ old('mobile', old('phone')) }}" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Enter a valid 10-digit mobile number." placeholder="e.g. 9876543210" />
-                                            <span class="kyc-input-hint">Used to deliver real-time research calls &amp; alerts.</span>
+                                            <span class="kyc-input-hint">10-digit mobile number for alerts &amp; verification.</span>
                                         </div>
 
                                         <div class="kyc-input-field">
@@ -1468,11 +1461,11 @@
                                     </div>
                                 </div>
 
-                                {{-- STEP 2: REGULATORY IDENTIFICATION --}}
+                                {{-- STEP 2: PAN & DOB VALIDATION (CVL KRA) --}}
                                 <div class="kyc-step-pane" id="kyc-step-2" style="display: none;">
                                     <div class="kyc-step-pane-header">
-                                        <h3 class="kyc-step-heading">Regulatory Identification</h3>
-                                        <p class="kyc-step-description">Enter your tax and identity numbers for regulatory verification.</p>
+                                        <h3 class="kyc-step-heading">PAN &amp; Date of Birth Validation</h3>
+                                        <p class="kyc-step-description">Enter your PAN Card number and Date of Birth to validate and fetch your KYC details via CVL KRA.</p>
                                     </div>
 
                                     <div class="kyc-form-grid-2">
@@ -1494,294 +1487,62 @@
                                         </div>
 
                                         <div class="kyc-input-field">
-                                            <label>Aadhaar Card Number (UIDAI) <span class="req">*</span></label>
+                                            <label>Date of Birth <span class="req">*</span></label>
                                             <input
-                                                type="text"
-                                                name="aadhaar"
-                                                value="{{ old('aadhaar', old('aadhaar_number')) }}"
+                                                type="date"
+                                                name="dob"
+                                                id="kyc-dob"
+                                                class="date-picker-input"
+                                                value="{{ old('dob', old('date_of_birth')) }}"
                                                 required
-                                                inputmode="numeric"
-                                                pattern="[0-9]{12}"
-                                                title="Enter a valid 12-digit Aadhaar number."
-                                                placeholder="Enter 12-digit Aadhaar number"
-                                                style="letter-spacing: 0.08em;"
-                                                maxlength="12"
+                                                max="{{ now()->subYears(18)->format('Y-m-d') }}"
+                                                onclick="try { this.showPicker && this.showPicker(); } catch (e) {}"
                                             />
-                                            <span class="kyc-input-hint">12-digit UIDAI identity number.</span>
+                                            <div id="dob-age-error" style="display: none; color: #ef4444; font-size: 12.5px; font-weight: 600; margin-top: 4px;">
+                                                ⚠ You must be at least 18 years old to complete KYC verification.
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                {{-- STEP 3: RESIDENTIAL ADDRESS & FINANCIAL PROFILE --}}
+                                {{-- STEP 3: AUTO-FETCHED KRA DETAILS + MITC & INVESTOR CHARTER PREVIEW --}}
                                 <div class="kyc-step-pane" id="kyc-step-3" style="display: none;">
                                     <div class="kyc-step-pane-header">
-                                        <h3 class="kyc-step-heading">Address &amp; Risk Profiling</h3>
-                                        <p class="kyc-step-description">Permanent residence address and statutory SEBI investor suitability assessment.</p>
+                                        <h3 class="kyc-step-heading">KRA Fetched Details &amp; MITC Consent</h3>
+                                        <p class="kyc-step-description">Verify your auto-fetched CVL KRA details below and accept the MITC Agreement &amp; Investor Charter.</p>
                                     </div>
 
-                                    <div class="kyc-form-grid-2" style="margin-bottom: 18px;">
-                                        <div class="kyc-input-field">
-                                            <label>Address Line 1 (Flat / House / Building) <span class="req">*</span></label>
-                                            <input type="text" name="address1" value="{{ old('address1', old('address')) }}" required placeholder="e.g. Flat 402, Sapphire Heights" />
-                                        </div>
+                                    {{-- Hidden inputs for live MITC preview --}}
+                                    <input type="hidden" name="fatherSpouseName" value="" />
+                                    <input type="hidden" name="gender" value="Male" />
+                                    <input type="hidden" name="kra_email" value="" />
+                                    <input type="hidden" name="address1" value="" />
+                                    <input type="hidden" name="address2" value="" />
+                                    <input type="hidden" name="city" value="" />
+                                    <input type="hidden" name="state" value="" />
+                                    <input type="hidden" name="pincode" value="" />
+                                    <input type="hidden" name="country" value="India" />
 
-                                        <div class="kyc-input-field">
-                                            <label>Address Line 2 (Street / Road / Landmark)</label>
-                                            <input type="text" name="address2" value="{{ old('address2', old('address_line2')) }}" placeholder="e.g. MG Road, Near Central Mall" />
+                                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;">
+                                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                                            <strong style="font-size: 13.5px; color: #0f172a;">CVL KRA Verified Particulars</strong>
+                                            <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #dcfce7; color: #15803d;">CVL KRA Fetched</span>
                                         </div>
-                                    </div>
-
-                                    <div class="kyc-form-grid-3" style="margin-bottom: 22px;">
-                                        <div class="kyc-input-field">
-                                            <label>City / Town <span class="req">*</span></label>
-                                            <input type="text" name="city" value="{{ old('city') }}" required placeholder="e.g. Mumbai" />
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>State / Union Territory <span class="req">*</span></label>
-                                            <select name="state">
-                                                @foreach ($indianStates as $st)
-                                                    <option value="{{ $st }}" {{ (old('state') === $st || (!old('state') && $st === 'Maharashtra')) ? 'selected' : '' }}>{{ $st }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>PIN Code <span class="req">*</span></label>
-                                            <input type="text" name="pincode" value="{{ old('pincode') }}" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="Enter a valid 6-digit PIN code." placeholder="e.g. 400001" />
-                                            <input type="hidden" name="country" value="India" />
+                                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 16px; font-size: 12.5px;">
+                                            <div><span style="color: #64748b;">Full Name:</span><br><strong id="kraViewName" style="color: #0f172a;">—</strong></div>
+                                            <div><span style="color: #64748b;">Father / Spouse:</span><br><strong id="kraViewFather" style="color: #0f172a;">—</strong></div>
+                                            <div><span style="color: #64748b;">PAN &amp; DOB:</span><br><strong id="kraViewPanDob" style="color: #0f172a; font-family: monospace;">—</strong></div>
+                                            <div><span style="color: #64748b;">Step 1 Email:</span><br><strong id="kraViewEmail" style="color: #0f172a;">—</strong></div>
+                                            <div><span style="color: #64748b;">KRA Registered Email:</span><br><strong id="kraViewKraEmail" style="color: #0f172a;">—</strong></div>
+                                            <div><span style="color: #64748b;">Mobile:</span><br><strong id="kraViewMobile" style="color: #0f172a;">—</strong></div>
+                                            <div style="grid-column: 1 / -1;"><span style="color: #64748b;">Registered Address:</span><br><strong id="kraViewAddress" style="color: #0f172a;">—</strong></div>
                                         </div>
                                     </div>
 
-                                    <div class="kyc-form-grid-2">
-                                        <div class="kyc-input-field">
-                                            <label>Occupation / Employment Type</label>
-                                            <select name="occupation">
-                                                <option value="Salaried" selected>Salaried (Private / Public / Govt)</option>
-                                                <option value="Self-Employed / Business">Self-Employed / Business</option>
-                                                <option value="Professional">Professional (Doctor, CA, Lawyer, Tech)</option>
-                                                <option value="Student">Student</option>
-                                                <option value="Retired">Retired</option>
-                                                <option value="Homemaker">Homemaker</option>
-                                                <option value="Other">Other</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>Annual Income Range (Gross)</label>
-                                            <select name="income_range">
-                                                <option value="Below ₹1 Lakh">Below ₹1 Lakh</option>
-                                                <option value="₹1 Lakh - ₹5 Lakhs">₹1 Lakh - ₹5 Lakhs</option>
-                                                <option value="₹5 Lakhs - ₹10 Lakhs" selected>₹5 Lakhs - ₹10 Lakhs</option>
-                                                <option value="₹10 Lakhs - ₹25 Lakhs">₹10 Lakhs - ₹25 Lakhs</option>
-                                                <option value="Above ₹25 Lakhs">Above ₹25 Lakhs</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>Trading &amp; Capital Market Experience</label>
-                                            <select name="experience">
-                                                <option value="Beginner / Less than 1 Year">Beginner / Less than 1 Year</option>
-                                                <option value="1 - 3 Years" selected>1 - 3 Years</option>
-                                                <option value="3 - 5 Years">3 - 5 Years</option>
-                                                <option value="More than 5 Years">More than 5 Years</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="kyc-input-field">
-                                            <label>Politically Exposed Person (PEP) Status</label>
-                                            <select name="is_pep">
-                                                <option value="0" selected>No — Not a PEP or related to PEP</option>
-                                                <option value="1">Yes — I am or related to a PEP</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- STEP 4: DOCUMENT UPLOADS & REGULATORY DECLARATIONS --}}
-                                <div class="kyc-step-pane" id="kyc-step-4" style="display: none;">
-                                    <div class="kyc-step-pane-header">
-                                        <h3 class="kyc-step-heading">Document Uploads &amp; Consent</h3>
-                                        <p class="kyc-step-description">Upload legible, un-cropped photos or PDFs of your Aadhaar Card and PAN Card, then accept the undertaking.</p>
-                                    </div>
-
-                                    <div class="kyc-doc-section-title">
-                                        <span>1. Aadhaar Card (UIDAI)</span>
-                                    </div>
-
-                                    <div class="kyc-doc-upload-grid">
-                                        {{-- Aadhaar Front --}}
-                                        <div class="doc-upload-box">
-                                            <input type="file" id="aadhaar-front" name="aadhaarFront" accept="image/jpeg,image/png,image/webp,application/pdf" style="display: none;" />
-                                            <div class="doc-file-selected" style="display: none;">
-                                                <div class="doc-icon-preview">
-                                                    <img src="" alt="Aadhaar Front" width="56" height="56" class="doc-thumb-preview" style="object-fit: cover; display: none; border-radius: 6px; margin: 6px 0;" />
-                                                    <span class="doc-file-icon">
-                                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: #94a3b8; margin: 6px 0;">
-                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                                            <polyline points="14 2 14 8 20 8"></polyline>
-                                                        </svg>
-                                                    </span>
-                                                </div>
-                                                <div class="doc-file-details">
-                                                    <span class="doc-slot-title">Aadhaar Card — Front Side</span>
-                                                    <span class="doc-filename"></span>
-                                                    <span class="doc-filesize"></span>
-                                                </div>
-                                                <div class="doc-file-actions">
-                                                    <label for="aadhaar-front" class="doc-btn-change">Change</label>
-                                                    <button type="button" class="doc-btn-remove" aria-label="Remove selected document" title="Remove file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v7m4-7v7"/></svg></button>
-                                                </div>
-                                            </div>
-                                            <label for="aadhaar-front" class="doc-upload-label">
-                                                <div class="doc-cloud-icon">
-                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                                                </div>
-                                                <span class="doc-slot-title">Aadhaar Front Side <span style="color: #ef4444;">*</span></span>
-                                                <span class="doc-slot-sub">Showing photo, full name &amp; DOB</span>
-                                                <span class="doc-upload-pill">Choose File</span>
-                                                <span class="doc-hint-format">JPG, PNG, PDF (Max 10MB)</span>
-                                            </label>
-                                            <span class="kyc-doc-err" id="err-aadhaarFront" style="display: none; color: #ef4444; font-size: 11.5px; font-weight: 600; padding: 4px 8px; text-align: center;"></span>
-                                        </div>
-
-                                        {{-- Aadhaar Back --}}
-                                        <div class="doc-upload-box">
-                                            <input type="file" id="aadhaar-back" name="aadhaarBack" accept="image/jpeg,image/png,image/webp,application/pdf" style="display: none;" />
-                                            <div class="doc-file-selected" style="display: none;">
-                                                <div class="doc-icon-preview">
-                                                    <img src="" alt="Aadhaar Back" width="56" height="56" class="doc-thumb-preview" style="object-fit: cover; display: none; border-radius: 6px; margin: 6px 0;" />
-                                                    <span class="doc-file-icon">
-                                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: #94a3b8; margin: 6px 0;">
-                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                                            <polyline points="14 2 14 8 20 8"></polyline>
-                                                        </svg>
-                                                    </span>
-                                                </div>
-                                                <div class="doc-file-details">
-                                                    <span class="doc-slot-title">Aadhaar Card — Back Side</span>
-                                                    <span class="doc-filename"></span>
-                                                    <span class="doc-filesize"></span>
-                                                </div>
-                                                <div class="doc-file-actions">
-                                                    <label for="aadhaar-back" class="doc-btn-change">Change</label>
-                                                    <button type="button" class="doc-btn-remove" aria-label="Remove selected document" title="Remove file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v7m4-7v7"/></svg></button>
-                                                </div>
-                                            </div>
-                                            <label for="aadhaar-back" class="doc-upload-label">
-                                                <div class="doc-cloud-icon">
-                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                                                </div>
-                                                <span class="doc-slot-title">Aadhaar Back Side <span style="color: #ef4444;">*</span></span>
-                                                <span class="doc-slot-sub">Showing address &amp; QR code</span>
-                                                <span class="doc-upload-pill">Choose File</span>
-                                                <span class="doc-hint-format">JPG, PNG, PDF (Max 10MB)</span>
-                                            </label>
-                                            <span class="kyc-doc-err" id="err-aadhaarBack" style="display: none; color: #ef4444; font-size: 11.5px; font-weight: 600; padding: 4px 8px; text-align: center;"></span>
-                                        </div>
-                                    </div>
-
-                                    <div class="kyc-pan-signature-layout">
-                                    <div class="kyc-pan-upload-group">
-                                    <div class="kyc-doc-section-title">
-                                        <span>2. PAN Card (Income Tax Department)</span>
-                                    </div>
-
-                                    <div class="kyc-doc-upload-grid">
-                                        {{-- PAN Front --}}
-                                        <div class="doc-upload-box">
-                                            <input type="file" id="pan-front" name="panDoc" accept="image/jpeg,image/png,image/webp,application/pdf" style="display: none;" />
-                                            <div class="doc-file-selected" style="display: none;">
-                                                <div class="doc-icon-preview">
-                                                    <img src="" alt="PAN Front" width="56" height="56" class="doc-thumb-preview" style="object-fit: cover; display: none; border-radius: 6px; margin: 6px 0;" />
-                                                    <span class="doc-file-icon">
-                                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: #94a3b8; margin: 6px 0;">
-                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                                            <polyline points="14 2 14 8 20 8"></polyline>
-                                                        </svg>
-                                                    </span>
-                                                </div>
-                                                <div class="doc-file-details">
-                                                    <span class="doc-slot-title">PAN Card — Front Side</span>
-                                                    <span class="doc-filename"></span>
-                                                    <span class="doc-filesize"></span>
-                                                </div>
-                                                <div class="doc-file-actions">
-                                                    <label for="pan-front" class="doc-btn-change">Change</label>
-                                                    <button type="button" class="doc-btn-remove" aria-label="Remove selected document" title="Remove file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v7m4-7v7"/></svg></button>
-                                                </div>
-                                            </div>
-                                            <label for="pan-front" class="doc-upload-label">
-                                                <div class="doc-cloud-icon">
-                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                                                </div>
-                                                <span class="doc-slot-title">PAN Front Side <span style="color: #ef4444;">*</span></span>
-                                                <span class="doc-slot-sub">Showing photo, PAN &amp; signature</span>
-                                                <span class="doc-upload-pill">Choose File</span>
-                                                <span class="doc-hint-format">JPG, PNG, PDF (Max 10MB)</span>
-                                            </label>
-                                            <span class="kyc-doc-err" id="err-panDoc" style="display: none; color: #ef4444; font-size: 11.5px; font-weight: 600; padding: 4px 8px; text-align: center;"></span>
-                                        </div>
-                                    </div>
-                                    </div>
-                                    {{-- Signature has a separate numbered heading, aligned beside PAN Card. --}}
-                                    <div class="kyc-signature-upload-group">
-                                        <div class="kyc-doc-section-title">
-                                            <span>3. Signature (for MITC)</span>
-                                        </div>
-                                        <div class="doc-upload-box">
-                                            <input type="file" id="kyc-signature" name="signature" accept="image/jpeg,image/png" style="display: none;" />
-                                            <div class="doc-file-selected" style="display: none;">
-                                                <div class="doc-icon-preview">
-                                                    <img src="" alt="Signature" width="56" height="56" class="doc-thumb-preview" style="object-fit: cover; display: none; border-radius: 6px; margin: 6px 0;" />
-                                                    <span class="doc-file-icon">
-                                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: #94a3b8; margin: 6px 0;">
-                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                                            <polyline points="14 2 14 8 20 8"></polyline>
-                                                        </svg>
-                                                    </span>
-                                                </div>
-                                                <div class="doc-file-details">
-                                                    <span class="doc-slot-title">Specimen Signature</span>
-                                                    <span class="doc-filename"></span>
-                                                    <span class="doc-filesize"></span>
-                                                </div>
-                                                <div class="doc-file-actions">
-                                                    <label for="kyc-signature" class="doc-btn-change">Change</label>
-                                                    <button type="button" class="doc-btn-remove" aria-label="Remove selected document" title="Remove file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v7m4-7v7"/></svg></button>
-                                                </div>
-                                            </div>
-                                            <label for="kyc-signature" class="doc-upload-label">
-                                                <div class="doc-cloud-icon">
-                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                                                </div>
-                                                <span class="doc-slot-title">Specimen Signature <span style="color: #ef4444;">*</span></span>
-                                                <span class="doc-slot-sub">Clear signature on white paper for MITC Agreement</span>
-                                                <span class="doc-upload-pill">Choose File</span>
-                                                <span class="doc-hint-format">JPG, PNG (Max 10MB)</span>
-                                            </label>
-                                            <span class="kyc-doc-err" id="err-signature" style="display: none; color: #ef4444; font-size: 11.5px; font-weight: 600; padding: 4px 8px; text-align: center;"></span>
-                                        </div>
-                                    </div>
-                                    </div>
-
-                                    {{-- Regulatory Undertaking & 4 Declarations (Merged KYC + MITC) --}}
+                                    {{-- MITC Format Preview + Checkbox & Investor Charter / Other T&C Preview + Checkbox --}}
                                     <div class="kyc-declarations-wrap">
-                                        <x-ui.uiverse-checkbox id="kyc-declaration1" name="declaration1" :required="true" :checked="true" wrapperClass="kyc-declaration-label">
-                                            I declare that all identity proofs, residential details, and documents submitted are authentic, complete, and legally valid.
-                                        </x-ui.uiverse-checkbox>
-
-                                        <x-ui.uiverse-checkbox id="kyc-declaration2" name="declaration2" :required="true" :checked="true" wrapperClass="kyc-declaration-label">
-                                            I authorize {{ config('app.name', 'KYC Portal') }} to cross-verify my Aadhaar and PAN records with UIDAI, NSDL, and authorized KRAs under SEBI guidelines.
-                                        </x-ui.uiverse-checkbox>
-
-                                        <x-ui.uiverse-checkbox id="kyc-declaration3" name="declaration3" :required="true" :checked="true" wrapperClass="kyc-declaration-label">
-                                            I acknowledge that capital markets involve financial risk, and I accept the Terms of Service and Risk Disclosures.
-                                        </x-ui.uiverse-checkbox>
-
-                                        <x-ui.uiverse-checkbox id="kyc-declaration4" name="declaration4" value="1" :required="true" :checked="true" wrapperClass="kyc-declaration-label">
-                                            I have read and accept the statutory <strong>MITC (Most Important Terms &amp; Conditions)</strong> agreement,
-                                            Privacy Policy, and authorize creating my MITC compliance record alongside KYC.
+                                        <x-ui.uiverse-checkbox id="kyc-declaration4" name="declaration4" value="1" :required="true" :checked="false" wrapperClass="kyc-declaration-label">
+                                            I have read and accept the statutory <strong>MITC (Most Important Terms &amp; Conditions)</strong> Format Agreement for my research subscription.
                                             <button
                                                 type="button"
                                                 id="mitcViewMoreBtn"
@@ -1790,7 +1551,23 @@
                                                 aria-controls="mitcViewMoreBox"
                                                 onclick="toggleMitcViewMore(event, this)"
                                             >
-                                                <span id="mitcViewMoreLabel">View More</span>
+                                                <span id="mitcViewMoreLabel">Preview MITC</span>
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                                </svg>
+                                            </button>
+                                        </x-ui.uiverse-checkbox>
+
+                                        <x-ui.uiverse-checkbox id="kyc-declaration3" name="declaration3" value="1" :required="true" :checked="false" wrapperClass="kyc-declaration-label">
+                                            I have read and agree to the <strong>Investor Charter &amp; Other Terms &amp; Conditions (T&amp;C)</strong> and Risk Disclosures.
+                                            <button
+                                                type="button"
+                                                id="charterViewMoreBtn"
+                                                class="kyc-mitc-view-more-btn"
+                                                aria-expanded="false"
+                                                onclick="const b=document.getElementById('investorCharterBox'); if(b){const open=b.style.display==='none'; b.style.display=open?'block':'none'; this.setAttribute('aria-expanded', String(open));}"
+                                            >
+                                                <span>Preview Charter &amp; T&amp;C</span>
                                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <polyline points="6 9 12 15 18 9"></polyline>
                                                 </svg>
@@ -1798,22 +1575,25 @@
                                         </x-ui.uiverse-checkbox>
                                     </div>
 
-                                    {{-- Collapsible MITC Agreement Details & Live Preview --}}
-                                    <div id="mitcViewMoreBox" class="kyc-mitc-details-box" style="display: none;">
+                                    {{-- Collapsible Investor Charter & Other T&C Preview --}}
+                                    <div id="investorCharterBox" class="kyc-mitc-details-box" style="display: none; margin-top: 10px;">
                                         <div class="kyc-mitc-clauses-list">
                                             <div class="kyc-mitc-clause-card">
-                                                <strong>I Agree:</strong> I have reviewed, understood, and accept all the terms, conditions, risk disclosures, and regulatory clauses specified in this MITC Agreement.
+                                                <strong>Investor Charter (SEBI Research Analyst):</strong> Research recommendations are non-discretionary and strictly for educational/informational purposes. Investments in securities market are subject to market risks.
                                             </div>
                                             <div class="kyc-mitc-clause-card">
-                                                <strong>Privacy Policy:</strong> I have read and agree to the <a href="{{ url('/privacy-policy') }}" target="_blank">Privacy Policy</a> and authorize processing of my compliance records.
+                                                <strong>Other Terms &amp; Conditions:</strong> No guaranteed or profit-sharing returns are offered. You agree to the Terms &amp; Conditions and Privacy Policy.
                                             </div>
                                         </div>
+                                    </div>
 
+                                    {{-- Collapsible MITC Agreement Details & Live Preview --}}
+                                    <div id="mitcViewMoreBox" class="kyc-mitc-details-box" style="display: none;">
                                         <div class="kyc-mitc-preview-card">
                                             <div class="kyc-mitc-preview-header">
                                                 <div>
                                                     <div class="kyc-mitc-preview-title">Most Important Terms and Conditions (MITC) Agreement</div>
-                                                    <div class="kyc-mitc-preview-sub">Review the live compliance agreement pre-filled with your KYC details above.</div>
+                                                    <div class="kyc-mitc-preview-sub">Live compliance agreement pre-filled with your CVL KRA details.</div>
                                                 </div>
                                                 <button
                                                     type="button"
@@ -1824,7 +1604,7 @@
                                             </div>
 
                                             <div id="kycMitcPreviewNotice" class="kyc-mitc-notice" style="display: none;">
-                                                Please enter at least your <strong>Full Name</strong> in Section 01 to preview your live MITC Agreement.
+                                                Please enter your Full Name in Step 1 to preview your MITC Agreement.
                                             </div>
 
                                             <div id="kycMitcAgreementContent" class="kyc-mitc-agreement-content" style="display: none;"></div>
@@ -1834,6 +1614,75 @@
                                             $kycMitcRawTemplate = \App\Models\Setting::get('mitc_agreement_template') ?: \App\Support\MitcHelper::getDefaultTemplate();
                                         @endphp
                                     </div>
+                                </div>
+
+                                {{-- STEP 4: KRA CONFIRMATION & WELCOME / MITC EMAIL DISPATCHED --}}
+                                <div class="kyc-step-pane" id="kyc-step-4" style="display: none;">
+                                    <div class="kyc-step-pane-header">
+                                        <h3 class="kyc-step-heading">KRA Verification &amp; Email Confirmation</h3>
+                                        <p class="kyc-step-description">Your CVL KRA details and MITC Agreement are recorded, and your Welcome Mail has been dispatched.</p>
+                                    </div>
+
+                                    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 20px; margin-bottom: 18px;">
+                                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #16a34a; color: #fff; font-weight: 800; font-size: 14px;">✓</span>
+                                            <strong class="step4-green-title" style="font-size: 15px; color: #14532d !important;">CVL KRA &amp; MITC Verification Complete</strong>
+                                        </div>
+                                        <p class="step4-green-desc" style="margin: 0 0 12px 0; font-size: 13px; color: #166534 !important;">
+                                            Welcome Mail (with Client Login credentials) and MITC Agreement PDF have been sent to your registered email(s).
+                                        </p>
+                                        <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px;">
+                                            <span style="background: #ffffff; border: 1px solid #bbf7d0; padding: 6px 12px; border-radius: 8px; color: #0f172a;">
+                                                KYC Ref: <strong id="step4KycRef" style="font-family: monospace; color: #4338ca;">WM-KYC-000000</strong>
+                                            </span>
+                                            <span style="background: #ffffff; border: 1px solid #bbf7d0; padding: 6px 12px; border-radius: 8px; color: #0f172a;">
+                                                MITC Ref: <strong id="step4MitcRef" style="font-family: monospace; color: #4338ca;">WM-MITC-000000</strong>
+                                            </span>
+                                        </div>
+                                        <div id="step4EmailsList" style="margin-top: 10px; font-size: 12px; color: #15803d;"></div>
+                                    </div>
+
+                                    <div class="step4-blue-note" style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #312e81 !important;">
+                                        <strong>Final Step Pending:</strong> Click <strong>Next Step &rarr;</strong> to complete your quick <strong>Video Verification</strong>.
+                                    </div>
+                                </div>
+
+                                {{-- STEP 5: MANUAL VIDEO VERIFICATION --}}
+                                <div class="kyc-step-pane" id="kyc-step-5" style="display: none;">
+                                    <div class="kyc-step-pane-header">
+                                        <h3 class="kyc-step-heading">Video Verification</h3>
+                                        <p class="kyc-step-description">Record a short selfie video while clearly reading the declaration script shown below.</p>
+                                    </div>
+
+                                    <div style="background: #eef2ff; border: 1.5px solid #818cf8; border-radius: 14px; padding: 18px 20px; text-align: center; margin-bottom: 18px;">
+                                        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #4338ca; margin-bottom: 6px;">
+                                            Please Read Aloud In Your Video
+                                        </div>
+                                        <p class="step5-script-text" style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a !important; line-height: 1.55;">
+                                            &ldquo;My name <span id="kycVideoScriptName" style="color: #4f46e5;">[Your Name]</span>. I have paid for the service charges only. Received everything on email. I agree.&rdquo;
+                                        </p>
+                                    </div>
+
+                                    <div style="background: #0f172a; border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; width: 100%; max-width: 500px; max-height: 280px; display: flex; align-items: center; justify-content: center; position: relative; margin: 0 auto 14px;">
+                                        <video id="kycRecordPreview" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+                                        <video id="kycRecordedPlayback" controls playsinline style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+                                        <div id="kycVideoPlaceholder" style="color: #94a3b8; font-size: 13px; text-align: center; padding: 20px;">
+                                            Click <strong>Start Camera &amp; Record</strong> below to begin your video verification.
+                                        </div>
+                                    </div>
+
+                                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                                        <button type="button" id="kycStartRecordBtn" class="kyc-btn-primary-next" style="padding: 10px 18px; font-size: 13px;" onclick="startKycVideoRecording()">
+                                            Start Camera &amp; Record
+                                        </button>
+                                        <button type="button" id="kycStopRecordBtn" class="kyc-btn-primary-next" style="display: none; background: #dc2626; padding: 10px 18px; font-size: 13px;" onclick="stopKycVideoRecording()">
+                                            Stop Recording
+                                        </button>
+                                        <button type="button" id="kycRetakeVideoBtn" class="doc-btn-change" style="display: none; padding: 9px 16px; border-radius: 8px; cursor: pointer;" onclick="retakeKycVideo()">
+                                            Retake Video
+                                        </button>
+                                    </div>
+                                    <div id="kycVideoStatusText" style="text-align: center; font-size: 12px; color: #64748b; margin-top: 8px;"></div>
                                 </div>
                             </div>
 
@@ -1860,8 +1709,8 @@
                                         <span id="kycNextBtnLabel">Next Step &rarr;</span>
                                     </button>
 
-                                    <button type="submit" class="kyc-submit-btn" id="kycFinalSubmitBtn" style="display: none !important;">
-                                        <span>Submit KYC Verification</span>
+                                    <button type="button" class="kyc-submit-btn" id="kycFinalSubmitBtn" style="display: none !important;" onclick="submitFinalVideoKyc()">
+                                        <span>Complete Video Verification</span>
                                     </button>
                                 </div>
                             </div>
@@ -1949,7 +1798,11 @@
 <script>
     (function () {
         let currentStep = 1;
-        const totalSteps = 4;
+        const totalSteps = 5;
+        let recordedVideoBlob = null;
+        let activeMediaStream = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
 
         // DOM elements
         const progressCircle = document.getElementById('kycProgressCircle');
@@ -1997,12 +1850,13 @@
                 }
             }
 
-            // Update mobile-only step summary & 4-segment bar
+            // Update mobile-only step summary & 5-segment bar
             const mobileStepTitles = {
-                1: 'Personal details',
-                2: 'Contact & Identity',
-                3: 'Address & Financial',
-                4: 'Document Uploads'
+                1: 'Basic Details',
+                2: 'PAN & DOB',
+                3: 'KRA & MITC Consent',
+                4: 'KRA Confirmation',
+                5: 'Video Verification'
             };
             const mobileStepText = document.getElementById('kycMobileStepText');
             if (mobileStepText) {
@@ -2047,8 +1901,9 @@
                     // Restore original icon for active step
                     if (i === 1) node.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
                     if (i === 2) node.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>';
-                    if (i === 3) node.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>';
-                    if (i === 4) node.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>';
+                    if (i === 3) node.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>';
+                    if (i === 4) node.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                    if (i === 5) node.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>';
                 } else {
                     if (connector) connector.classList.remove('completed');
                     node.textContent = i;
@@ -2127,46 +1982,14 @@
 
             if (currentStep === 1) {
                 const fullName = document.querySelector('input[name="fullName"]');
-                const father = document.querySelector('input[name="fatherSpouseName"]');
-                const mother = document.querySelector('input[name="motherName"]');
-                const dob = document.querySelector('input[name="dob"]');
+                const mobile = document.querySelector('input[name="mobile"]');
+                const email = document.querySelector('input[name="email"]');
 
                 if (!fullName || !fullName.value.trim() || !nameRegex.test(fullName.value.trim())) {
                     showStepError("Full Legal Name must contain only letters and spaces (no special characters or numbers).");
                     fullName?.focus();
                     return false;
                 }
-                if (!father || !father.value.trim() || !nameRegex.test(father.value.trim())) {
-                    showStepError("Father's / Spouse's Name must contain only letters and spaces (no special characters or numbers).");
-                    father?.focus();
-                    return false;
-                }
-                if (!mother || !mother.value.trim() || !nameRegex.test(mother.value.trim())) {
-                    showStepError("Mother's Name must contain only letters and spaces (no special characters or numbers).");
-                    mother?.focus();
-                    return false;
-                }
-                if (!dob || !dob.value) {
-                    showStepError("Please select your Date of Birth.");
-                    dob?.focus();
-                    return false;
-                }
-
-                // Check age >= 18
-                const dobVal = new Date(dob.value);
-                const today = new Date();
-                let age = today.getFullYear() - dobVal.getFullYear();
-                const m = today.getMonth() - dobVal.getMonth();
-                if (m < 0 || (m === 0 && today.getDate() < dobVal.getDate())) age--;
-
-                if (age < 18) {
-                    showStepError("Applicant must be at least 18 years old to complete KYC verification.");
-                    dob.focus();
-                    return false;
-                }
-
-                const mobile = document.querySelector('input[name="mobile"]');
-                const email = document.querySelector('input[name="email"]');
                 const mobileDigits = mobile ? mobile.value.replace(/\D/g, '') : '';
                 if (!mobile || !/^\d{10}$/.test(mobileDigits)) {
                     showStepError("Please enter a valid 10-digit Mobile Number.");
@@ -2183,41 +2006,42 @@
 
             if (currentStep === 2) {
                 const pan = document.querySelector('input[name="pan"]');
-                const aadhaar = document.querySelector('input[name="aadhaar"]');
+                const dob = document.querySelector('input[name="dob"]');
                 const panVal = pan ? pan.value.trim().toUpperCase() : '';
                 if (!pan || !panRegex.test(panVal)) {
                     showStepError("Please enter a valid 10-character PAN number (e.g. ABCDE1234F).");
                     pan?.focus();
                     return false;
                 }
-                const aadhaarDigits = aadhaar ? aadhaar.value.replace(/\D/g, '') : '';
-                if (!aadhaar || !/^\d{12}$/.test(aadhaarDigits)) {
-                    showStepError("Please enter a valid 12-digit Aadhaar Card number.");
-                    aadhaar?.focus();
+                if (!dob || !dob.value) {
+                    showStepError("Please select your Date of Birth.");
+                    dob?.focus();
+                    return false;
+                }
+                const dobVal = new Date(dob.value);
+                const today = new Date();
+                let age = today.getFullYear() - dobVal.getFullYear();
+                const m = today.getMonth() - dobVal.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < dobVal.getDate())) age--;
+                if (age < 18) {
+                    showStepError("Applicant must be at least 18 years old to complete KYC verification.");
+                    dob.focus();
                     return false;
                 }
                 return true;
             }
 
             if (currentStep === 3) {
-                const addr1 = document.querySelector('input[name="address1"]');
-                const city = document.querySelector('input[name="city"]');
-                const pin = document.querySelector('input[name="pincode"]');
-
-                if (!addr1 || !addr1.value.trim()) {
-                    showStepError("Please enter Address Line 1.");
-                    addr1?.focus();
+                const dec4 = document.getElementById('kyc-declaration4');
+                const dec3 = document.getElementById('kyc-declaration3');
+                if (!dec4 || !dec4.checked) {
+                    showStepError("Please review and accept the MITC Format Agreement.");
+                    dec4?.focus();
                     return false;
                 }
-                if (!city || !city.value.trim()) {
-                    showStepError("Please enter City / Town.");
-                    city?.focus();
-                    return false;
-                }
-                const pinDigits = pin ? pin.value.replace(/\D/g, '') : '';
-                if (!pin || !/^\d{6}$/.test(pinDigits)) {
-                    showStepError("Please enter a valid 6-digit PIN code.");
-                    pin?.focus();
+                if (!dec3 || !dec3.checked) {
+                    showStepError("Please review and accept the Investor Charter & Other Terms & Conditions.");
+                    dec3?.focus();
                     return false;
                 }
                 return true;
@@ -2228,6 +2052,27 @@
 
         let kycProgressResumed = false;
 
+        function populateKraSummary(profile) {
+            if (!profile) return;
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val || '—';
+            };
+            const nameVal = profile.fullName || document.querySelector('input[name="fullName"]')?.value || '—';
+            const panVal = (profile.pan || document.querySelector('input[name="pan"]')?.value || '').toUpperCase();
+            const dobVal = profile.dob || document.querySelector('input[name="dob"]')?.value || '';
+            const addrParts = [profile.address1, profile.city, profile.state, profile.pincode, profile.country || 'India'].filter(Boolean);
+
+            setText('kraViewName', nameVal);
+            setText('kraViewFather', profile.fatherSpouseName || 'KRA Verified Guardian');
+            setText('kraViewPanDob', (panVal || '—') + (dobVal ? ' • ' + dobVal : ''));
+            setText('kraViewEmail', profile.email || document.querySelector('input[name="email"]')?.value || '—');
+            setText('kraViewKraEmail', profile.kra_email || profile.email || '—');
+            setText('kraViewMobile', profile.mobile || document.querySelector('input[name="mobile"]')?.value || '—');
+            setText('kraViewAddress', addrParts.length ? addrParts.join(', ') : '—');
+            setText('kycVideoScriptName', nameVal);
+        }
+
         function applyProfileToForm(profile) {
             if (!profile) return;
             const setVal = (name, val) => {
@@ -2236,13 +2081,24 @@
                 if (el) el.value = val;
             };
             Object.entries(profile).forEach(([k, v]) => setVal(k, v));
+            if (profile.id) {
+                const idEl = document.getElementById('kycProfileIdInput');
+                if (idEl) idEl.value = String(profile.id);
+            }
+            populateKraSummary(profile);
         }
 
-        async function lookupAndResumeProgress() {
+        async function lookupAndResumeProgress(forceFromStorage = false) {
             const emailEl = document.querySelector('input[name="email"]');
             const mobileEl = document.querySelector('input[name="mobile"]');
-            const email = emailEl ? emailEl.value.trim() : '';
-            const mobile = mobileEl ? mobileEl.value.trim() : '';
+            let email = emailEl ? emailEl.value.trim() : '';
+            let mobile = mobileEl ? mobileEl.value.trim() : '';
+            if (forceFromStorage && !email && !mobile) {
+                try {
+                    email = sessionStorage.getItem('kyc_resume_email') || '';
+                    mobile = sessionStorage.getItem('kyc_resume_mobile') || '';
+                } catch {}
+            }
             if (!email && !mobile) return false;
 
             try {
@@ -2259,9 +2115,13 @@
                 const json = await res.json();
                 if (json.found && json.profile) {
                     applyProfileToForm(json.profile);
+                    if (json.referenceId) {
+                        const refEl = document.getElementById('step4KycRef');
+                        if (refEl) refEl.textContent = json.referenceId;
+                    }
                     if (!json.is_completed && json.progress_step > 1 && !kycProgressResumed) {
                         kycProgressResumed = true;
-                        goToStep(json.progress_step);
+                        goToStep(Math.min(totalSteps, json.progress_step));
                         return true;
                     }
                 }
@@ -2280,11 +2140,11 @@
         window.nextStep = async function () {
             if (!validateCurrentStep()) return;
 
-            const nextBtn = document.getElementById('kycNextBtn');
-            const origText = nextBtn ? nextBtn.innerHTML : '';
-            if (nextBtn) {
-                nextBtn.disabled = true;
-                nextBtn.innerHTML = '<span>Saving...</span>';
+            const btn = document.getElementById('kycNextBtn');
+            const origText = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>Saving...</span>';
             }
 
             try {
@@ -2296,13 +2156,18 @@
                 const form = document.querySelector('.kyc-form');
                 const formData = new FormData(form);
                 const payload = { step: currentStep };
-                ['fullName', 'fatherSpouseName', 'motherName', 'dob', 'gender', 'maritalStatus', 'mobile', 'email', 'pan', 'aadhaar', 'address1', 'address2', 'city', 'state', 'pincode', 'country', 'occupation', 'income_range', 'experience', 'is_pep'].forEach((k) => {
+                ['kyc_id', 'fullName', 'fatherSpouseName', 'dob', 'gender', 'mobile', 'email', 'kra_email', 'pan', 'address1', 'address2', 'city', 'state', 'pincode', 'country'].forEach((k) => {
                     const v = formData.get(k);
-                    if (v !== null) payload[k] = v;
+                    if (v !== null && v !== '') payload[k] = v;
                 });
 
+                try {
+                    if (payload.email) sessionStorage.setItem('kyc_resume_email', String(payload.email));
+                    if (payload.mobile) sessionStorage.setItem('kyc_resume_mobile', String(payload.mobile));
+                } catch {}
+
                 const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-                await fetch('{{ route('kyc.save-step') }}', {
+                const res = await fetch('{{ route('kyc.save-step') }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2311,20 +2176,195 @@
                     },
                     body: JSON.stringify(payload),
                 });
+                const json = await res.json();
+                if (!res.ok || !json.success) {
+                    showStepError(json.message || 'Unable to save step. Please check your details.');
+                    return;
+                }
+                if (json.kyc_id) {
+                    const idEl = document.getElementById('kycProfileIdInput');
+                    if (idEl) idEl.value = String(json.kyc_id);
+                }
+                if (json.kra_data) {
+                    applyProfileToForm({ ...json.kra_data, id: json.kyc_id });
+                }
+                if (json.referenceId) {
+                    const refEl = document.getElementById('step4KycRef');
+                    if (refEl) refEl.textContent = json.referenceId;
+                    document.querySelectorAll('.kyc-ref-id-badge').forEach((el) => { el.textContent = json.referenceId; });
+                }
+                if (json.mitc_reference_id) {
+                    const mEl = document.getElementById('step4MitcRef');
+                    if (mEl) mEl.textContent = json.mitc_reference_id;
+                }
+                if (Array.isArray(json.emails_sent_to) && json.emails_sent_to.length) {
+                    const eEl = document.getElementById('step4EmailsList');
+                    if (eEl) eEl.textContent = 'Sent to: ' + json.emails_sent_to.join(' & ');
+                }
+                if (json.applicantName) {
+                    const nameEl = document.getElementById('kycVideoScriptName');
+                    if (nameEl) nameEl.textContent = json.applicantName;
+                }
             } catch (e) {
-                // allow proceeding even if background save fails
+                showStepError('Network error while saving progress. Please try again.');
+                return;
             } finally {
-                if (nextBtn) {
-                    nextBtn.disabled = false;
-                    nextBtn.innerHTML = origText;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origText;
                 }
             }
 
             goToStep(currentStep + 1);
         };
 
+        window.startKycVideoRecording = async function () {
+            clearStepError();
+            const preview = document.getElementById('kycRecordPreview');
+            const playback = document.getElementById('kycRecordedPlayback');
+            const placeholder = document.getElementById('kycVideoPlaceholder');
+            const startBtn = document.getElementById('kycStartRecordBtn');
+            const stopBtn = document.getElementById('kycStopRecordBtn');
+            const retakeBtn = document.getElementById('kycRetakeVideoBtn');
+            const statusText = document.getElementById('kycVideoStatusText');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showStepError('Camera recording is not supported in this browser.');
+                return;
+            }
+
+            try {
+                recordedVideoBlob = null;
+                recordedChunks = [];
+                activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                if (placeholder) placeholder.style.display = 'none';
+                if (playback) playback.style.display = 'none';
+                if (preview) {
+                    preview.srcObject = activeMediaStream;
+                    preview.style.display = 'block';
+                }
+                mediaRecorder = new MediaRecorder(activeMediaStream);
+                mediaRecorder.ondataavailable = (ev) => {
+                    if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+                };
+                mediaRecorder.onstop = () => {
+                    recordedVideoBlob = new Blob(recordedChunks, { type: 'video/webm' });
+                    if (activeMediaStream) {
+                        activeMediaStream.getTracks().forEach((t) => t.stop());
+                        activeMediaStream = null;
+                    }
+                    if (preview) preview.style.display = 'none';
+                    if (playback) {
+                        playback.src = URL.createObjectURL(recordedVideoBlob);
+                        playback.style.display = 'block';
+                    }
+                    if (stopBtn) stopBtn.style.display = 'none';
+                    if (retakeBtn) retakeBtn.style.display = 'inline-flex';
+                    if (statusText) statusText.textContent = 'Video recorded! Review above and click "Complete Video Verification".';
+                };
+                mediaRecorder.start();
+                if (startBtn) startBtn.style.display = 'none';
+                if (retakeBtn) retakeBtn.style.display = 'none';
+                if (stopBtn) stopBtn.style.display = 'inline-flex';
+                if (statusText) statusText.textContent = 'Recording... Please read the script aloud, then click Stop Recording.';
+            } catch (err) {
+                showStepError('Unable to access camera/microphone. Please allow camera permission and try again.');
+            }
+        };
+
+        window.stopKycVideoRecording = function () {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+        };
+
+        window.retakeKycVideo = function () {
+            recordedVideoBlob = null;
+            const playback = document.getElementById('kycRecordedPlayback');
+            const placeholder = document.getElementById('kycVideoPlaceholder');
+            const startBtn = document.getElementById('kycStartRecordBtn');
+            const retakeBtn = document.getElementById('kycRetakeVideoBtn');
+            const statusText = document.getElementById('kycVideoStatusText');
+            if (playback) playback.style.display = 'none';
+            if (placeholder) placeholder.style.display = 'block';
+            if (retakeBtn) retakeBtn.style.display = 'none';
+            if (startBtn) startBtn.style.display = 'inline-flex';
+            if (statusText) statusText.textContent = '';
+        };
+
+        window.submitFinalVideoKyc = async function () {
+            clearStepError();
+            if (!recordedVideoBlob) {
+                showStepError('Please record your verification video before submitting.');
+                return;
+            }
+            const submitBtn = document.getElementById('kycFinalSubmitBtn');
+            const origText = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span>Uploading Video...</span>';
+            }
+
+            try {
+                const fd = new FormData();
+                const kycId = document.getElementById('kycProfileIdInput')?.value || '';
+                const email = document.querySelector('input[name="email"]')?.value || '';
+                const mobile = document.querySelector('input[name="mobile"]')?.value || '';
+                if (kycId) fd.append('kyc_id', kycId);
+                if (email) fd.append('email', email);
+                if (mobile) fd.append('mobile', mobile);
+                fd.append('video', recordedVideoBlob, 'kyc-verification.webm');
+
+                const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                const res = await fetch('{{ route('kyc.upload-video') }}', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                    body: fd,
+                });
+                const json = await res.json();
+                if (!res.ok || !json.success) {
+                    showStepError(json.message || 'Video upload failed. Please try again.');
+                    return;
+                }
+
+                try {
+                    sessionStorage.removeItem('kyc_resume_email');
+                    sessionStorage.removeItem('kyc_resume_mobile');
+                } catch {}
+
+                const formView = document.querySelector('.kyc-form-view');
+                const thankyouView = document.querySelector('.kyc-thankyou-view');
+                const targetName = document.getElementById('kyc-applicant-name');
+                if (targetName) targetName.textContent = json.applicantName || 'Valued Client';
+                if (json.referenceId) {
+                    document.querySelectorAll('.kyc-ref-id-badge').forEach((el) => { el.textContent = json.referenceId; });
+                }
+                if (formView) formView.style.display = 'none';
+                if (thankyouView) thankyouView.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                let seconds = 5;
+                const cdEl = document.getElementById('kycRedirectCountdown');
+                if (cdEl) cdEl.textContent = String(seconds);
+                const t = setInterval(() => {
+                    seconds -= 1;
+                    if (cdEl) cdEl.textContent = String(Math.max(0, seconds));
+                    if (seconds <= 0) {
+                        clearInterval(t);
+                        window.location.href = '/client';
+                    }
+                }, 1000);
+            } catch (e) {
+                showStepError('Network error while uploading video. Please try again.');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origText;
+                }
+            }
+        };
+
         window.handleStepNavClick = function (targetStep) {
-            // Allow navigating backwards anytime, or forward only if validated
             if (targetStep < currentStep) {
                 goToStep(targetStep);
             } else if (targetStep > currentStep) {
@@ -2334,8 +2374,9 @@
             }
         };
 
-        // Initialize at Step 1
+        // Initialize at Step 1 & auto-resume if refresh occurred mid-flow
         goToStep(1);
+        void lookupAndResumeProgress(true);
 
         // =========================================================
         // LIVE MITC AGREEMENT PREVIEW (MERGED KYC + MITC)

@@ -74,7 +74,7 @@ export default function ApiDocumentationView({
   -H "Accept: application/json" \\
   -d '{
     "mobile": "9876543210,9123456789,9988776655",
-    "subject": "Intraday Alert: Nifty Breakout",
+    // "subject": "Intraday Alert: Nifty Breakout",
     "message": "Buy NIFTY 25000 CE above 145, SL 120, Target 180/210. Trailing stop-loss recommended."
   }'`;
 
@@ -484,12 +484,12 @@ export default function ApiDocumentationView({
                 <td><span className="api-req-tag required">Required</span></td>
                 <td>Comma-separated mobile numbers string e.g. <code>&quot;9876543210,9123456789&quot;</code> or array. Saves message directly for matching existing clients.</td>
               </tr>
-              <tr>
+              {/* <tr>
                 <td><code>subject</code></td>
                 <td><span className="api-type-tag">string</span></td>
                 <td><span className="api-req-tag optional">Optional</span></td>
                 <td>Headline / notification title (auto-generated from message if omitted).</td>
-              </tr>
+              </tr> */}
               <tr>
                 <td><code>message</code></td>
                 <td><span className="api-type-tag">string</span></td>

@@ -68,7 +68,8 @@ export default function KycProfileShowView({
   const aadhaarFrontUrl = profile.aadhaar_front_url || profile.aadhaar_front_image_url;
   const aadhaarBackUrl = profile.aadhaar_back_url || profile.aadhaar_back_image_url;
   const signatureUrl = (profile as any).signature_url || (profile as any).signature_image_url || null;
-  const uploadedCount = [panFrontUrl, aadhaarFrontUrl, aadhaarBackUrl, signatureUrl].filter(Boolean).length;
+  const videoUrl = (profile as any).video_url || null;
+  const uploadedCount = [videoUrl].filter(Boolean).length;
 
   const renderMediaCard = (doc: { key: string; title: string; url: string | null | undefined; tag: string }) => (
     <div
@@ -348,7 +349,7 @@ export default function KycProfileShowView({
                 <>
                   <CheckCircle size={18} className="text-emerald-600" />
                   <span style={{ color: '#15803d' }}>
-                    {isDigioVerified ? 'KYC Verified (Approved via Digio)' : 'KYC Verified'}
+                    {(profile as any).is_kvl_verified ? 'KYC Verified (CVL KRA)' : isDigioVerified ? 'KYC Verified (Approved via Digio)' : 'KYC Verified'}
                   </span>
                 </>
               ) : kycStatus === 'rejected' ? (
@@ -450,18 +451,6 @@ export default function KycProfileShowView({
             >
               <FileText size={16} />
               <span>KYC Documents &amp; Uploads</span>
-              <span
-                style={{
-                  fontSize: '11px',
-                  padding: '2px 7px',
-                  borderRadius: '12px',
-                  fontWeight: 700,
-                  backgroundColor: activeTab === 'documents' ? 'rgba(255, 255, 255, 0.28)' : 'var(--border-color, #e2e8f0)',
-                  color: activeTab === 'documents' ? '#ffffff' : 'var(--text-muted, #475569)',
-                }}
-              >
-                {uploadedCount}/4
-              </span>
             </button>
 
             {/* Selfie & Video Verification is intentionally disabled for the client release.
@@ -628,6 +617,17 @@ export default function KycProfileShowView({
                   </p>
                 </div>
                 <div className="detail-item">
+                  <small style={{ color: 'var(--text-muted, #64748b)' }}>CVL KRA &amp; Video Verification</small>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '4px' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, padding: '3px 10px', borderRadius: '999px', background: (profile as any).is_kvl_verified ? '#dcfce7' : '#fef3c7', color: (profile as any).is_kvl_verified ? '#15803d' : '#b45309' }}>
+                      CVL KRA: {(profile as any).is_kvl_verified ? 'Verified' : 'Pending'}
+                    </span>
+                    <span style={{ fontSize: '12px', fontWeight: 700, padding: '3px 10px', borderRadius: '999px', background: (profile as any).is_video_verified ? '#dcfce7' : '#fef3c7', color: (profile as any).is_video_verified ? '#15803d' : '#b45309' }}>
+                      Video KYC: {(profile as any).is_video_verified ? 'Verified' : 'Pending'}
+                    </span>
+                  </div>
+                </div>
+                <div className="detail-item">
                   <small style={{ color: 'var(--text-muted, #64748b)' }}>Submitter IP Address</small>
                   <p style={{ fontWeight: 600, fontFamily: 'monospace' }}>{profile.ip_address || '—'}</p>
                 </div>
@@ -654,33 +654,17 @@ export default function KycProfileShowView({
                 </span>
               </div>
 
-              <div className="kyc-docs-grid">
-                {[
-                  {
-                    key: 'aadhaar_front',
-                    title: 'Aadhaar Card (Front)',
-                    url: aadhaarFrontUrl,
-                    tag: 'Address / UID Proof',
-                  },
-                  {
-                    key: 'aadhaar_back',
-                    title: 'Aadhaar Card (Back)',
-                    url: aadhaarBackUrl,
-                    tag: 'Address / UID Proof',
-                  },
-                  {
-                    key: 'pan_front',
-                    title: 'PAN Card (Front)',
-                    url: panFrontUrl,
-                    tag: 'Primary Identity Proof',
-                  },
-                  {
-                    key: 'signature',
-                    title: 'Specimen Signature',
-                    url: signatureUrl,
-                    tag: 'MITC & KYC Signature',
-                  },
-                ].map(renderMediaCard)}
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <div style={{ width: '100%', maxWidth: '480px' }}>
+                  {[
+                    {
+                      key: 'digio_video',
+                      title: 'Video KYC Verification',
+                      url: videoUrl,
+                      tag: (profile as any).is_video_verified ? 'Video Verified' : 'Pending Video Recording',
+                    },
+                  ].map(renderMediaCard)}
+                </div>
               </div>
             </div>
           )}

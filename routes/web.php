@@ -448,6 +448,7 @@ Route::controller(PublicController::class)->group(function () {
     Route::post('/contact', 'submitContact')->name('contact.submit');
     Route::post('/kyc', 'submitKyc')->name('kyc.submit');
     Route::post('/kyc/save-step', 'saveKycStep')->name('kyc.save-step');
+    Route::post('/kyc/upload-video', 'uploadKycVideo')->name('kyc.upload-video');
     Route::post('/kyc/lookup-progress', 'lookupKycProgress')->name('kyc.lookup-progress');
     Route::post('/kyc/digio/video/initiate', [\App\Http\Controllers\Client\DigioKycController::class, 'initiateVideo'])->name('kyc.digio.video');
     Route::post('/kyc/digio/video/upload', [\App\Http\Controllers\Client\DigioKycController::class, 'uploadVideo'])->name('kyc.digio.video.upload');

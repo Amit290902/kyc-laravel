@@ -421,18 +421,6 @@ export default function UserShowView({
             >
               <FileText size={16} />
               <span>KYC Documents & Uploads</span>
-              <span
-                style={{
-                  fontSize: '11px',
-                  padding: '2px 7px',
-                  borderRadius: '12px',
-                  fontWeight: 700,
-                  backgroundColor: activeTab === 'documents' ? 'rgba(255, 255, 255, 0.28)' : 'var(--border-color, #e2e8f0)',
-                  color: activeTab === 'documents' ? '#ffffff' : 'var(--text-muted, #475569)',
-                }}
-              >
-                {[kyc?.pan_document_url, kyc?.pan_back_url, kyc?.aadhaar_front_url, kyc?.aadhaar_back_url].filter(Boolean).length}/4
-              </span>
             </button>
           </div>
 

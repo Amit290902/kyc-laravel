@@ -274,7 +274,7 @@ class KycProfileController extends Controller
             'aadhaar-back' => $kyc_profile->aadhaar_back_image,
             'signature' => $kyc_profile->signature_image,
             'aadhaar-photo' => $kyc_profile->aadhaar_photo_path,
-            'video' => $kyc_profile->digio_video_media_path,
+            'video' => $kyc_profile->video_verification_path ?: $kyc_profile->digio_video_media_path,
             default => null,
         };
 

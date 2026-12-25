@@ -50,6 +50,11 @@ class KycProfile extends Model
         'verification_status',
         'progress_step',
         'is_completed',
+        'kra_email',
+        'is_kvl_verified',
+        'is_video_verified',
+        'video_verification_path',
+        'kra_payload',
         'digio_request_id',
         'digio_customer_identifier',
         'digio_access_token',
@@ -87,6 +92,9 @@ class KycProfile extends Model
         'declaration_accepted' => 'boolean',
         'progress_step' => 'integer',
         'is_completed' => 'boolean',
+        'is_kvl_verified' => 'boolean',
+        'is_video_verified' => 'boolean',
+        'kra_payload' => 'array',
     ];
 
     protected $appends = [

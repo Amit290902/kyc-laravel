@@ -130,6 +130,11 @@ export type KycProfile = {
   experience?: string | null;
   is_pep?: boolean;
   verification_status: KycVerificationStatus;
+  progress_step?: number;
+  is_completed?: boolean;
+  kra_email?: string | null;
+  is_kvl_verified?: boolean;
+  is_video_verified?: boolean;
   verified_at: string | null;
   rejection_reason: string | null;
   admin_remarks?: string | null;

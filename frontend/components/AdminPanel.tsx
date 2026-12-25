@@ -3934,7 +3934,7 @@ export default function AdminPanel({
                               {renderKycSortIcon('pan_number')}
                             </button>
                           </th>
-                          <th style={{ width: '22%' }}>Aadhaar Number</th>
+                          <th style={{ width: '16%' }}>Progress</th>
                           <th style={{ width: '15%' }}>
                             <button
                               type="button"
@@ -4017,8 +4017,20 @@ export default function AdminPanel({
                                 <code className="detail-code font-semibold">{item.pan_number || '—'}</code>
                               </td>
                               <td>
-                                <span className="cell-email font-mono font-semibold" style={{ letterSpacing: '0.04em' }}>
-                                  {item.aadhaar_number || item.aadhaar_last_four || '—'}
+                                <span
+                                  style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    padding: '4px 10px',
+                                    borderRadius: '9999px',
+                                    fontSize: '12px',
+                                    fontWeight: 700,
+                                    background: item.is_completed ? 'rgba(16, 185, 129, 0.12)' : 'rgba(79, 70, 229, 0.1)',
+                                    color: item.is_completed ? '#059669' : '#4f46e5',
+                                  }}
+                                >
+                                  Step {item.progress_step || 1}
                                 </span>
                               </td>
                               <td>
