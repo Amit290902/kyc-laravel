@@ -11,7 +11,7 @@ class WelcomeMailHelper
      */
     public static function getDefaultSubject(): string
     {
-        return 'Welcome to KYC Portal - Your Client Account Details';
+        return 'Welcome to {company_name} - Your Client Account Details';
     }
 
     /**
@@ -22,7 +22,7 @@ class WelcomeMailHelper
         return "WELCOME MAIL\n\n"
             . "Greetings for the day!!!!\n\n"
             . "Dear Client {client_name},\n\n"
-            . "Priyanka Singh Proprietor of KYC Portal is a SEBI (Securities and Exchange Boards of India) registered Research Analyst having registration number: {sebi_reg_number} offering research services.\n\n"
+            . "{owner_name} Proprietor of {company_name} is a SEBI (Securities and Exchange Boards of India) registered Research Analyst having registration number: {sebi_reg_number} offering research services.\n\n"
             . "You are receiving this mail as you have subscribed to our research services.\n\n"
             . "I request you to kindly go through this Welcome mail and visit our website {website_url} and if you have any query feel free to reach out us at {contact_email}.\n\n"
             . "Important Notes:\n"
@@ -40,11 +40,11 @@ class WelcomeMailHelper
             . "• I do not offer any distribution or execution services.\n"
             . "• I do not share any information of our client with any third-party vendors and companies nor do we store details of customer debit and credit cards in our database.\n"
             . "• All the research recommendations are based on proper technical and fundamental analysis.\n"
-            . "• Any profits or losses resulting from our recommendations are solely the responsibility of the client. Priyanka Singh Proprietor of KYC Portal shall not be liable for any trade losses incurred based on the research provided, and clients have no right to claim compensation for any losses under any circumstances.\n\n"
+            . "• Any profits or losses resulting from our recommendations are solely the responsibility of the client. {owner_name} Proprietor of {company_name} shall not be liable for any trade losses incurred based on the research provided, and clients have no right to claim compensation for any losses under any circumstances.\n\n"
             . "Our scope of work is restricted to offering the trading/research recommendations.\n\n"
             . "Investment in securities is subject to market risk, though sufficient research, attempts are made for predicting markets, but there is no surety of return or accuracy of any kind is guaranteed. Clients are recommended to consider all the research recommendation as just an opinion and make investment decision on their own. In case of any query feel free to contact us. {contact_phone}.\n\n"
             . "Regards,\n"
-            . "Priyanka Singh Proprietor of KYC Portal\n"
+            . "{owner_name} Proprietor of {company_name}\n"
             . "Sebi Registered Research Analyst\n"
             . "Reg. No. {sebi_reg_number}";
     }
@@ -63,11 +63,17 @@ class WelcomeMailHelper
             $sebiReg = 'INH000030700';
         }
 
+        $ownerName = trim((string) ($data['owner_name'] ?? Setting::get('owner_name', Setting::get('proprietor_name', 'Proprietor'))));
+        $companyName = trim((string) ($data['company_name'] ?? Setting::get('site_name', config('app.name', 'KYC Portal'))));
         $email = trim((string) ($data['email'] ?? ''));
         $password = trim((string) ($data['password'] ?? $data['generatedPassword'] ?? ''));
         $loginUrl = trim((string) ($data['login_url'] ?? $data['loginUrl'] ?? url('/client/login')));
 
         $replacements = [
+            '{owner_name}' => $ownerName,
+            '{{owner_name}}' => $ownerName,
+            '{company_name}' => $companyName,
+            '{{company_name}}' => $companyName,
             '{client_name}' => $clientName,
             '{{client_name}}' => $clientName,
             '{website_url}' => $websiteUrl,

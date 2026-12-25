@@ -197,7 +197,7 @@ trait InteractsWithClientRecords
             default => 'gray',
         };
 
-        $refId = $kyc ? ('MV-KYC-' . str_pad((string) $kyc->id, 6, '0', STR_PAD_LEFT)) : null;
+        $refId = $kyc ? ('WM-KYC-' . str_pad((string) $kyc->id, 6, '0', STR_PAD_LEFT)) : null;
 
         $timeline = [
             [

@@ -110,7 +110,7 @@ Note* If you subscribed any services with us, it means you took it from your wis
 
 Note - Our registered communication details are available on our official website and Email Id is support@kyc-portal.local please do not entertain any unauthorized number or email id even if they try to represent as KYC Portal.`;
 
-const DEFAULT_WELCOME_MAIL_SUBJECT = 'Welcome to KYC Portal - Your Client Account Details';
+const DEFAULT_WELCOME_MAIL_SUBJECT = 'Welcome to {company_name} - Your Client Account Details';
 
 const DEFAULT_WELCOME_MAIL_CONTENT = `WELCOME MAIL
 
@@ -118,7 +118,7 @@ Greetings for the day!!!!
 
 Dear Client {client_name},
 
-Priyanka Singh Proprietor of KYC Portal is a SEBI (Securities and Exchange Boards of India) registered Research Analyst having registration number: {sebi_reg_number} offering research services.
+{owner_name} Proprietor of {company_name} is a SEBI (Securities and Exchange Boards of India) registered Research Analyst having registration number: {sebi_reg_number} offering research services.
 
 You are receiving this mail as you have subscribed to our research services.
 
@@ -140,18 +140,20 @@ Disclaimer
 • I do not offer any distribution or execution services.
 • I do not share any information of our client with any third-party vendors and companies nor do we store details of customer debit and credit cards in our database.
 • All the research recommendations are based on proper technical and fundamental analysis.
-• Any profits or losses resulting from our recommendations are solely the responsibility of the client. Priyanka Singh Proprietor of KYC Portal shall not be liable for any trade losses incurred based on the research provided, and clients have no right to claim compensation for any losses under any circumstances.
+• Any profits or losses resulting from our recommendations are solely the responsibility of the client. {owner_name} Proprietor of {company_name} shall not be liable for any trade losses incurred based on the research provided, and clients have no right to claim compensation for any losses under any circumstances.
 
 Our scope of work is restricted to offering the trading/research recommendations.
 
 Investment in securities is subject to market risk, though sufficient research, attempts are made for predicting markets, but there is no surety of return or accuracy of any kind is guaranteed. Clients are recommended to consider all the research recommendation as just an opinion and make investment decision on their own. In case of any query feel free to contact us. {contact_phone}.
 
 Regards,
-Priyanka Singh Proprietor of KYC Portal
+{owner_name} Proprietor of {company_name}
 Sebi Registered Research Analyst
 Reg. No. {sebi_reg_number}`;
 
 const WELCOME_MAIL_DYNAMIC_VARIABLES = [
+  { tag: '{owner_name}', label: 'Owner Name' },
+  { tag: '{company_name}', label: 'Company Name' },
   { tag: '{client_name}', label: 'Client Name' },
   { tag: '{website_url}', label: 'Website URL' },
   { tag: '{contact_phone}', label: 'Contact Phone' },
@@ -497,11 +499,12 @@ export default function SettingsManager() {
         </div>
 
         {/* 2. SUB-TABS NAVIGATION */}
-        <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginTop: '16px', overflowX: 'auto' }}>
+        <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--border-color)', padding: '0 28px 12px 28px', marginTop: '16px', overflowX: 'auto' }}>
           {[
             { id: 'welcome_mail', label: 'Welcome Mail', icon: Mail },
             { id: 'mitc_agreement', label: 'MITC Agreement', icon: FileCheck2 },
             { id: 'general', label: 'General & Branding', icon: Globe },
+            { id: 'contact', label: 'Company Info', icon: Mail },
           ].map(tab => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -666,7 +669,7 @@ export default function SettingsManager() {
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {siteLogoState.file ? `Selected: ${siteLogoState.file.name}` : siteLogoState.previewUrl ? 'Active custom logo' : 'Default brand logo'}
+                        {siteLogoState.file ? `Selected: ${siteLogoState.file.name}` : siteLogoState.previewUrl ? '' : 'Default brand logo'}
                       </span>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <input
@@ -748,7 +751,7 @@ export default function SettingsManager() {
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {adminLogoState.file ? `Selected: ${adminLogoState.file.name}` : adminLogoState.previewUrl ? 'Active custom logo' : 'Default admin logo'}
+                        {adminLogoState.file ? `Selected: ${adminLogoState.file.name}` : adminLogoState.previewUrl ? '' : 'Default admin logo'}
                       </span>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <input
@@ -844,7 +847,7 @@ export default function SettingsManager() {
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {regularAdminLogoState.file ? `Selected: ${regularAdminLogoState.file.name}` : regularAdminLogoState.previewUrl ? 'Active custom logo' : 'Default logo'}
+                        {regularAdminLogoState.file ? `Selected: ${regularAdminLogoState.file.name}` : regularAdminLogoState.previewUrl ? '' : 'Default logo'}
                       </span>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <input
@@ -938,7 +941,7 @@ export default function SettingsManager() {
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {siteFaviconState.file ? 'Selected' : siteFaviconState.previewUrl ? 'Custom' : 'Default'}
+                        {siteFaviconState.file ? 'Selected' : siteFaviconState.previewUrl ? '' : 'Default'}
                       </span>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <input
@@ -1017,7 +1020,7 @@ export default function SettingsManager() {
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {adminFaviconState.file ? 'Selected' : adminFaviconState.previewUrl ? 'Custom' : 'Default'}
+                        {adminFaviconState.file ? 'Selected' : adminFaviconState.previewUrl ? '' : 'Default'}
                       </span>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <input
@@ -1096,7 +1099,7 @@ export default function SettingsManager() {
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {regularAdminFaviconState.file ? 'Selected' : regularAdminFaviconState.previewUrl ? 'Custom' : 'Default'}
+                        {regularAdminFaviconState.file ? 'Selected' : regularAdminFaviconState.previewUrl ? '' : 'Default'}
                       </span>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <input
@@ -1175,7 +1178,7 @@ export default function SettingsManager() {
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {siteLoaderState.file ? 'Selected' : siteLoaderState.previewUrl ? 'Custom' : 'Default mark'}
+                        {siteLoaderState.file ? 'Selected' : siteLoaderState.previewUrl ? '' : 'Default mark'}
                       </span>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <input
@@ -1259,13 +1262,49 @@ export default function SettingsManager() {
                   rows={3}
                   className="upzet-input"
                   style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
-                  placeholder="Seoni, Madhya Pradesh, 480661, India"
+                  placeholder="Enter full registered office address"
                   value={settings['company_address'] || settings['office_address'] || ''}
                   onChange={e => {
                     handleChange('company_address', e.target.value);
                     handleChange('office_address', e.target.value);
                   }}
                 />
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+                <div>
+                  <label style={{ display: 'block', fontWeight: 600, fontSize: '13px', marginBottom: '6px' }}>
+                    SEBI Registration Number
+                  </label>
+                  <input
+                    type="text"
+                    className="upzet-input font-mono"
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
+                    placeholder="INH000012345"
+                    value={settings['sebi_reg_number'] || settings['sebi_registration_no'] || ''}
+                    onChange={e => {
+                      handleChange('sebi_reg_number', e.target.value);
+                      handleChange('sebi_registration_no', e.target.value);
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontWeight: 600, fontSize: '13px', marginBottom: '6px' }}>
+                    BSE Enlistment Number
+                  </label>
+                  <input
+                    type="text"
+                    className="upzet-input font-mono"
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-app)' }}
+                    placeholder="0000"
+                    value={settings['bse_enlistment_number'] || settings['bse_enlistment_no'] || ''}
+                    onChange={e => {
+                      handleChange('bse_enlistment_number', e.target.value);
+                      handleChange('bse_enlistment_no', e.target.value);
+                    }}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -2260,6 +2299,20 @@ export default function SettingsManager() {
                   <RotateCcw size={14} />
                   <span>Reset to Default</span>
                 </button>
+              </div>
+
+              <div className="form-field-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label htmlFor="owner_name" style={{ fontSize: '13px', fontWeight: 700 }}>
+                  Owner / Proprietor Name (replaces {'{owner_name}'})
+                </label>
+                <input
+                  id="owner_name"
+                  type="text"
+                  className="upzet-input"
+                  value={settings['owner_name'] ?? ''}
+                  onChange={e => handleChange('owner_name', e.target.value)}
+                  placeholder="Enter Owner / Proprietor Name..."
+                />
               </div>
 
               <div className="form-field-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

@@ -144,7 +144,7 @@ class AuthEmailService
             return false;
         }
 
-        $refId = 'MV-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
+        $refId = 'WM-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
 
         try {
             Mail::to($target)->send(
@@ -181,7 +181,7 @@ class AuthEmailService
             return false;
         }
 
-        $refId = 'MV-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
+        $refId = 'WM-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
 
         try {
             Mail::to($mitc->email)->send(

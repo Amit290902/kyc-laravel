@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useRef, useCallback, type FormEvent } from 'react';
 import {
@@ -38,7 +38,7 @@ import { formatDate, formatDob, initials } from '@/lib/format';
 import type { ClientUser, KycProfile, MitcProfile } from '@/lib/types';
 
 const formatDateTime = (val?: string | null) => {
-  if (!val) return '—';
+  if (!val) return 'â€”';
   try {
     return new Intl.DateTimeFormat('en-IN', {
       day: '2-digit',
@@ -316,13 +316,13 @@ export default function ClientMitcTab({
       mitcTemplate ||
       `MOST IMPORTANT TERMS AND CONDITIONS (MITC) AGREEMENT\n\n` +
       `This Most Important Terms and Conditions (MITC) Agreement is entered into between KYC Portal and the Client:\n\n` +
-      `• Full Legal Name       : {user_name}\n` +
-      `• Father's Name         : {fathers_name}\n` +
-      `• Date of Birth         : {dob}\n` +
-      `• PAN Card Number       : {pan_number}\n` +
-      `• Registered Mobile     : {mobile}\n` +
-      `• Registered Email      : {email}\n` +
-      `• Residential Address   : {address}\n\n` +
+      `â€¢ Full Legal Name       : {user_name}\n` +
+      `â€¢ Father's Name         : {fathers_name}\n` +
+      `â€¢ Date of Birth         : {dob}\n` +
+      `â€¢ PAN Card Number       : {pan_number}\n` +
+      `â€¢ Registered Mobile     : {mobile}\n` +
+      `â€¢ Registered Email      : {email}\n` +
+      `â€¢ Residential Address   : {address}\n\n` +
       `1. SEBI Regulatory Compliance: Research recommendations are strictly non-discretionary. KYC Portal does NOT offer guaranteed returns or fund management.\n` +
       `2. Risk Disclosure: Equities and derivatives involve substantial market risk.\n` +
       `3. Client Signature: [Digitally Signed by {user_name}]\n\n` +
@@ -330,12 +330,12 @@ export default function ClientMitcTab({
 
     const replacements: Record<string, string> = {
       '{user_name}': fullName || user?.name || 'Client',
-      '{fathers_name}': fatherName || '—',
-      '{dob}': dob ? formatDob(dob) : '—',
-      '{mobile}': mobile || user?.phone || '—',
-      '{email}': email || user?.email || '—',
-      '{pan_number}': pan ? pan.toUpperCase() : '—',
-      '{address}': address || '—',
+      '{fathers_name}': fatherName || 'â€”',
+      '{dob}': dob ? formatDob(dob) : 'â€”',
+      '{mobile}': mobile || user?.phone || 'â€”',
+      '{email}': email || user?.email || 'â€”',
+      '{pan_number}': pan ? pan.toUpperCase() : 'â€”',
+      '{address}': address || 'â€”',
       '{agreement_date}': new Date().toLocaleDateString('en-IN'),
       '{signature}': `[Digitally Signed via Specimen Signature Attached by ${fullName || user?.name || 'Client'}]`,
     };
@@ -479,7 +479,7 @@ export default function ClientMitcTab({
       <div className="upzet-users-view" style={{ minHeight: '340px', display: 'grid', placeItems: 'center' }}>
         <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
           <RefreshCw size={28} className="rotating" style={{ margin: '0 auto 12px', color: '#c8a050' }} />
-          <p style={{ fontSize: '14px', margin: 0 }}>Loading MITC compliance records…</p>
+          <p style={{ fontSize: '14px', margin: 0 }}>Loading MITC compliance recordsâ€¦</p>
         </div>
       </div>
     );
@@ -493,7 +493,7 @@ export default function ClientMitcTab({
 
   // If MITC is under review, show the exact pending review card layout matching KYC
   if (hasExisting && !isEditingRejected && isPending) {
-    const refId = 'MV-MITC-' + String(mitcProfile.id).padStart(6, '0');
+    const refId = 'WM-MITC-' + String(mitcProfile.id).padStart(6, '0');
 
     return (
       <div className="upzet-users-view">
@@ -563,7 +563,7 @@ export default function ClientMitcTab({
 
   // If already submitted and verified: Render the full ditto MITC Show Page matching admin panel
   if (hasExisting && !isEditingRejected && isVerified) {
-    const refId = 'MV-MITC-' + String(mitcProfile.id).padStart(6, '0');
+    const refId = 'WM-MITC-' + String(mitcProfile.id).padStart(6, '0');
     const directAgreementUrl = mitcProfile.download_url || mitcProfile.file_url || (mitcProfile.agreement_document ? (mitcProfile.agreement_document.startsWith('http') ? mitcProfile.agreement_document : `/storage/${mitcProfile.agreement_document}`) : null);
     const agreementPdfUrl = directAgreementUrl || getSecureUrl('/api/client/mitc/document/agreement-pdf');
     const agreementPreviewUrl = getSecureUrl('/api/client/mitc/document/agreement-pdf?preview=1');
@@ -700,7 +700,7 @@ export default function ClientMitcTab({
             </div>
 
             <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 4px', color: 'var(--text-main, #0f172a)' }}>
-              {mitcProfile.full_name || '—'}
+              {mitcProfile.full_name || 'â€”'}
             </h3>
             <p style={{ fontSize: '13px', color: 'var(--text-muted, #64748b)', margin: '0 0 16px' }}>
               {mitcProfile.email || 'No email registered'}
@@ -709,12 +709,12 @@ export default function ClientMitcTab({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', textAlign: 'left', fontSize: '13px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: 'var(--text-muted, #64748b)' }}>Mobile Phone</span>
-                <strong style={{ color: 'var(--text-main, #0f172a)' }}>{mitcProfile.mobile || '—'}</strong>
+                <strong style={{ color: 'var(--text-main, #0f172a)' }}>{mitcProfile.mobile || 'â€”'}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: 'var(--text-muted, #64748b)' }}>PAN Number</span>
                 <strong style={{ fontFamily: 'monospace', color: 'var(--text-main, #0f172a)' }}>
-                  {mitcProfile.pan_number || '—'}
+                  {mitcProfile.pan_number || 'â€”'}
                 </strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -865,11 +865,11 @@ export default function ClientMitcTab({
                   </div>
                   <div className="detail-item">
                     <small style={{ color: 'var(--text-muted, #64748b)' }}>Mobile Phone</small>
-                    <p style={{ fontWeight: 600 }}>{mitcProfile.mobile || '—'}</p>
+                    <p style={{ fontWeight: 600 }}>{mitcProfile.mobile || 'â€”'}</p>
                   </div>
                   <div className="detail-item">
                     <small style={{ color: 'var(--text-muted, #64748b)' }}>Email Address</small>
-                    <p style={{ fontWeight: 600 }}>{mitcProfile.email || '—'}</p>
+                    <p style={{ fontWeight: 600 }}>{mitcProfile.email || 'â€”'}</p>
                   </div>
                   <div className="detail-item" style={{ gridColumn: 'span 2' }}>
                     <small style={{ color: 'var(--text-muted, #64748b)' }}>Residential Address</small>
@@ -1001,13 +1001,13 @@ export default function ClientMitcTab({
                   <div className="detail-item">
                     <small style={{ color: 'var(--text-muted, #64748b)' }}>Agreement Preview Accepted</small>
                     <p style={{ fontWeight: 600, color: mitcProfile.agreement_preview_accepted ? '#15803d' : '#b45309' }}>
-                      {mitcProfile.agreement_preview_accepted ? '✓ Confirmed & Accepted Online' : 'Pending / Not Recorded'}
+                      {mitcProfile.agreement_preview_accepted ? 'âœ“ Confirmed & Accepted Online' : 'Pending / Not Recorded'}
                     </p>
                   </div>
                   <div className="detail-item">
                     <small style={{ color: 'var(--text-muted, #64748b)' }}>Privacy Policy Accepted</small>
                     <p style={{ fontWeight: 600, color: mitcProfile.privacy_policy_accepted ? '#15803d' : '#b45309' }}>
-                      {mitcProfile.privacy_policy_accepted ? '✓ Confirmed & Accepted Online' : 'Pending / Not Recorded'}
+                      {mitcProfile.privacy_policy_accepted ? 'âœ“ Confirmed & Accepted Online' : 'Pending / Not Recorded'}
                     </p>
                   </div>
                   <div className="detail-item">
@@ -1016,7 +1016,7 @@ export default function ClientMitcTab({
                   </div>
                   <div className="detail-item">
                     <small style={{ color: 'var(--text-muted, #64748b)' }}>Submitter IP Address</small>
-                    <p style={{ fontWeight: 600, fontFamily: 'monospace' }}>{mitcProfile.ip_address || '—'}</p>
+                    <p style={{ fontWeight: 600, fontFamily: 'monospace' }}>{mitcProfile.ip_address || 'â€”'}</p>
                   </div>
                   <div className="detail-item" style={{ gridColumn: 'span 2' }}>
                     <small style={{ color: 'var(--text-muted, #64748b)' }}>Device / User Agent</small>
@@ -1283,7 +1283,7 @@ export default function ClientMitcTab({
 
   // If already submitted and requires revision (rejected status)
   if (hasExisting && !isEditingRejected && isRejected) {
-    const refId = 'MV-MITC-' + String(mitcProfile.id).padStart(6, '0');
+    const refId = 'WM-MITC-' + String(mitcProfile.id).padStart(6, '0');
 
     return (
       <div className="upzet-users-view">
@@ -1404,7 +1404,7 @@ export default function ClientMitcTab({
               fontWeight: 700,
             }}
           >
-            {step > 1 ? '✓' : '1'}
+            {step > 1 ? 'âœ“' : '1'}
           </span>
           <span>1. Applicant Details</span>
         </div>
@@ -1490,7 +1490,7 @@ export default function ClientMitcTab({
                             borderRadius: '12px',
                           }}
                         >
-                          <span>👤</span>
+                          <span>ðŸ‘¤</span>
                           <span>{detectedUser.name || detectedUser.full_name || 'Client'}</span>
                         </span>
                         <button
@@ -1694,7 +1694,7 @@ export default function ClientMitcTab({
 
                     {signatureFile ? (
                       <div className="mitc-file-attached" style={{ padding: '6px 10px' }}>
-                        <div className="mitc-file-badge">✓ Attached</div>
+                        <div className="mitc-file-badge">âœ“ Attached</div>
                         <div className="mitc-file-thumb">
                           {signaturePreviewUrl ? (
                             <img
@@ -1719,7 +1719,7 @@ export default function ClientMitcTab({
                       </div>
                     ) : mitcProfile?.signature_image ? (
                       <div className="mitc-file-attached" style={{ padding: '6px 10px' }}>
-                        <div className="mitc-file-badge">✓ On File</div>
+                        <div className="mitc-file-badge">âœ“ On File</div>
                         <div className="mitc-file-thumb">
                           <FileText size={24} className="text-emerald-500" />
                         </div>
@@ -1799,11 +1799,11 @@ export default function ClientMitcTab({
                 </div>
                 <div>
                   <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: '11px' }}>Mobile &amp; Email</span>
-                  <span style={{ color: 'var(--text-main)' }}>{mobile} • {email}</span>
+                  <span style={{ color: 'var(--text-main)' }}>{mobile} â€¢ {email}</span>
                 </div>
                 <div>
                   <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: '11px' }}>Signature Attached</span>
-                  <span style={{ color: '#10b981', fontWeight: 600 }}>✓ Attached</span>
+                  <span style={{ color: '#10b981', fontWeight: 600 }}>âœ“ Attached</span>
                 </div>
               </div>
             </div>
@@ -1837,7 +1837,7 @@ export default function ClientMitcTab({
                   onClick={() => setAgreementAccordionOpen(o => !o)}
                   style={{ fontSize: '12.5px', padding: '6px 14px' }}
                 >
-                  {agreementAccordionOpen ? 'Hide Agreement ↑' : 'View Agreement ↓'}
+                  {agreementAccordionOpen ? 'Hide Agreement â†‘' : 'View Agreement â†“'}
                 </button>
               </div>
 
@@ -1920,7 +1920,7 @@ export default function ClientMitcTab({
                 {submitting ? (
                   <>
                     <span className="upzet-spinner-sm" />
-                    <span>Submitting Agreement…</span>
+                    <span>Submitting Agreementâ€¦</span>
                   </>
                 ) : (
                   <>

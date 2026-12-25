@@ -266,7 +266,7 @@ export default function AdminPanel({
   portalType = 'super_admin',
 }: AdminPanelProps = {}) {
   const isRegularAdminPortal = portalType === 'admin';
-  const superAdminSecretRoute = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK';
+  const superAdminSecretRoute = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'R7pQmLxN2VKa';
   const regularAdminSecretRoute = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'bRkXwTnVzP';
   const activeSecretRoute = isRegularAdminPortal ? regularAdminSecretRoute : superAdminSecretRoute;
   const [admin, setAdmin] = useState<Admin | null>(null);
@@ -634,7 +634,7 @@ export default function AdminPanel({
   const applyRouteFromUrl = useCallback(async () => {
     if (typeof window === 'undefined') return;
     const pathname = window.location.pathname;
-    const secretCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK';
+    const secretCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'R7pQmLxN2VKa';
     const regularSecretCode = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'bRkXwTnVzP';
     const normalizeSecret = (val: string) => val.replace(/[lL]/g, 'I').toLowerCase().trim();
 
@@ -1044,7 +1044,7 @@ export default function AdminPanel({
   useEffect(() => {
     if (admin) {
       const path = window.location.pathname.replace(/^\/|\/$/g, '');
-      const secretCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK';
+      const secretCode = process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'R7pQmLxN2VKa';
       const regularSecretCode = process.env.NEXT_PUBLIC_ADMIN_PANEL_ROUTE_CODE || 'bRkXwTnVzP';
       const normalizeSecret = (val: string) => val.replace(/[lL]/g, 'I').toLowerCase().trim();
       const firstSegment = path.split('/')[0] || '';
@@ -2298,7 +2298,14 @@ export default function AdminPanel({
               >
                 <span className="profile-avatar">{initials(admin.name)}</span>
                 <span className="profile-name">{admin.name || 'Kevin'}</span>
-                <ChevIcon size={14} isOpen={userDropdownOpen} className="profile-arrow" />
+                <ChevronDown
+                  size={14}
+                  className="profile-arrow"
+                  style={{
+                    transform: userDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 0.2s ease',
+                  }}
+                />
               </button>
 
               {userDropdownOpen && (
@@ -2341,9 +2348,9 @@ export default function AdminPanel({
                         onClick={async () => {
                           try {
                             await exitSuperAdminImpersonation();
-                            window.location.href = `/${process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK'}/admins`;
+                            window.location.href = `/${process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'R7pQmLxN2VKa'}/admins`;
                           } catch {
-                            window.location.href = `/${process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'mYtQpWvNzK'}/admins`;
+                            window.location.href = `/${process.env.NEXT_PUBLIC_ADMIN_ROUTE_CODE || 'R7pQmLxN2VKa'}/admins`;
                           }
                         }}
                       >
@@ -2353,19 +2360,6 @@ export default function AdminPanel({
                       <hr />
                     </>
                   )}
-                  <button
-                    type="button"
-                    className="dropdown-menu-item"
-                    onClick={() => {
-                      setCurrentTab('settings');
-                      setUserDropdownOpen(false);
-                      syncUrl('settings');
-                    }}
-                  >
-                    <Settings size={15} />
-                    <span>Settings</span>
-                  </button>
-                  <hr />
                   <button
                     type="button"
                     className="dropdown-menu-item text-danger"
@@ -2507,27 +2501,27 @@ export default function AdminPanel({
                     }}
                   />
                   <SuperAdminMetricCard
-                    label="Advisory Services"
-                    value={topActiveServicesCount}
-                    detail={`${topTotalServicesCount} Total Services`}
-                    icon={Briefcase}
+                    label="Registered Clients"
+                    value={topTotalUsersCount}
+                    detail={`${topActiveUsersCount} Active • ${topPendingUsersCount} Pending`}
+                    icon={Users}
                     theme="theme-cyan"
-                    title="Click to view Services"
+                    title="Click to view Registered Clients"
                     onClick={() => {
-                      setCurrentTab('services');
-                      syncUrl('services');
+                      setCurrentTab('users');
+                      syncUrl('users');
                     }}
                   />
                   <SuperAdminMetricCard
-                    label="Service Pricing"
-                    value={topTotalPricingsCount}
-                    detail="Active website pricing plans"
-                    icon={CreditCard}
+                    label="MITC Agreements"
+                    value={topTotalMitcCount}
+                    detail={`${topAcceptedMitcCount} Verified • ${topPendingMitcCount} Pending`}
+                    icon={ShieldCheck}
                     theme="theme-light-yellow"
-                    title="Click to view Service Pricing"
+                    title="Click to view MITC Profiles"
                     onClick={() => {
-                      setCurrentTab('service-pricings');
-                      syncUrl('service-pricings');
+                      setCurrentTab('mitc');
+                      syncUrl('mitc-profiles');
                     }}
                   />
                 </SuperAdminMetricGrid>
@@ -2834,24 +2828,24 @@ export default function AdminPanel({
                       </div>
                     )}
 
-                    {/* Right Card: Advisory Services & Website Catalog */}
-                    {canServices && (
+                    {/* Right Card: Clients & MITC Compliance */}
+                    {(canUsers || canMitc) && (
                       <div className="upzet-card">
                         <div className="card-header-flex">
                           <div>
-                            <h3>Research Advisory &amp; Services</h3>
-                            <p className="card-subtitle">Active offerings, pricing tiers and publications</p>
+                            <h3>Clients &amp; MITC Compliance</h3>
+                            <p className="card-subtitle">Registered clients, MITC agreements and CRM messaging</p>
                           </div>
                           <button
                             type="button"
                             className="upzet-btn-secondary"
                             style={{ padding: '6px 12px', fontSize: '12px' }}
                             onClick={() => {
-                              setCurrentTab('services');
-                              syncUrl('services');
+                              setCurrentTab('users');
+                              syncUrl('users');
                             }}
                           >
-                            Manage Services →
+                            Manage Clients →
                           </button>
                         </div>
 
@@ -2865,46 +2859,20 @@ export default function AdminPanel({
                               cursor: 'pointer',
                             }}
                             onClick={() => {
-                              setCurrentTab('services');
-                              syncUrl('services');
+                              setCurrentTab('users');
+                              syncUrl('users');
                             }}
                           >
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb', display: 'grid', placeItems: 'center' }}>
-                                <Briefcase size={16} />
+                              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#eff6ff', color: '#4f46e5', display: 'grid', placeItems: 'center' }}>
+                                <Users size={16} />
                               </div>
-                              <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Advisory Services</span>
+                              <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Registered Clients</span>
                             </div>
                             <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                              {activeServicesCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>/ {totalServicesCount} Active</span>
+                              {activeUsersCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>/ {totalUsersCount} Active</span>
                             </div>
                           </div>
-
-                          {!isSuperAdmin && (
-                            <div
-                              style={{
-                                background: 'var(--bg-app)',
-                                border: '1px solid var(--border-color)',
-                                borderRadius: '10px',
-                                padding: '16px',
-                                cursor: 'pointer',
-                              }}
-                              onClick={() => {
-                                setCurrentTab('service-categories');
-                                syncUrl('service-categories');
-                              }}
-                            >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f0fdf4', color: '#16a34a', display: 'grid', placeItems: 'center' }}>
-                                  <FolderTree size={16} />
-                                </div>
-                                <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Service Categories</span>
-                              </div>
-                              <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                                {totalCategoriesCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>Categories</span>
-                              </div>
-                            </div>
-                          )}
 
                           <div
                             style={{
@@ -2915,46 +2883,20 @@ export default function AdminPanel({
                               cursor: 'pointer',
                             }}
                             onClick={() => {
-                              setCurrentTab('service-pricings');
-                              syncUrl('service-pricings');
+                              setCurrentTab('mitc');
+                              syncUrl('mitc-profiles');
                             }}
                           >
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fef3c7', color: '#d97706', display: 'grid', placeItems: 'center' }}>
-                                <CreditCard size={16} />
+                              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f0fdf4', color: '#16a34a', display: 'grid', placeItems: 'center' }}>
+                                <ShieldCheck size={16} />
                               </div>
-                              <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Pricing Tiers</span>
+                              <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>MITC Agreements</span>
                             </div>
                             <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                              {totalPricingsCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>Plans</span>
+                              {acceptedMitcCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>/ {totalMitcCount} Verified</span>
                             </div>
                           </div>
-
-                          {!isSuperAdmin && (
-                            <div
-                              style={{
-                                background: 'var(--bg-app)',
-                                border: '1px solid var(--border-color)',
-                                borderRadius: '10px',
-                                padding: '16px',
-                                cursor: 'pointer',
-                              }}
-                              onClick={() => {
-                                setCurrentTab('blog');
-                                syncUrl('blog');
-                              }}
-                            >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fae8ff', color: '#a855f7', display: 'grid', placeItems: 'center' }}>
-                                  <BookOpen size={16} />
-                                </div>
-                                <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Research Articles</span>
-                              </div>
-                              <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                                {totalBlogsCount} <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-muted)' }}>Published</span>
-                              </div>
-                            </div>
-                          )}
                         </div>
 
                         <div style={{ display: 'flex', gap: '10px', marginTop: '16px', flexWrap: 'wrap' }}>
@@ -2963,23 +2905,22 @@ export default function AdminPanel({
                             className="upzet-btn-primary"
                             style={{ padding: '8px 16px', fontSize: '12.5px' }}
                             onClick={() => {
-                              setCurrentTab('services');
-                              setServiceSubView('create');
-                              syncUrl('services');
+                              setCurrentTab('mitc');
+                              syncUrl('mitc-profiles');
                             }}
                           >
-                            <Plus size={14} /> Add Service
+                            <FileCheck2 size={14} /> View MITC Profiles
                           </button>
                           <button
                             type="button"
                             className="upzet-btn-secondary"
                             style={{ padding: '8px 16px', fontSize: '12.5px' }}
                             onClick={() => {
-                              setCurrentTab('service-pricings');
-                              syncUrl('service-pricings');
+                              setCurrentTab('send-messages');
+                              syncUrl('messages');
                             }}
                           >
-                            <CreditCard size={14} /> Configure Pricing
+                            <Mail size={14} /> Client Messages
                           </button>
                         </div>
                       </div>

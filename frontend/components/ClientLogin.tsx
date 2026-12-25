@@ -7,7 +7,6 @@ import { ArrowIcon } from '@/components/ui/skiper-ui/skiper99';
 import { SkiperInput, SkiperOtpDigit } from '@/components/v1/skiper68';
 import { clientApi, ClientApiError, clientErrorMessage, setClientToken } from '@/lib/clientApi';
 import { toast } from '@/lib/alerts';
-import MarketStreamShowcase from './MarketStreamShowcase';
 import type { ClientUser, ApiResult, LoginOtpData, FieldErrors } from '@/lib/types';
 
 interface ClientLoginProps {
@@ -83,7 +82,7 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
     setNoticeMessage(null);
 
     try {
-      const result = await clientApi<ApiResult<LoginOtpData>>('/login', {
+      const result = await clientApi<ApiResult<LoginOtpData & ClientUser & { token?: string }>>('/login', {
         method: 'POST',
         body: JSON.stringify({ email, password }),
       });
@@ -102,6 +101,17 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
         setTimeout(() => {
           inputRefs[0].current?.focus();
         }, 150);
+      } else if (result?.data?.token) {
+        try {
+          localStorage.removeItem('admin_impersonating');
+          localStorage.removeItem('impersonated_user_name');
+          localStorage.removeItem('impersonated_user_id');
+          sessionStorage.removeItem('admin_impersonating');
+          document.cookie = 'admin_impersonating=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+        } catch {}
+        setClientToken(result.data.token);
+        void toast(result?.message || 'Login successful!');
+        onLogin(result.data);
       }
     } catch (error) {
       const errMsg = clientErrorMessage(error);
@@ -257,9 +267,16 @@ export default function ClientLogin({ onLogin, logo }: ClientLoginProps) {
 
       <div className="spectrum-login-main-layout">
         <div className="spectrum-login-split-container">
-          {/* Left Column: 3D Perspective Market Cards Stream (Unfold Format with KYC Portal Data) */}
+          {/* Left Column: Client Portal Banner Image */}
           <div className="spectrum-showcase-column">
-            <MarketStreamShowcase />
+            <div className="portal-login-banner-card">
+              <img
+                src="/admin-app/login-assets/client-login-banner.png"
+                alt="Client Portal"
+                className="portal-login-banner-img"
+                loading="eager"
+              />
+            </div>
           </div>
 
           {/* Right Column: Existing Login Form (Unchanged UI and Backend Connection) */}

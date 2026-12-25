@@ -20,11 +20,10 @@ export default function Avatar({ user, large = false }: { user: User; large?: bo
         justifyContent: 'center',
         overflow: 'hidden',
         flexShrink: 0,
-        background: '#ecfdf5',
-        color: '#059669',
+        background: 'rgba(79, 70, 229, 0.1)',
+        color: '#4f46e5',
         fontWeight: 700,
         fontSize: large ? 24 : 12,
-        border: '1px solid var(--border-color)',
         verticalAlign: 'middle',
       }}
     >

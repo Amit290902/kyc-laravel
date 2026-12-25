@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import {
@@ -47,7 +47,7 @@ export default function KycProfileShowView({
   canEdit = true,
   canDelete = true,
 }: KycProfileShowViewProps) {
-  const [activeTab, setActiveTab] = useState<'profile' | 'documents' | 'verification'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'documents'>('profile');
   const [previewModalDoc, setPreviewModalDoc] = useState<{ title: string; url: string; type: string } | null>(null);
   const [zoomScale, setZoomScale] = useState<number>(1);
 
@@ -65,14 +65,10 @@ export default function KycProfileShowView({
       Boolean(digioVerifiedAt));
 
   const panFrontUrl = profile.pan_document_url;
-  const panBackUrl = profile.pan_back_url || profile.pan_back_image_url;
   const aadhaarFrontUrl = profile.aadhaar_front_url || profile.aadhaar_front_image_url;
   const aadhaarBackUrl = profile.aadhaar_back_url || profile.aadhaar_back_image_url;
   const signatureUrl = (profile as any).signature_url || (profile as any).signature_image_url || null;
-  const aadhaarPhotoUrl = (profile as any).aadhaar_photo_url || null;
-  const videoUrl = (profile as any).video_url || null;
-  const uploadedCount = [panFrontUrl, panBackUrl, aadhaarFrontUrl, aadhaarBackUrl].filter(Boolean).length;
-  const verificationCount = [aadhaarPhotoUrl, videoUrl].filter(Boolean).length;
+  const uploadedCount = [panFrontUrl, aadhaarFrontUrl, aadhaarBackUrl, signatureUrl].filter(Boolean).length;
 
   const renderMediaCard = (doc: { key: string; title: string; url: string | null | undefined; tag: string }) => (
     <div
@@ -98,8 +94,8 @@ export default function KycProfileShowView({
             style={{
               fontSize: '11px',
               fontWeight: 600,
-              color: '#0d9488',
-              background: '#f0fdfa',
+              color: 'var(--primary-indigo, #4F46E5)',
+              background: '#eef2ff',
               padding: '2px 7px',
               borderRadius: '4px',
             }}
@@ -163,7 +159,7 @@ export default function KycProfileShowView({
           >
             {doc.url.toLowerCase().endsWith('.pdf') ? (
               <div style={{ textAlign: 'center', color: '#94a3b8', padding: '12px' }}>
-                <FileText size={34} style={{ margin: '0 auto 6px', color: '#0d9488' }} />
+                <FileText size={34} style={{ margin: '0 auto 6px', color: 'var(--primary-indigo, #4F46E5)' }} />
                 <div style={{ fontSize: '12px', fontWeight: 600, color: '#f8fafc' }}>PDF Document</div>
                 <div style={{ fontSize: '11px', color: '#94a3b8' }}>Click for fullscreen preview</div>
               </div>
@@ -297,14 +293,14 @@ export default function KycProfileShowView({
               height: '88px',
               borderRadius: '50%',
               margin: '0 auto 16px',
-              border: '3px solid #0d9488',
+              border: '3px solid var(--primary-indigo, #4F46E5)',
               overflow: 'hidden',
               display: 'grid',
               placeItems: 'center',
-              background: '#f0fdfa',
+              background: '#eef2ff',
               fontSize: '28px',
               fontWeight: 700,
-              color: '#0d9488',
+              color: 'var(--primary-indigo, #4F46E5)',
             }}
           >
             <span>{initials(displayName)}</span>
@@ -332,7 +328,7 @@ export default function KycProfileShowView({
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Calendar size={16} className="text-muted" />
-              <span>Submitted {profile.created_at ? formatDate(profile.created_at) : 'â€”'}</span>
+              <span>Submitted {profile.created_at ? formatDate(profile.created_at) : '—'}</span>
             </div>
           </div>
 
@@ -410,10 +406,10 @@ export default function KycProfileShowView({
                 borderRadius: '8px',
                 fontSize: '13.5px',
                 fontWeight: activeTab === 'profile' ? 700 : 500,
-                backgroundColor: activeTab === 'profile' ? '#0d9488' : 'var(--bg-card, #f8fafc)',
+                backgroundColor: activeTab === 'profile' ? 'var(--primary-indigo, #4F46E5)' : 'var(--bg-card, #f8fafc)',
                 color: activeTab === 'profile' ? '#ffffff' : 'var(--text-muted, #475569)',
-                border: activeTab === 'profile' ? '1px solid #0d9488' : '1px solid var(--border-color, #cbd5e1)',
-                boxShadow: activeTab === 'profile' ? '0 3px 8px rgba(13, 148, 136, 0.28)' : 'none',
+                border: activeTab === 'profile' ? '1px solid var(--primary-indigo, #4F46E5)' : '1px solid var(--border-color, #cbd5e1)',
+                boxShadow: activeTab === 'profile' ? '0 3px 8px rgba(79, 70, 229, 0.28)' : 'none',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
               }}
@@ -444,10 +440,10 @@ export default function KycProfileShowView({
                 borderRadius: '8px',
                 fontSize: '13.5px',
                 fontWeight: activeTab === 'documents' ? 700 : 500,
-                backgroundColor: activeTab === 'documents' ? '#0d9488' : 'var(--bg-card, #f8fafc)',
+                backgroundColor: activeTab === 'documents' ? 'var(--primary-indigo, #4F46E5)' : 'var(--bg-card, #f8fafc)',
                 color: activeTab === 'documents' ? '#ffffff' : 'var(--text-muted, #475569)',
-                border: activeTab === 'documents' ? '1px solid #0d9488' : '1px solid var(--border-color, #cbd5e1)',
-                boxShadow: activeTab === 'documents' ? '0 3px 8px rgba(13, 148, 136, 0.28)' : 'none',
+                border: activeTab === 'documents' ? '1px solid var(--primary-indigo, #4F46E5)' : '1px solid var(--border-color, #cbd5e1)',
+                boxShadow: activeTab === 'documents' ? '0 3px 8px rgba(79, 70, 229, 0.28)' : 'none',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
               }}
@@ -468,6 +464,7 @@ export default function KycProfileShowView({
               </span>
             </button>
 
+            {/* Selfie & Video Verification is intentionally disabled for the client release.
             <button
               type="button"
               onClick={() => setActiveTab('verification')}
@@ -502,13 +499,14 @@ export default function KycProfileShowView({
                 {verificationCount}/2
               </span>
             </button>
+            */}
           </div>
 
           {/* Tab 1: Personal & Identity */}
           {activeTab === 'profile' && (
             <div className="upzet-card" style={{ padding: '24px' }}>
               <h4 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ShieldCheck size={18} className="text-teal-600" />
+                <ShieldCheck size={18} style={{ color: 'var(--primary-indigo, #4F46E5)' }} />
                 <span>Identity &amp; Regulatory Credentials</span>
               </h4>
 
@@ -530,7 +528,7 @@ export default function KycProfileShowView({
                 <div className="detail-item">
                   <small style={{ color: 'var(--text-muted, #64748b)' }}>Gender &amp; Marital Status</small>
                   <p style={{ fontWeight: 600 }}>
-                    {profile.gender || 'â€”'} / {profile.marital_status || 'â€”'}
+                    {profile.gender || '—'} / {profile.marital_status || '—'}
                   </p>
                 </div>
                 <div className="detail-item">
@@ -546,7 +544,7 @@ export default function KycProfileShowView({
               <hr style={{ borderColor: 'var(--border-color, #e2e8f0)', margin: '20px 0' }} />
 
               <h4 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <MapPin size={18} className="text-teal-600" />
+                <MapPin size={18} style={{ color: 'var(--primary-indigo, #4F46E5)' }} />
                 <span>Address Information</span>
               </h4>
 
@@ -561,13 +559,13 @@ export default function KycProfileShowView({
                 <div className="detail-item">
                   <small style={{ color: 'var(--text-muted, #64748b)' }}>City &amp; State</small>
                   <p style={{ fontWeight: 600 }}>
-                    {profile.city || 'â€”'}, {profile.state || 'â€”'}
+                    {profile.city || '—'}, {profile.state || '—'}
                   </p>
                 </div>
                 <div className="detail-item">
                   <small style={{ color: 'var(--text-muted, #64748b)' }}>Pincode &amp; Country</small>
                   <p style={{ fontWeight: 600 }}>
-                    {profile.pincode || 'â€”'} ({profile.country || 'India'})
+                    {profile.pincode || '—'} ({profile.country || 'India'})
                   </p>
                 </div>
               </div>
@@ -575,7 +573,7 @@ export default function KycProfileShowView({
               <hr style={{ borderColor: 'var(--border-color, #e2e8f0)', margin: '20px 0' }} />
 
               <h4 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Briefcase size={18} className="text-teal-600" />
+                <Briefcase size={18} style={{ color: 'var(--primary-indigo, #4F46E5)' }} />
                 <span>Financial &amp; Risk Profiling</span>
               </h4>
 
@@ -601,15 +599,22 @@ export default function KycProfileShowView({
               <hr style={{ borderColor: 'var(--border-color, #e2e8f0)', margin: '20px 0' }} />
 
               <h4 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ShieldCheck size={18} className="text-teal-600" />
+                <ShieldCheck size={18} style={{ color: 'var(--primary-indigo, #4F46E5)' }} />
                 <span>SEBI Regulatory Undertaking &amp; Audit Trail</span>
               </h4>
 
               <div className="user-detail-2col-grid">
                 <div className="detail-item">
                   <small style={{ color: 'var(--text-muted, #64748b)' }}>Statutory Declaration Status</small>
-                  <p style={{ fontWeight: 600, color: '#15803d' }}>
-                    {profile.declaration_accepted !== false ? 'âœ“ Signed & Acknowledged Online' : 'Pending Declaration'}
+                  <p style={{ fontWeight: 600, color: '#15803d', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    {profile.declaration_accepted !== false ? (
+                      <>
+                        <CheckCircle size={15} />
+                        <span>Signed &amp; Acknowledged Online</span>
+                      </>
+                    ) : (
+                      'Pending Declaration'
+                    )}
                   </p>
                 </div>
                 <div className="detail-item">
@@ -619,12 +624,12 @@ export default function KycProfileShowView({
                       ? formatDate(profile.declaration_accepted_at)
                       : profile.created_at
                         ? formatDate(profile.created_at)
-                        : 'â€”'}
+                        : '—'}
                   </p>
                 </div>
                 <div className="detail-item">
                   <small style={{ color: 'var(--text-muted, #64748b)' }}>Submitter IP Address</small>
-                  <p style={{ fontWeight: 600, fontFamily: 'monospace' }}>{profile.ip_address || 'â€”'}</p>
+                  <p style={{ fontWeight: 600, fontFamily: 'monospace' }}>{profile.ip_address || '—'}</p>
                 </div>
                 <div className="detail-item">
                   <small style={{ color: 'var(--text-muted, #64748b)' }}>Device / User Agent</small>
@@ -641,7 +646,7 @@ export default function KycProfileShowView({
             <div className="upzet-card" style={{ padding: '24px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
                 <h4 style={{ fontSize: '16px', fontWeight: 600, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <FileText size={18} className="text-teal-600" />
+                <FileText size={18} style={{ color: 'var(--primary-indigo, #4F46E5)' }} />
                   <span>Uploaded KYC Verification Documents</span>
                 </h4>
                 <span style={{ fontSize: '12px', color: '#64748b' }}>
@@ -651,18 +656,6 @@ export default function KycProfileShowView({
 
               <div className="kyc-docs-grid">
                 {[
-                  {
-                    key: 'pan_front',
-                    title: 'PAN Card (Front)',
-                    url: panFrontUrl,
-                    tag: 'Primary Identity Proof',
-                  },
-                  {
-                    key: 'pan_back',
-                    title: 'PAN Card (Back)',
-                    url: panBackUrl,
-                    tag: 'Primary Identity Proof',
-                  },
                   {
                     key: 'aadhaar_front',
                     title: 'Aadhaar Card (Front)',
@@ -676,6 +669,12 @@ export default function KycProfileShowView({
                     tag: 'Address / UID Proof',
                   },
                   {
+                    key: 'pan_front',
+                    title: 'PAN Card (Front)',
+                    url: panFrontUrl,
+                    tag: 'Primary Identity Proof',
+                  },
+                  {
                     key: 'signature',
                     title: 'Specimen Signature',
                     url: signatureUrl,
@@ -686,7 +685,7 @@ export default function KycProfileShowView({
             </div>
           )}
 
-          {/* Tab 3: Selfie & Video Verification */}
+          {/* Selfie & Video Verification remains disabled for this release.
           {activeTab === 'verification' && (
             <div className="upzet-card" style={{ padding: '24px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
@@ -717,6 +716,7 @@ export default function KycProfileShowView({
               </div>
             </div>
           )}
+          */}
         </div>
       </div>
 
@@ -770,7 +770,7 @@ export default function KycProfileShowView({
                     width: '32px',
                     height: '32px',
                     borderRadius: '8px',
-                    background: '#0d9488',
+                    background: 'var(--primary-indigo, #4F46E5)',
                     color: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
@@ -804,8 +804,8 @@ export default function KycProfileShowView({
                     gap: '6px',
                     padding: '6px 14px',
                     borderRadius: '8px',
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                    boxShadow: '0 3px 10px rgba(16, 185, 129, 0.35)',
+                    background: 'linear-gradient(135deg, var(--primary-indigo, #4F46E5) 0%, var(--primary-hover, #4338CA) 100%)',
+                    boxShadow: '0 3px 10px rgba(79, 70, 229, 0.35)',
                     color: '#ffffff',
                     fontSize: '12px',
                     fontWeight: 700,

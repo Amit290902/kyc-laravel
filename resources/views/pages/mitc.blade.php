@@ -7,7 +7,7 @@
             {{-- Thank you box (Shown on submit, matching KYC flow) --}}
             <div id="mitcThankYou" class="kyc-thankyou-view" role="status" style="display: {{ session('success') ? 'block' : 'none' }}; margin: 0 auto; max-width: 820px;">
                 <div class="kyc-thankyou-wrap">
-                    <div class="kyc-success-badge">✓</div>
+                    <div class="kyc-success-badge">âœ“</div>
                     <h1 style="color: #ffffff; font-size: 28px; margin-top: 16px;">MITC Agreement Application Submitted!</h1>
                     <p class="kyc-thankyou-sub">
                         Thank you, <strong id="mitcApplicantName">{{ session('applicantName') ?? 'Valued Client' }}</strong>. Your regulatory MITC compliance agreement and digital signature have been received securely by our compliance desk.
@@ -20,11 +20,11 @@
                                     APPLICATION REFERENCE ID
                                 </span>
                                 <div style="display: flex; align-items: center; gap: 10px;">
-                                    <span id="mitcRefBadge" class="kyc-ref-id-badge">{{ session('referenceId') ?? ('MV-MITC-' . rand(100000, 999999)) }}</span>
+                                    <span id="mitcRefBadge" class="kyc-ref-id-badge">{{ session('referenceId') ?? ('WM-MITC-' . rand(100000, 999999)) }}</span>
                                 </div>
                             </div>
                             <div>
-                                <span class="kyc-ref-status">🟡 In Verification Review</span>
+                                <span class="kyc-ref-status">ðŸŸ¡ In Verification Review</span>
                             </div>
                         </div>
 
@@ -32,14 +32,14 @@
                             <h4>Verification Process &amp; Next Steps</h4>
                             <div class="kyc-timeline-steps">
                                 <div class="kyc-step-item">
-                                    <div class="kyc-step-check">✓</div>
+                                    <div class="kyc-step-check">âœ“</div>
                                     <div class="kyc-step-text">
                                         <strong>1. Digital Agreement Intake &amp; Encryption</strong>
                                         <span>Your customized MITC terms, declarations, and specimen signature were timestamped and stored in the secure compliance vault.</span>
                                     </div>
                                 </div>
                                 <div class="kyc-step-item">
-                                    <div class="kyc-step-check active">⟳</div>
+                                    <div class="kyc-step-check active">âŸ³</div>
                                     <div class="kyc-step-text">
                                         <strong>2. Compliance Desk &amp; PAN Verification (In Progress)</strong>
                                         <span>Our SEBI-registered compliance team is cross-referencing your documents with official records. Expected turnaround: 2 to 4 business hours.</span>
@@ -113,10 +113,10 @@
                                 {{-- Soft animated detected username badge & prefill button --}}
                                 <div id="mobileUserBadge" style="display: none; align-items: center; gap: 8px; opacity: 0; transform: translateY(-4px); transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);">
                                     <span style="font-size: 11.5px; color: #10b981; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 2px 10px; border-radius: 12px;">
-                                        <span>👤</span> <span id="detectedUserName">User</span>
+                                        <span>ðŸ‘¤</span> <span id="detectedUserName">User</span>
                                     </span>
                                     <button type="button" id="btnPrefillMitc" style="background: linear-gradient(135deg, #c8a050, #e0b865); color: #000; font-weight: 700; font-size: 11px; padding: 3px 12px; border-radius: 12px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(200, 160, 80, 0.35); transition: transform 0.15s ease;" title="Prefill all registered user details">
-                                        ⚡ Prefill
+                                        âš¡ Prefill
                                     </button>
                                 </div>
                             </div>
@@ -153,7 +153,7 @@
                             />
                             <span class="kyc-input-hint" style="font-size: 11px; color: #94a3b8; display: block; margin-top: 4px;">Signatory must be at least 18 years old.</span>
                             <div id="dob-age-error" style="display: none; color: #ef4444; font-size: 13px; font-weight: 600; margin-top: 6px;">
-                                ⚠ You must be at least 18 years old to submit MITC agreement.
+                                âš  You must be at least 18 years old to submit MITC agreement.
                             </div>
                             <span id="err-inputDob" class="mitc-inline-error" style="display: none; color: #ef4444; font-size: 12px; margin-top: 4px; font-weight: 500;"></span>
                         </label>
@@ -215,7 +215,7 @@
                                         style="display: none;"
                                     />
                                     <div class="doc-file-selected" style="display: none; padding: 8px;">
-                                        <div class="doc-badge-ready">✓ File Attached</div>
+                                        <div class="doc-badge-ready">âœ“ File Attached</div>
                                         <div class="doc-icon-preview">
                                             <img src="" alt="Client Signature" width="48" height="48" class="doc-thumb-preview" style="object-fit: cover; display: none;" />
                                             <span class="doc-file-icon">
@@ -278,15 +278,15 @@
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; font-size: 13px;">
                             <div>
                                 <span style="display: block; color: rgba(255,255,255,0.5); font-size: 11px;">Client Name</span>
-                                <strong id="summaryName">—</strong>
+                                <strong id="summaryName">â€”</strong>
                             </div>
                             <div>
                                 <span style="display: block; color: rgba(255,255,255,0.5); font-size: 11px;">PAN Card</span>
-                                <strong id="summaryPan" style="font-family: monospace;">—</strong>
+                                <strong id="summaryPan" style="font-family: monospace;">â€”</strong>
                             </div>
                             <div>
                                 <span style="display: block; color: rgba(255,255,255,0.5); font-size: 11px;">Mobile &amp; Email</span>
-                                <span id="summaryContact">—</span>
+                                <span id="summaryContact">â€”</span>
                             </div>
                             <div>
                                 <span style="display: block; color: rgba(255,255,255,0.5); font-size: 11px;">Signature Attached</span>
@@ -299,7 +299,7 @@
                     <div style="background: rgba(200, 160, 80, 0.05); border: 1px solid rgba(200, 160, 80, 0.25); border-radius: 12px; padding: 22px; margin-bottom: 24px;">
                         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <span style="color: var(--gold, #c8a050); font-size: 20px;">📄</span>
+                                <span style="color: var(--gold, #c8a050); font-size: 20px;">ðŸ“„</span>
                                 <div>
                                     <h4 style="margin: 0; font-size: 15px; color: #ffffff; font-weight: 600;">Most Important Terms and Conditions (MITC) Agreement</h4>
                                     <span style="font-size: 11.5px; color: rgba(255,255,255,0.5);">SEBI Regulatory Research Advisory Terms</span>
@@ -369,7 +369,7 @@
 
                     {{-- Error Notice Displayed Directly Below Submit Button --}}
                     <div id="mitcSubmitError" class="mitc-submit-error-box" style="display: {{ ($errors->has('already_submitted') || $errors->has('email') || $errors->has('mobile')) ? 'block' : 'none' }}; margin-top: 14px; background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; border-radius: 8px; padding: 12px 18px; color: #fca5a5; font-size: 13.5px; font-weight: 500; text-align: right;">
-                        ⚠ <span id="mitcSubmitErrorText">{{ $errors->first('already_submitted') ?: $errors->first('email') ?: $errors->first('mobile') }}</span>
+                        âš  <span id="mitcSubmitErrorText">{{ $errors->first('already_submitted') ?: $errors->first('email') ?: $errors->first('mobile') }}</span>
                     </div>
                 </div>
             </form>
@@ -459,7 +459,7 @@
             let html = escapeHtml(template);
 
             const sigHtml = sigDataUrl 
-                ? `<div style="margin: 10px 0; display: inline-block; background: rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 8px; border: 1px dashed rgba(200, 160, 80, 0.4);"><img src="${sigDataUrl}" alt="Client Signature" style="max-height: 55px; max-width: 190px; object-fit: contain; background: #ffffff; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--gold, #c8a050); display: block; margin-bottom: 4px;" /><span style="font-size: 11px; color: #10b981; font-weight: 600;">✓ Digitally Signed by ${escapeHtml(values.userName)}</span></div>`
+                ? `<div style="margin: 10px 0; display: inline-block; background: rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 8px; border: 1px dashed rgba(200, 160, 80, 0.4);"><img src="${sigDataUrl}" alt="Client Signature" style="max-height: 55px; max-width: 190px; object-fit: contain; background: #ffffff; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--gold, #c8a050); display: block; margin-bottom: 4px;" /><span style="font-size: 11px; color: #10b981; font-weight: 600;">âœ“ Digitally Signed by ${escapeHtml(values.userName)}</span></div>`
                 : `<span style="color: #10b981; font-weight: 600;">[Digitally Signed by ${escapeHtml(values.userName)}]</span>`;
 
             const replacements = {
@@ -707,7 +707,7 @@
 
             // Fill summary card
             const clientName = (document.getElementById('inputName').value || 'Valued Client').trim();
-            const fatherName = (document.getElementById('inputFather').value || '—').trim();
+            const fatherName = (document.getElementById('inputFather').value || 'â€”').trim();
             const rawDob = document.getElementById('inputDob').value || '';
             let formattedDob = rawDob;
             if (rawDob && rawDob.includes('-')) {
@@ -719,7 +719,7 @@
 
             const mobileNum = (document.getElementById('inputMobile').value || '').trim();
             const emailAddr = (document.getElementById('inputEmail').value || '').trim();
-            const panNum = (document.getElementById('inputPan').value || '—').trim().toUpperCase();
+            const panNum = (document.getElementById('inputPan').value || 'â€”').trim().toUpperCase();
             const contactInfo = mobileNum + ' | ' + emailAddr;
             const addr = (document.getElementById('inputAddress').value || '').trim();
             const todayStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -776,7 +776,7 @@
             document.getElementById('step1Indicator').style.borderColor = '#10b981';
             document.getElementById('step1Indicator').style.color = '#10b981';
             document.getElementById('step1Indicator').querySelector('span:first-child').style.background = '#10b981';
-            document.getElementById('step1Indicator').querySelector('span:first-child').textContent = '✓';
+            document.getElementById('step1Indicator').querySelector('span:first-child').textContent = 'âœ“';
 
             document.getElementById('step2Indicator').classList.add('active');
             document.getElementById('step2Indicator').style.background = 'rgba(200, 160, 80, 0.15)';
@@ -1021,7 +1021,7 @@
                     userBadge.style.opacity = '1';
                     userBadge.style.transform = 'translateY(0)';
                 });
-                prefillBtn.innerHTML = '⚡ Prefill';
+                prefillBtn.innerHTML = 'âš¡ Prefill';
                 prefillBtn.style.background = 'linear-gradient(135deg, #c8a050, #e0b865)';
                 prefillBtn.style.color = '#000';
             }
@@ -1098,7 +1098,7 @@
                     applyPrefill(panInput, detectedUserData.pan || detectedUserData.pan_number);
                     applyPrefill(addressInput, detectedUserData.address || detectedUserData.residential_address);
 
-                    prefillBtn.innerHTML = '✓ Prefilled';
+                    prefillBtn.innerHTML = 'âœ“ Prefilled';
                     prefillBtn.style.background = '#10b981';
                     prefillBtn.style.color = '#ffffff';
                 });

@@ -6,18 +6,18 @@
 6:I[7121,[],""]
 7:I[4581,[],""]
 8:"static/chunks/41ade5dc-1c7a4bafb8e734be.js"
-9:"static/chunks/645-20a5b05a03c1ca7b.js"
-a:"static/chunks/381-223d7cdf3d42fc7f.js"
-b:"static/chunks/169-76bef430311786e7.js"
-c:"static/chunks/927-f10224a3042a8579.js"
-d:"static/chunks/314-c055719a487fc0be.js"
-e:"static/chunks/66-75b526d1e29f152c.js"
-f:"static/chunks/app/not-found-a733cd78d0f19d8e.js"
-10:I[3850,["320","$8","645","$9","381","$a","169","$b","927","$c","314","$d","66","$e","345","$f"],"default"]
-14:"static/chunks/app/%5Bsecret%5D/error-cb26e30b826a67ee.js"
-15:I[3953,["645","$9","927","$c","116","$14"],"default"]
-19:"static/chunks/app/%5Bsecret%5D/page-b308953be9b38a52.js"
-1a:I[6066,["320","$8","645","$9","381","$a","169","$b","927","$c","314","$d","66","$e","347","$19"],"default"]
+9:"static/chunks/898-2ab80185682198aa.js"
+a:"static/chunks/739-acf880cd9408d0bc.js"
+b:"static/chunks/726-0af8d6b7996fb495.js"
+c:"static/chunks/927-a1ae97f1b802fa08.js"
+d:"static/chunks/315-36044b11448525dc.js"
+e:"static/chunks/66-d520df6453bb1ac8.js"
+f:"static/chunks/app/not-found-491febb42211f077.js"
+10:I[3850,["320","$8","898","$9","739","$a","726","$b","927","$c","315","$d","66","$e","345","$f"],"default"]
+14:"static/chunks/app/%5Bsecret%5D/error-661cbe4e7e9bb735.js"
+15:I[3953,["898","$9","927","$c","116","$14"],"default"]
+19:"static/chunks/app/%5Bsecret%5D/page-840c6becdfda5244.js"
+1a:I[6066,["320","$8","898","$9","739","$a","726","$b","927","$c","315","$d","66","$e","347","$19"],"default"]
 1b:I[484,[],"OutletBoundary"]
 1c:"$Sreact.suspense"
 1f:"ViewportBoundary"
@@ -25,13 +25,13 @@ f:"static/chunks/app/not-found-a733cd78d0f19d8e.js"
 21:"MetadataBoundary"
 22:I[484,[],"$21"]
 :HL["/_next/static/css/8cb255ca06b66253.css","style"]
-:HL["/_next/static/css/b31cae8a20a3bccd.css","style"]
+:HL["/_next/static/css/5bdd1093102d78ef.css","style"]
 12:X
 17:X
 17:C
 18:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$5","c",{"children":[["$","$L1a",null,{"paramSecret":"xqrkpmvznt"}],null,["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}],"p":"$@1e","v":null,"s":"$12"}}]]
 13:[["children",{"s":{"n":"secret","t":"d","k":"xqrkpmvznt","s":["_not-found","_global-error","client"]},"h":96,"d":{"r":["$","$5","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$15","errorStyles":[],"errorScripts":null,"template":["$","$L7",null,{}]}]]}],"p":"$@16","v":"$17","s":"$12"},"c":"$Q18"}]]
-0:{"t":{"t":{"s":"","h":84,"d":{"r":["$","$L2",null,{"loading":[["$","$L4","l",{"message":"Loading KYC Portal Workspace…"}],[],null],"children":["$","$5","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/b31cae8a20a3bccd.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L10",null,{}],[]]}]}]}]]}]}],"p":"$@11","v":null,"s":"$12"},"c":"$Q13"},"h":{"r":["$","$5","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"KYC Portal"}],["$","meta","1",{"name":"description","content":"KYC Portal Administration Workspace"}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$12"}},"a":"$@24","u":"$@25","b":"EffD4MeUr00P7T9vWxm8b"}
+0:{"t":{"t":{"s":"","h":84,"d":{"r":["$","$L2",null,{"loading":[["$","$L4","l",{"message":"Loading KYC Portal Workspace…"}],[],null],"children":["$","$5","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8cb255ca06b66253.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/5bdd1093102d78ef.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L10",null,{}],[]]}]}]}]]}]}],"p":"$@11","v":null,"s":"$12"},"c":"$Q13"},"h":{"r":["$","$5","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"KYC Portal"}],["$","meta","1",{"name":"description","content":"KYC Portal Administration Workspace"}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$12"}},"a":"$@24","u":"$@25","b":"VELuaE-8DLA8GTtv8rxqm"}
 1d:null
 12:300
 25:true

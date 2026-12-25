@@ -101,6 +101,13 @@
                     min-height: auto;
                 }
             }
+
+            .doc-main-heading {
+                background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
         }
         @else
         /* ── PURE PDF COMPILATION STYLES (FOR CLEAN DOWNLOAD) ── */
@@ -128,7 +135,7 @@
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            border-bottom: 2px solid #c8a050;
+            border-bottom: 2px solid #4f46e5;
             padding-bottom: 8px;
             margin-bottom: 11px;
         }
@@ -147,7 +154,7 @@
         .brand-subtitle {
             font-size: 8.5px;
             font-weight: 700;
-            color: #c8a050;
+            color: #0b132b;
             text-transform: uppercase;
             letter-spacing: 0.8px;
             margin: 0;
@@ -156,7 +163,7 @@
             text-align: center;
             background-color: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-left: 4px solid #c8a050;
+            border-left: 4px solid #4f46e5;
             padding: 6px 12px;
             margin-bottom: 10px;
         }
@@ -181,7 +188,7 @@
             letter-spacing: 0.5px;
             background-color: #f1f5f9;
             padding: 3px 8px;
-            border-left: 3px solid #0b132b;
+            border-left: 3px solid #4f46e5;
             margin: 7px 0 4px 0;
         }
         .particulars-table {
@@ -317,7 +324,7 @@
     <div class="doc-title-box">
         <h1 class="doc-main-heading">Most Important Terms and Conditions (MITC) Agreement</h1>
         <div class="doc-meta">
-            Executed under Securities and Exchange Board of India (Research Analysts) Regulations, 2014 • Reference ID: <strong style="font-family: monospace; color: #0b132b;">MV-MITC-{{ str_pad((string)$profile->id, 6, '0', STR_PAD_LEFT) }}</strong>
+            Executed under Securities and Exchange Board of India (Research Analysts) Regulations, 2014 • Reference ID: <strong style="font-family: monospace; color: #0b132b;">WM-MITC-{{ str_pad((string)$profile->id, 6, '0', STR_PAD_LEFT) }}</strong>
         </div>
     </div>
 
@@ -425,7 +432,7 @@
             <!-- Right Side: Reference -->
             <td class="bottom-right-td">
                 <div style="font-size: 9.5px; color: #64748b; margin-top: 4px;">
-                    Agreement Ref: <strong style="font-family: monospace; color: #0b132b;">MV-MITC-{{ str_pad((string)$profile->id, 6, '0', STR_PAD_LEFT) }}</strong>
+                    Agreement Ref: <strong style="font-family: monospace; color: #0b132b;">WM-MITC-{{ str_pad((string)$profile->id, 6, '0', STR_PAD_LEFT) }}</strong>
                 </div>
                 <div style="font-size: 9px; color: #94a3b8; margin-top: 2px;">
                     Digitally Executed via KYC Portal Compliance Portal

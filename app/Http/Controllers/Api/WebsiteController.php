@@ -290,7 +290,7 @@ class WebsiteController extends Controller
                 if (in_array($existingActiveKyc->verification_status, ['pending', 'under_review'], true)) {
                     $digioResume = app(\App\Services\DigioKycService::class)->resumePendingSession($existingActiveKyc);
                     if ($digioResume && ! empty($digioResume['workflow_url'])) {
-                        $refId = 'MV-KYC-' . str_pad((string) $existingActiveKyc->id, 6, '0', STR_PAD_LEFT);
+                        $refId = 'WM-KYC-' . str_pad((string) $existingActiveKyc->id, 6, '0', STR_PAD_LEFT);
                         return response()->json([
                             'success' => true,
                             'resumed' => true,
@@ -506,7 +506,7 @@ class WebsiteController extends Controller
                 $kycData
             );
 
-            $refId = 'MV-KYC-' . str_pad((string) $kyc->id, 6, '0', STR_PAD_LEFT);
+            $refId = 'WM-KYC-' . str_pad((string) $kyc->id, 6, '0', STR_PAD_LEFT);
 
             // Generate onsite Admin Notification
             AdminNotification::create([
@@ -936,7 +936,7 @@ class WebsiteController extends Controller
                 ]
             );
 
-            $refId = 'MV-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
+            $refId = 'WM-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
 
             // Generate onsite Admin Notification specifically for MITC
             AdminNotification::create([

@@ -129,7 +129,7 @@ class MitcProfileController extends Controller
                         clientName: $clientName,
                         email: $clientEmail,
                         portalUrl: url('/client/mitc'),
-                        referenceId: 'MV-MITC-' . str_pad((string) $profile->id, 6, '0', STR_PAD_LEFT),
+                        referenceId: 'WM-MITC-' . str_pad((string) $profile->id, 6, '0', STR_PAD_LEFT),
                         panNumber: $profile->pan_number
                     );
                 }
@@ -157,7 +157,7 @@ class MitcProfileController extends Controller
                         email: $clientEmail,
                         rejectionReason: $reason,
                         reapplyUrl: url('/mitc'),
-                        referenceId: 'MV-MITC-' . str_pad((string) $profile->id, 6, '0', STR_PAD_LEFT)
+                        referenceId: 'WM-MITC-' . str_pad((string) $profile->id, 6, '0', STR_PAD_LEFT)
                     );
                 }
                 if ($userId) {
@@ -211,7 +211,7 @@ class MitcProfileController extends Controller
                 clientName: $clientName,
                 email: $clientEmail,
                 portalUrl: url('/client/mitc'),
-                referenceId: 'MV-MITC-' . str_pad((string) $mitc_profile->id, 6, '0', STR_PAD_LEFT),
+                referenceId: 'WM-MITC-' . str_pad((string) $mitc_profile->id, 6, '0', STR_PAD_LEFT),
                 panNumber: $mitc_profile->pan_number
             );
         }
@@ -307,7 +307,7 @@ class MitcProfileController extends Controller
                 email: $clientEmail,
                 rejectionReason: $validated['rejection_reason'],
                 reapplyUrl: url('/mitc'),
-                referenceId: 'MV-MITC-' . str_pad((string) $mitc_profile->id, 6, '0', STR_PAD_LEFT)
+                referenceId: 'WM-MITC-' . str_pad((string) $mitc_profile->id, 6, '0', STR_PAD_LEFT)
             );
         }
 

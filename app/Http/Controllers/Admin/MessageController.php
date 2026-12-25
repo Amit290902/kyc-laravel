@@ -141,7 +141,7 @@ class MessageController extends Controller
 
         return ApiResponse::success([
             'company_details' => [
-                'company_id' => 'MR_' . str_pad((string) $adminId, 4, '0', STR_PAD_LEFT),
+                'company_id' => 'WM_0001',
                 'company_name' => \App\Models\Setting::get('site_name', \App\Models\Setting::get('company_name', 'KYC Portal')),
                 'admin_name' => $admin->name,
                 'admin_email' => $admin->email,

@@ -281,7 +281,7 @@ class PublicController extends Controller
             if ($kyc && ($kyc->digio_request_id || $kyc->verification_status === 'verified')) {
                 $pendingDigioState = [
                     'kyc_id' => $kyc->id,
-                    'referenceId' => 'MV-KYC-' . str_pad((string) $kyc->id, 6, '0', STR_PAD_LEFT),
+                    'referenceId' => 'WM-KYC-' . str_pad((string) $kyc->id, 6, '0', STR_PAD_LEFT),
                     'applicantName' => $kyc->full_name ?: ($kyc->user?->name ?? 'Valued Client'),
                     'verification_status' => $kyc->verification_status,
                     'video_template_configured' => ! empty(config('services.digio.video_template_name')),
@@ -746,7 +746,7 @@ class PublicController extends Controller
             // Pending / under_review KYC: redirect straight to Digio verification if enabled
             $digioResume = app(\App\Services\DigioKycService::class)->resumePendingSession($existingActiveKyc);
             if ($digioResume && ! empty($digioResume['workflow_url'])) {
-                $refId = 'MV-KYC-' . str_pad((string) $existingActiveKyc->id, 6, '0', STR_PAD_LEFT);
+                $refId = 'WM-KYC-' . str_pad((string) $existingActiveKyc->id, 6, '0', STR_PAD_LEFT);
                 $resumeMsg = 'Redirecting to complete your pending Digio KYC verification...';
                 if ($request->expectsJson() || $request->ajax()) {
                     return response()->json([
@@ -1070,7 +1070,7 @@ class PublicController extends Controller
             return back()->withInput()->withErrors(['email' => $errMsg]);
         }
 
-        $refId = 'MV-KYC-' . str_pad((string) ($kyc->id ?? rand(100000, 999999)), 6, '0', STR_PAD_LEFT);
+        $refId = 'WM-KYC-' . str_pad((string) ($kyc->id ?? rand(100000, 999999)), 6, '0', STR_PAD_LEFT);
         $msg = 'KYC Verification Application Submitted Successfully! Reference ID: ' . $refId;
 
         // Generate onsite Admin Notification
@@ -1347,7 +1347,7 @@ class PublicController extends Controller
             \Illuminate\Support\Facades\Log::warning('Public submitMitc PDF generation failed: ' . $e->getMessage());
         }
 
-        $refId = 'MV-MITC-' . str_pad((string) ($mitc->id ?? rand(100000, 999999)), 6, '0', STR_PAD_LEFT);
+        $refId = 'WM-MITC-' . str_pad((string) ($mitc->id ?? rand(100000, 999999)), 6, '0', STR_PAD_LEFT);
         $msg = 'MITC Agreement Submitted Successfully! Reference ID: ' . $refId;
 
         // Generate onsite Admin Notification specifically for MITC

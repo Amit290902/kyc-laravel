@@ -588,12 +588,12 @@ Route::controller(ClientAuthController::class)->group(function () {
     Route::post('/client-login/send-otp', 'sendOtp')->name('client.send-otp');
     Route::post('/client-login/verify-otp', 'verifyOtp')->name('client.verify-otp');
     Route::match(['get', 'post'], '/client-logout', 'logout')->name('client.logout');
-    Route::get('/client/dashboard', 'dashboard')->middleware('auth:web')->name('client.dashboard');
 });
 
 // Client Portal SPA Routes (matching Admin Panel UI consistency)
 Route::get('/client', [ClientViewController::class, 'index'])->name('client.portal');
-Route::get('/client/{subpath}', [ClientViewController::class, 'index'])->where('subpath', '^(?!dashboard$).*$');
+Route::get('/client/dashboard', [ClientViewController::class, 'index'])->name('client.dashboard');
+Route::get('/client/{subpath}', [ClientViewController::class, 'index'])->where('subpath', '.*');
 Route::get('/client-panel/{subpath?}', [ClientViewController::class, 'index'])->where('subpath', '.*');
 Route::get('/return-to-admin', [\App\Http\Controllers\Admin\UserController::class, 'exitImpersonateWeb'])->name('admin.return');
 

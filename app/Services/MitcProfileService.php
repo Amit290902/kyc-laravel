@@ -222,7 +222,7 @@ class MitcProfileService
             Setting::set('mitc_agreement_user_' . $mitc->id, $agreementText);
         }
 
-        $refId = 'MV-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
+        $refId = 'WM-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
 
         AdminNotification::create([
             'type' => 'mitc_submission',

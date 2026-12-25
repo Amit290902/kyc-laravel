@@ -27,6 +27,7 @@
         background-position: center center !important;
         background-size: cover !important;
         background-repeat: no-repeat !important;
+        background-attachment: fixed !important;
         min-height: 100vh;
         padding: 40px 16px 40px 16px !important;
         display: flex;
@@ -104,10 +105,10 @@
 
     body .kyc-wizard-card .kyc-sidebar-heading,
     .kyc-sidebar-heading {
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 800;
         display: inline-block !important;
-        background-image: linear-gradient(105deg, #dff7ff 0%, #4fc3f7 48%, #3299ee 76%, #a78bfa 100%) !important;
+        background-image: linear-gradient(105deg, #2563eb 0%, #4f46e5 55%, #0ea5e9 100%) !important;
         background-clip: text !important;
         -webkit-background-clip: text !important;
         color: transparent !important;
@@ -118,11 +119,17 @@
         letter-spacing: -0.02em;
     }
 
-    html body #main-content .kyc-wizard-section .kyc-wizard-card .kyc-sidebar-sub {
-        font-size: 12.5px;
-        color: #475569 !important;
-        margin: 4px 0 0 0;
-        font-weight: 500;
+    .kyc-top-right-progress {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .kyc-top-step-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #64748b;
+        white-space: nowrap;
     }
 
     /* Circular Progress Indicator */
@@ -172,17 +179,18 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
     }
 
     .kyc-step-item {
         display: flex;
-        flex: 1 1 0;
+        flex: 0 0 auto;
         min-width: 0;
         align-items: center;
-        gap: 10px;
-        padding: 10px 12px;
-        border-radius: 12px;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1.5px solid transparent;
         cursor: pointer;
         transition: all 0.2s ease;
         user-select: none;
@@ -192,50 +200,57 @@
         background: #f8fafc;
     }
 
-    /* Active Step Pill (Highlights in dark slate / subtle background like reference) */
+    /* Active Step Pill (Blue outlined pill matching reference) */
     .kyc-step-item.active {
-        background: #f1f5f9;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        background: #eff6ff;
+        border-color: #93c5fd;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
         cursor: default;
     }
 
     .kyc-step-node {
-        width: 34px;
-        height: 34px;
+        width: 26px;
+        height: 26px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 700;
         transition: all 0.2s ease;
         background: #e2e8f0;
         color: #64748b;
     }
 
-    /* Active Node: Dark circular background */
+    /* Active Node: Clean blue icon */
     .kyc-step-item.active .kyc-step-node {
-        background: #0f172a;
-        color: #ffffff;
+        background: transparent;
+        color: #2563eb;
     }
 
-    /* Completed Node: Soft green background with checkmark */
+    /* Completed Node: Tight circular crop so video fills cleanly without extra spacing */
     .kyc-step-item.completed .kyc-step-node {
-        background: #dcfce7;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: transparent;
         color: #16a34a;
+        overflow: hidden;
+        padding: 0;
     }
 
     .kyc-step-label-group {
-        flex: 1;
+        flex: 0 1 auto;
         display: flex;
         align-items: center;
     }
 
     html body #main-content .kyc-wizard-section .kyc-wizard-card .kyc-step-title {
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 500;
         color: #64748b !important;
+        white-space: nowrap;
         transition: color 0.2s ease;
     }
 
@@ -249,20 +264,19 @@
         color: #334155 !important;
     }
 
-    /* Connecting Horizontal Dashed Line */
+    /* Connecting Horizontal Solid Line */
     .kyc-step-connector {
-        flex: 0 0 22px;
-        width: 22px;
+        flex: 1 1 20px;
+        min-width: 16px;
         height: 2px;
         margin: 0;
-        border-left: none;
-        border-top: 2px dashed #cbd5e1;
-        transition: border-color 0.3s ease;
+        background: #cbd5e1;
+        border: none;
+        transition: background-color 0.3s ease;
     }
 
     .kyc-step-connector.completed {
-        border-left: none;
-        border-top: 2px solid #10b981;
+        background: #2563eb;
     }
 
     /* ------------------------------------
@@ -276,6 +290,21 @@
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
+    }
+
+    @keyframes kycStepSmoothIn {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .kyc-step-pane.kyc-step-enter {
+        animation: kycStepSmoothIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .kyc-step-pane-header {
@@ -357,6 +386,14 @@
         font-family: inherit !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
         outline: none !important;
+        color-scheme: light !important;
+    }
+
+    html body #main-content .kyc-wizard-section .kyc-wizard-card select option,
+    .kyc-input-field select option {
+        color: #0f172a !important;
+        background-color: #ffffff !important;
+        -webkit-text-fill-color: #0f172a !important;
     }
 
     .doc-upload-box input[type="file"],
@@ -451,19 +488,21 @@
     }
 
     .kyc-pan-upload-group {
-        grid-column: 1 / -1;
+        grid-column: auto;
         min-width: 0;
     }
 
     .kyc-pan-upload-group .kyc-doc-upload-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         margin-bottom: 0;
     }
 
     .kyc-signature-upload-group {
-        grid-column: 1 / -1;
-        width: calc((100% - 16px) / 2);
-        justify-self: center;
+        grid-column: auto;
+        width: 100%;
+        min-width: 0;
+        justify-self: stretch;
+    }
         min-width: 0;
         display: flex;
         flex-direction: column;
@@ -657,6 +696,80 @@
         flex-shrink: 0;
     }
 
+    /* Clean checkbox + crisp dark text in declarations (no duplicate pseudo-element ticks) */
+    .kyc-declarations-wrap .uiverse-checkbox-wrapper {
+        display: flex;
+        align-items: flex-start;
+        width: 100%;
+    }
+    .kyc-declarations-wrap .uiverse-inp-cbx {
+        position: absolute;
+        opacity: 0;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        pointer-events: none;
+    }
+    .kyc-declarations-wrap .uiverse-cbx {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        cursor: pointer;
+        user-select: none;
+        width: 100%;
+        margin: 0 !important;
+    }
+    .kyc-declarations-wrap .uiverse-cbx::before,
+    .kyc-declarations-wrap .uiverse-cbx::after,
+    .kyc-declarations-wrap .uiverse-cbx span::before,
+    .kyc-declarations-wrap .uiverse-cbx span::after {
+        display: none !important;
+        content: none !important;
+    }
+    .kyc-declarations-wrap .uiverse-cbx > span:first-child {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        border-radius: 5px;
+        border: 1.5px solid #cbd5e1;
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+        transition: all 0.2s ease;
+    }
+    .kyc-declarations-wrap .uiverse-cbx > span:first-child svg {
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
+    .kyc-declarations-wrap .uiverse-inp-cbx:checked + .uiverse-cbx > span:first-child {
+        background: #4338CA;
+        border-color: #4338CA;
+    }
+    .kyc-declarations-wrap .uiverse-inp-cbx:checked + .uiverse-cbx > span:first-child svg {
+        opacity: 1;
+    }
+    .kyc-declarations-wrap .uiverse-cbx > span:last-child,
+    .kyc-declarations-wrap label {
+        color: #334155 !important;
+        -webkit-text-fill-color: #334155 !important;
+        font-size: 13px !important;
+        line-height: 1.55 !important;
+        font-weight: 500 !important;
+    }
+    .kyc-declarations-wrap .uiverse-cbx > span:last-child strong {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+        font-weight: 700 !important;
+    }
+
     /* Optimized View More toggle chip & light-themed MITC details box */
     .kyc-mitc-view-more-btn {
         display: inline-flex;
@@ -845,23 +958,23 @@
         gap: 12px;
     }
 
-    /* Primary Action & Submit Buttons (Matches Cyber Sky-to-Indigo Gradient Pill with Glow) */
+    /* Primary Action & Submit Buttons (Clean Modern Pill without heavy glow) */
     .kyc-btn-primary-next,
     .kyc-submit-btn {
-        background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%) !important;
+        background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
         color: #ffffff !important;
-        border: 1px solid rgba(56, 189, 248, 0.5) !important;
-        border-radius: 9999px !important;
-        padding: 11px 28px !important;
+        border: 1px solid transparent !important;
+        border-radius: 10px !important;
+        padding: 11px 24px !important;
         font-size: 14px !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         cursor: pointer !important;
         display: inline-flex;
         align-items: center !important;
         justify-content: center !important;
         gap: 8px !important;
-        box-shadow: 0 0 25px rgba(56, 189, 248, 0.4), 0 6px 18px rgba(15, 23, 42, 0.5) !important;
-        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.18) !important;
+        transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
     }
 
     .kyc-submit-btn[style*="none"],
@@ -873,10 +986,10 @@
 
     .kyc-btn-primary-next:hover,
     .kyc-submit-btn:hover {
-        background: linear-gradient(135deg, #0369a1 0%, #4338ca 100%) !important;
-        border-color: #00f2fe !important;
-        box-shadow: 0 0 35px rgba(0, 242, 254, 0.7), 0 10px 26px rgba(15, 23, 42, 0.6) !important;
-        transform: translateY(-2px) scale(1.02) !important;
+        background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%) !important;
+        border-color: transparent !important;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24) !important;
+        transform: translateY(-1px) !important;
         color: #ffffff !important;
     }
 
@@ -989,7 +1102,7 @@
             grid-template-columns: 1fr;
         }
         .kyc-pan-upload-group .kyc-doc-upload-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            grid-template-columns: 1fr !important;
         }
         .kyc-stepper-nav {
             display: grid;
@@ -1189,21 +1302,23 @@
                             <div>
                                 <div class="kyc-sidebar-top">
                                     <div>
-                                        <h2 class="kyc-sidebar-heading">Onboarding</h2>
-                                        <p class="kyc-sidebar-sub">SEBI Client Registration</p>
+                                        <h2 class="kyc-sidebar-heading">KYC</h2>
                                     </div>
-                                    {{-- Circular Progress Indicator (SVG) --}}
-                                    <div class="kyc-progress-ring-wrap" title="Current Step Progress">
-                                        <svg class="kyc-progress-svg" viewBox="0 0 52 52">
-                                            <circle class="kyc-progress-circle-bg" cx="26" cy="26" r="22" />
-                                            <circle class="kyc-progress-circle-bar" id="kycProgressCircle" cx="26" cy="26" r="22" />
-                                        </svg>
-                                        <div class="kyc-progress-count" id="kycProgressCount">1/4</div>
+                                    {{-- Step label + Circular Progress Indicator (SVG) --}}
+                                    <div class="kyc-top-right-progress">
+                                        <span class="kyc-top-step-label" id="kycTopStepLabel">Step 1 of 4</span>
+                                        <div class="kyc-progress-ring-wrap" title="Current Step Progress">
+                                            <svg class="kyc-progress-svg" viewBox="0 0 52 52">
+                                                <circle class="kyc-progress-circle-bg" cx="26" cy="26" r="22" />
+                                                <circle class="kyc-progress-circle-bar" id="kycProgressCircle" cx="26" cy="26" r="22" />
+                                            </svg>
+                                            <div class="kyc-progress-count" id="kycProgressCount">1/4</div>
+                                        </div>
                                     </div>
                                 </div>
 
-                                {{-- Vertical Stepper Navigation --}}
-                                <nav class="kyc-stepper-nav" aria-label="Onboarding Progress Steps">
+                                {{-- Horizontal Stepper Navigation --}}
+                                <nav class="kyc-stepper-nav" aria-label="KYC Progress Steps">
                                     {{-- STEP 1 NAV --}}
                                     <div class="kyc-step-item active" id="step-nav-1" onclick="handleStepNavClick(1)">
                                         <div class="kyc-step-node" id="step-node-1">
@@ -1213,19 +1328,14 @@
                                             </svg>
                                         </div>
                                         <div class="kyc-step-label-group">
-                                            <span class="kyc-step-title">Personal details</span>
+                                            <span class="kyc-step-title">1. Personal Details</span>
                                         </div>
                                     </div>
                                     <div class="kyc-step-connector" id="connector-1"></div>
 
                                     {{-- STEP 2 NAV --}}
                                     <div class="kyc-step-item" id="step-nav-2" onclick="handleStepNavClick(2)">
-                                        <div class="kyc-step-node" id="step-node-2">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-                                                <line x1="2" y1="10" x2="22" y2="10"></line>
-                                            </svg>
-                                        </div>
+                                        <div class="kyc-step-node" id="step-node-2">2</div>
                                         <div class="kyc-step-label-group">
                                             <span class="kyc-step-title">Contact &amp; Identity</span>
                                         </div>
@@ -1234,12 +1344,7 @@
 
                                     {{-- STEP 3 NAV --}}
                                     <div class="kyc-step-item" id="step-nav-3" onclick="handleStepNavClick(3)">
-                                        <div class="kyc-step-node" id="step-node-3">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                                            </svg>
-                                        </div>
+                                        <div class="kyc-step-node" id="step-node-3">3</div>
                                         <div class="kyc-step-label-group">
                                             <span class="kyc-step-title">Address &amp; Financial</span>
                                         </div>
@@ -1248,14 +1353,7 @@
 
                                     {{-- STEP 4 NAV --}}
                                     <div class="kyc-step-item" id="step-nav-4" onclick="handleStepNavClick(4)">
-                                        <div class="kyc-step-node" id="step-node-4">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                                <polyline points="14 2 14 8 20 8"></polyline>
-                                                <line x1="12" y1="18" x2="12" y2="12"></line>
-                                                <line x1="9" y1="15" x2="15" y2="15"></line>
-                                            </svg>
-                                        </div>
+                                        <div class="kyc-step-node" id="step-node-4">4</div>
                                         <div class="kyc-step-label-group">
                                             <span class="kyc-step-title">Document Uploads</span>
                                         </div>
@@ -1308,17 +1406,17 @@
                                     <div class="kyc-form-grid-2">
                                         <div class="kyc-input-field">
                                             <label>Full Legal Name (as per PAN) <span class="req">*</span></label>
-                                            <input type="text" name="fullName" value="{{ old('fullName', old('name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="" />
+                                            <input type="text" name="fullName" value="{{ old('fullName', old('name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="e.g. Rajesh Kumar Sharma" />
                                         </div>
 
                                         <div class="kyc-input-field">
                                             <label>Father's / Spouse's Name <span class="req">*</span></label>
-                                            <input type="text" name="fatherSpouseName" value="{{ old('fatherSpouseName', old('father_name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="" />
+                                            <input type="text" name="fatherSpouseName" value="{{ old('fatherSpouseName', old('father_name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="e.g. Anand Kumar Sharma" />
                                         </div>
 
                                         <div class="kyc-input-field">
                                             <label>Mother's Name <span class="req">*</span></label>
-                                            <input type="text" name="motherName" value="{{ old('motherName', old('mother_name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="" />
+                                            <input type="text" name="motherName" value="{{ old('motherName', old('mother_name')) }}" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed (no special characters or numbers)." placeholder="e.g. Sunita Devi" />
                                         </div>
 
                                         <div class="kyc-input-field">
@@ -1358,13 +1456,13 @@
 
                                         <div class="kyc-input-field">
                                             <label>Mobile Number (WhatsApp Enabled) <span class="req">*</span></label>
-                                            <input type="tel" name="mobile" id="kyc-mobile-input" value="{{ old('mobile', old('phone')) }}" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Enter a valid 10-digit mobile number." placeholder="" />
+                                            <input type="tel" name="mobile" id="kyc-mobile-input" value="{{ old('mobile', old('phone')) }}" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Enter a valid 10-digit mobile number." placeholder="e.g. 9876543210" />
                                             <span class="kyc-input-hint">Used to deliver real-time research calls &amp; alerts.</span>
                                         </div>
 
                                         <div class="kyc-input-field">
                                             <label>Email Address <span class="req">*</span></label>
-                                            <input type="email" name="email" id="kyc-email-input" value="{{ old('email') }}" required placeholder="" />
+                                            <input type="email" name="email" id="kyc-email-input" value="{{ old('email') }}" required placeholder="e.g. name@example.com" />
                                             <span class="kyc-input-hint">Login credentials &amp; MITC agreement will be sent here.</span>
                                         </div>
                                     </div>
@@ -1387,7 +1485,7 @@
                                                 required
                                                 pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]"
                                                 title="Enter a valid 10-character PAN (e.g. ABCDE1234F)."
-                                                placeholder=""
+                                                placeholder="e.g. ABCDE1234F"
                                                 style="text-transform: uppercase; letter-spacing: 0.08em;"
                                                 maxlength="10"
                                                 oninput="this.value = this.value.toUpperCase()"
@@ -1405,7 +1503,7 @@
                                                 inputmode="numeric"
                                                 pattern="[0-9]{12}"
                                                 title="Enter a valid 12-digit Aadhaar number."
-                                                placeholder=""
+                                                placeholder="Enter 12-digit Aadhaar number"
                                                 style="letter-spacing: 0.08em;"
                                                 maxlength="12"
                                             />
@@ -1424,19 +1522,19 @@
                                     <div class="kyc-form-grid-2" style="margin-bottom: 18px;">
                                         <div class="kyc-input-field">
                                             <label>Address Line 1 (Flat / House / Building) <span class="req">*</span></label>
-                                            <input type="text" name="address1" value="{{ old('address1', old('address')) }}" required placeholder="" />
+                                            <input type="text" name="address1" value="{{ old('address1', old('address')) }}" required placeholder="e.g. Flat 402, Sapphire Heights" />
                                         </div>
 
                                         <div class="kyc-input-field">
                                             <label>Address Line 2 (Street / Road / Landmark)</label>
-                                            <input type="text" name="address2" value="{{ old('address2', old('address_line2')) }}" placeholder="" />
+                                            <input type="text" name="address2" value="{{ old('address2', old('address_line2')) }}" placeholder="e.g. MG Road, Near Central Mall" />
                                         </div>
                                     </div>
 
                                     <div class="kyc-form-grid-3" style="margin-bottom: 22px;">
                                         <div class="kyc-input-field">
                                             <label>City / Town <span class="req">*</span></label>
-                                            <input type="text" name="city" value="{{ old('city') }}" required placeholder="" />
+                                            <input type="text" name="city" value="{{ old('city') }}" required placeholder="e.g. Mumbai" />
                                         </div>
 
                                         <div class="kyc-input-field">
@@ -1450,7 +1548,7 @@
 
                                         <div class="kyc-input-field">
                                             <label>PIN Code <span class="req">*</span></label>
-                                            <input type="text" name="pincode" value="{{ old('pincode') }}" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="Enter a valid 6-digit PIN code." placeholder="" />
+                                            <input type="text" name="pincode" value="{{ old('pincode') }}" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="Enter a valid 6-digit PIN code." placeholder="e.g. 400001" />
                                             <input type="hidden" name="country" value="India" />
                                         </div>
                                     </div>
@@ -1625,10 +1723,11 @@
                                             <span class="kyc-doc-err" id="err-panDoc" style="display: none; color: #ef4444; font-size: 11.5px; font-weight: 600; padding: 4px 8px; text-align: center;"></span>
                                         </div>
                                     </div>
-                                    {{-- Signature has a separate numbered heading, aligned with the PAN heading. --}}
+                                    </div>
+                                    {{-- Signature has a separate numbered heading, aligned beside PAN Card. --}}
                                     <div class="kyc-signature-upload-group">
                                         <div class="kyc-doc-section-title">
-                                            <span>3. Signature</span>
+                                            <span>3. Signature (for MITC)</span>
                                         </div>
                                         <div class="doc-upload-box">
                                             <input type="file" id="kyc-signature" name="signature" accept="image/jpeg,image/png" style="display: none;" />
@@ -1663,7 +1762,6 @@
                                             </label>
                                             <span class="kyc-doc-err" id="err-signature" style="display: none; color: #ef4444; font-size: 11.5px; font-weight: 600; padding: 4px 8px; text-align: center;"></span>
                                         </div>
-                                    </div>
                                     </div>
                                     </div>
 
@@ -1743,15 +1841,23 @@
                                  BOTTOM NAVIGATION BAR (BACK & NEXT / SUBMIT)
                                  ========================================================= --}}
                             <div class="kyc-wizard-footer">
-                                <button type="button" class="kyc-btn-circle-back" id="kycBackBtn" onclick="prevStep()" style="visibility: hidden;">
+                                <button type="button" class="kyc-btn-circle-back" id="kycBackBtn" onclick="prevStep()" style="visibility: hidden;" title="Previous Step">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M19 12H5M12 19l-7-7 7-7"/>
                                     </svg>
                                 </button>
 
+                                <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #94a3b8; font-weight: 500;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span>Your data is encrypted and stored securely</span>
+                                </div>
+
                                 <div class="kyc-footer-right">
                                     <button type="button" class="kyc-btn-primary-next" id="kycNextBtn" onclick="nextStep()">
-                                        <span id="kycNextBtnLabel">Next</span>
+                                        <span id="kycNextBtnLabel">Next Step &rarr;</span>
                                     </button>
 
                                     <button type="submit" class="kyc-submit-btn" id="kycFinalSubmitBtn" style="display: none !important;">
@@ -1787,7 +1893,7 @@
                                     Application Reference ID
                                 </span>
                                 <span class="kyc-ref-id-badge" style="font-size: 18px; font-weight: 800; color: #4338CA; letter-spacing: 0.05em;">
-                                    NM-KYC-{{ rand(100000, 999999) }}
+                                    WM-KYC-{{ rand(100000, 999999) }}
                                 </span>
                             </div>
                             <span class="kyc-status-pill" style="display: inline-flex; align-items: center; gap: 6px; background: #fef9c3; color: #854d0e; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 9999px;">
@@ -1825,9 +1931,12 @@
                         </div>
                     </div>
 
-                    <div style="display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;">
-                        <a href="{{ route('home') }}" class="kyc-thankyou-btn-primary" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%); color: #ffffff; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none;">
-                            Return to Home
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;">
+                        <p style="margin: 0; font-size: 13.5px; color: #475569; font-weight: 500;">
+                            Redirecting to Client Login in <strong id="kycRedirectCountdown" style="color: #4f46e5; font-weight: 800;">5</strong> seconds...
+                        </p>
+                        <a href="{{ url('/client') }}" class="kyc-thankyou-btn-primary" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); color: #ffffff; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none;">
+                            Go to Client Login &rarr;
                         </a>
                     </div>
                 </div>
@@ -1872,6 +1981,10 @@
         function updateProgress(step) {
             if (progressCount) {
                 progressCount.textContent = step + '/' + totalSteps;
+            }
+            const topStepLabel = document.getElementById('kycTopStepLabel');
+            if (topStepLabel) {
+                topStepLabel.textContent = 'Step ' + step + ' of ' + totalSteps;
             }
             if (progressCircle) {
                 const fraction = step / totalSteps;
@@ -1918,7 +2031,15 @@
 
                 if (i < step) {
                     navItem.classList.add('completed');
-                    node.innerHTML = '✓';
+                    if (!node.querySelector('video')) {
+                        node.innerHTML = '<video autoplay muted playsinline preload="auto" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.85); transform-origin: center center; display: block;"><source src="{{ asset("videos/tick-mark.webm") }}" type="video/webm"></video>';
+                        const vid = node.querySelector('video');
+                        if (vid) {
+                            vid.playbackRate = 0.7;
+                            vid.addEventListener('loadedmetadata', function () { this.playbackRate = 0.7; });
+                            vid.addEventListener('play', function () { this.playbackRate = 0.7; });
+                        }
+                    }
                     if (connector) connector.classList.add('completed');
                 } else if (i === step) {
                     navItem.classList.add('active');
@@ -1939,11 +2060,19 @@
             if (step < 1 || step > totalSteps) return;
             clearStepError();
 
-            // Toggle panes
+            // Toggle panes with smooth transition animation
             for (let i = 1; i <= totalSteps; i++) {
                 const pane = document.getElementById('kyc-step-' + i);
                 if (pane) {
-                    pane.style.display = (i === step) ? 'block' : 'none';
+                    if (i === step) {
+                        pane.classList.remove('kyc-step-enter');
+                        pane.style.display = 'block';
+                        void pane.offsetWidth;
+                        pane.classList.add('kyc-step-enter');
+                    } else {
+                        pane.style.display = 'none';
+                        pane.classList.remove('kyc-step-enter');
+                    }
                 }
             }
 

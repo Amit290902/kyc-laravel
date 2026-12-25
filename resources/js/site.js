@@ -784,6 +784,23 @@ function initForms() {
             }
         }
 
+        let redirectTimerStarted = false;
+        function startClientLoginRedirectCountdown() {
+            if (redirectTimerStarted) return;
+            redirectTimerStarted = true;
+            let seconds = 5;
+            const countdownEl = document.getElementById('kycRedirectCountdown');
+            if (countdownEl) countdownEl.textContent = String(seconds);
+            const timer = setInterval(() => {
+                seconds -= 1;
+                if (countdownEl) countdownEl.textContent = String(Math.max(0, seconds));
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    window.location.href = '/client';
+                }
+            }, 1000);
+        }
+
         const pendingState = window.__PENDING_DIGIO_KYC__;
         if (pendingState && pendingState.kyc_id) {
             const formView = document.querySelector('.kyc-form-view');
@@ -801,7 +818,10 @@ function initForms() {
             if (pendingState.verification_status === 'verified') {
                 if (formView) formView.style.display = 'none';
                 if (pendingView) pendingView.style.display = 'none';
-                if (thankyouView) thankyouView.style.display = 'block';
+                if (thankyouView) {
+                    thankyouView.style.display = 'block';
+                    startClientLoginRedirectCountdown();
+                }
             } else if (pendingState.digio?.request_id && pendingView) {
                 if (formView) formView.style.display = 'none';
                 if (thankyouView) thankyouView.style.display = 'none';
@@ -1012,7 +1032,6 @@ function initForms() {
             const aadhaarFront = kycForm.querySelector('input[name="aadhaarFront"]');
             const aadhaarBack = kycForm.querySelector('input[name="aadhaarBack"]');
             const panFront = kycForm.querySelector('input[name="panDoc"]');
-            const panBack = kycForm.querySelector('input[name="panBack"]');
             const signatureInput = kycForm.querySelector('input[name="signature"]');
 
             let hasMissingDoc = false;
@@ -1032,11 +1051,6 @@ function initForms() {
                 setKycDocError('panDoc', '⚠ Please upload PAN Card Front Side.');
                 hasMissingDoc = true;
                 if (!firstMissingBox) firstMissingBox = panFront?.closest('.doc-upload-box');
-            }
-            if (!panBack || !panBack.files || !panBack.files[0]) {
-                setKycDocError('panBack', '⚠ Please upload PAN Card Back Side.');
-                hasMissingDoc = true;
-                if (!firstMissingBox) firstMissingBox = panBack?.closest('.doc-upload-box');
             }
             if (signatureInput && (!signatureInput.files || !signatureInput.files[0])) {
                 setKycDocError('signature', '⚠ Please upload Specimen Signature for MITC Agreement.');
@@ -1175,6 +1189,7 @@ function initForms() {
                         formContainer.style.display = 'none';
                         thankyouContainer.style.display = 'block';
                         window.scrollTo({ top: 0, behavior: 'smooth' });
+                        startClientLoginRedirectCountdown();
                     }
                 } else {
                     let alreadySubmittedMsg = data?.errors?.already_submitted?.[0]

@@ -24,6 +24,7 @@ import {
   X,
   FileText,
   EyeOff,
+  ChevronDown,
 } from 'lucide-react';
 import { MenuIcon as SkiperMenuIcon } from '@/components/ui/skiper-ui/skiper99';
 import { clientApi, clearClientToken, getClientToken } from '@/lib/clientApi';
@@ -45,7 +46,7 @@ import ClientDashboardTab from './ClientDashboardTab';
 import ClientKycTab from './ClientKycTab';
 import ClientMessagesTab from './ClientMessagesTab';
 import ClientProfileTab from './ClientProfileTab';
-import { LogoutIcon, ChevIcon } from '@/components/v1/skiper42';
+import { LogoutIcon } from '@/components/v1/skiper42';
 import PanelLoader from './PanelLoader';
 
 export type ClientTab = 'dashboard' | 'kyc' | 'mitc' | 'messages' | 'profile';
@@ -152,164 +153,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
   const [isImpersonating, setIsImpersonating] = useState(false);
 
   // Strict Client Protection: Prevent Copying, Text Selection, Screenshots, Snipping Tool & PrintScreen
-  const [isPrivacyProtected, setIsPrivacyProtected] = useState(false);
-  const screenshotLockedRef = useRef(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    // Helper: overwrite OS clipboard so screenshots cannot be pasted
-    const overwriteClipboard = () => {
-      try {
-        if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-          void navigator.clipboard.writeText(
-            '⚠️ [RESTRICTED] Screen captures and copying are strictly restricted on KYC Portal Client Portal to protect proprietary market intelligence.'
-          );
-        }
-      } catch {}
-    };
-
-    // 1. Prevent Copying / Cutting
-    const handleCopy = (e: ClipboardEvent) => {
-      e.preventDefault();
-      if (e.clipboardData) {
-        e.clipboardData.setData('text/plain', '');
-      }
-      overwriteClipboard();
-      void toast('Content copying is disabled for proprietary research and client protection.', 'error');
-    };
-
-    const handleCut = (e: ClipboardEvent) => {
-      e.preventDefault();
-      if (e.clipboardData) {
-        e.clipboardData.setData('text/plain', '');
-      }
-      overwriteClipboard();
-    };
-
-    // 2. Prevent Right-Click Context Menu
-    const handleContextMenu = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
-        return;
-      }
-      e.preventDefault();
-    };
-
-    // 3. Prevent Text Selection on Non-Input Areas
-    const handleSelectStart = (e: Event) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
-        return;
-      }
-      e.preventDefault();
-    };
-
-    // 4. Intercept Keyboard Shortcuts for Printing, DevTools, Inspect & Screenshots
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Allow Escape key to dismiss privacy shield
-      if (e.key === 'Escape') {
-        setIsPrivacyProtected(false);
-        return;
-      }
-
-      const isPrtScn = e.key === 'PrintScreen' || e.code === 'PrintScreen' || e.keyCode === 44 || e.which === 44;
-      const isSnippingTool = (e.metaKey || e.ctrlKey) && e.shiftKey && (e.key?.toLowerCase() === 's' || e.code === 'KeyS');
-      const isMacScreenshot = (e.metaKey || e.ctrlKey) && e.shiftKey && ['3', '4', '5'].includes(e.key);
-      const isAltPrtScn = e.altKey && isPrtScn;
-      const isCtrlPrtScn = (e.ctrlKey || e.metaKey) && isPrtScn;
-      const isWinGameBar = e.metaKey && (e.key?.toLowerCase() === 'g' || e.code === 'KeyG');
-
-      if (isPrtScn || isSnippingTool || isMacScreenshot || isAltPrtScn || isCtrlPrtScn || isWinGameBar) {
-        try {
-          e.preventDefault();
-          e.stopPropagation();
-        } catch {}
-        screenshotLockedRef.current = true;
-        setIsPrivacyProtected(true);
-        overwriteClipboard();
-        void toast('Screen capture is restricted on KYC Portal portal due to privacy concerns.', 'error');
-        return;
-      }
-
-      if (e.ctrlKey || e.metaKey) {
-        const key = e.key.toLowerCase();
-
-        // Save (Ctrl+S)
-        if (key === 's') {
-          e.preventDefault();
-          return;
-        }
-
-        // Print (Ctrl+P)
-        if (key === 'p') {
-          e.preventDefault();
-          e.stopPropagation();
-          setIsPrivacyProtected(true);
-          overwriteClipboard();
-          void toast('Printing is restricted on KYC Portal portal.', 'error');
-          return;
-        }
-
-        // Copy (Ctrl+C)
-        if (key === 'c') {
-          const target = e.target as HTMLElement | null;
-          if (!target || (target.tagName !== 'INPUT' && target.tagName !== 'TEXTAREA')) {
-            e.preventDefault();
-            overwriteClipboard();
-            void toast('Content copying is restricted.', 'error');
-            return;
-          }
-        }
-
-        // DevTools: Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
-        if (e.shiftKey && ['i', 'j', 'c'].includes(key)) {
-          e.preventDefault();
-          return;
-        }
-      }
-
-      // F12 Inspect
-      if (e.key === 'F12') {
-        e.preventDefault();
-        return;
-      }
-    };
-
-    const handleKeyUp = (e: KeyboardEvent) => {
-      const isPrtScn = e.key === 'PrintScreen' || e.code === 'PrintScreen' || e.keyCode === 44 || e.which === 44;
-      if (isPrtScn) {
-        screenshotLockedRef.current = true;
-        setIsPrivacyProtected(true);
-        overwriteClipboard();
-      }
-    };
-
-    // 5. Intercept Print Attempt (Ctrl+P or Browser Menu -> Print)
-    const handleBeforePrint = () => {
-      setIsPrivacyProtected(true);
-      overwriteClipboard();
-    };
-
-    document.addEventListener('copy', handleCopy);
-    document.addEventListener('cut', handleCut);
-    document.addEventListener('contextmenu', handleContextMenu);
-    document.addEventListener('selectstart', handleSelectStart);
-    window.addEventListener('keydown', handleKeyDown, true);
-    window.addEventListener('keyup', handleKeyUp, true);
-    window.addEventListener('beforeprint', handleBeforePrint);
-
-    return () => {
-      document.removeEventListener('copy', handleCopy);
-      document.removeEventListener('cut', handleCut);
-      document.removeEventListener('contextmenu', handleContextMenu);
-      document.removeEventListener('selectstart', handleSelectStart);
-      window.removeEventListener('keydown', handleKeyDown, true);
-      window.removeEventListener('keyup', handleKeyUp, true);
-      window.removeEventListener('beforeprint', handleBeforePrint);
-    };
-  }, []);
-
   // Notifications State
   const [notifications, setNotifications] = useState<ClientNotification[]>([]);
   const [unreadNotifCount, setUnreadNotifCount] = useState<number>(0);
@@ -789,12 +632,7 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
 
   return (
     <div
-      className={`upzet-dashboard client-portal-protected ${sidebarCollapsed ? 'sidebar-collapsed' : ''} ${isPrivacyProtected ? 'privacy-shield-active' : ''}`}
-      style={{
-        userSelect: 'none',
-        WebkitUserSelect: 'none',
-        msUserSelect: 'none',
-      }}
+      className={`upzet-dashboard ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}
     >
       {/* 1. UPZET SIDEBAR */}
       <aside className={`upzet-sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`}>
@@ -1074,7 +912,14 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
               >
                 <span className="profile-avatar">{initials(user.name)}</span>
                 <span className="profile-name">{user.name || 'Client'}</span>
-                <ChevIcon size={14} isOpen={userDropdownOpen} className="profile-arrow" />
+                <ChevronDown
+                  size={14}
+                  className="profile-arrow"
+                  style={{
+                    transform: userDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 0.2s ease',
+                  }}
+                />
               </button>
 
               {userDropdownOpen && (
@@ -1108,43 +953,41 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
                       <span>KYC Status</span>
                     </button>
                   )}
-                  {isImpersonating && user?.is_impersonating === true && (
-                    <>
-                      <hr style={{ margin: '6px 0', borderColor: 'var(--border-color, #e2e8f0)' }} />
-                      <button
-                        type="button"
-                        className="dropdown-menu-item text-danger"
-                        style={{
-                          color: '#dc2626',
-                          fontWeight: 700,
-                          backgroundColor: 'rgba(239, 68, 68, 0.08)',
-                          border: '1px solid rgba(239, 68, 68, 0.25)',
-                          borderRadius: '6px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          padding: '8px 12px',
-                          width: '100%',
-                          textAlign: 'left',
-                          margin: '4px 0',
-                          cursor: 'pointer',
-                        }}
-                        onClick={() => {
-                          setUserDropdownOpen(false);
-                          handleReturnToAdmin();
-                        }}
-                        title="Return to Admin Panel"
-                      >
-                        <ShieldAlert size={15} style={{ color: '#dc2626' }} />
-                        <span>Return to Admin Panel</span>
-                      </button>
-                    </>
+                  <hr style={{ margin: '6px 0', borderColor: 'var(--border-color, #e2e8f0)' }} />
+                  {isImpersonating && user?.is_impersonating === true ? (
+                    <button
+                      type="button"
+                      className="dropdown-menu-item text-danger"
+                      style={{
+                        color: '#dc2626',
+                        fontWeight: 700,
+                        backgroundColor: 'rgba(239, 68, 68, 0.08)',
+                        border: '1px solid rgba(239, 68, 68, 0.25)',
+                        borderRadius: '8px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '9px 12px',
+                        width: 'calc(100% - 16px)',
+                        textAlign: 'left',
+                        margin: '6px 8px',
+                        cursor: 'pointer',
+                      }}
+                      onClick={() => {
+                        setUserDropdownOpen(false);
+                        handleReturnToAdmin();
+                      }}
+                      title="Return to Admin Panel"
+                    >
+                      <ShieldAlert size={15} style={{ color: '#dc2626', flexShrink: 0 }} />
+                      <span>Return to Admin Panel</span>
+                    </button>
+                  ) : (
+                    <button type="button" className="dropdown-menu-item text-danger" onClick={handleLogout}>
+                      <LogoutIcon size={15} />
+                      <span>Sign Out</span>
+                    </button>
                   )}
-                  <hr />
-                  <button type="button" className="dropdown-menu-item text-danger" onClick={handleLogout}>
-                    <LogoutIcon size={15} />
-                    <span>Sign Out</span>
-                  </button>
                 </div>
               )}
             </div>
@@ -1384,35 +1227,6 @@ export default function ClientPanel({ adminLogo }: { adminLogo?: string }) {
         </div>
       )}
 
-      {/* 8. Screenshot & Privacy Shield Protection */}
-      {isPrivacyProtected && (
-        <div
-          className="client-privacy-shield"
-          onClick={() => setIsPrivacyProtected(false)}
-        >
-          <div className="client-privacy-card" onClick={(e) => e.stopPropagation()}>
-            <div className="client-privacy-icon">
-              <ShieldAlert size={38} />
-            </div>
-            <div className="client-privacy-caution-badge">
-              <ShieldAlert size={13} />
-              <span>Caution: Screenshot Disabled</span>
-            </div>
-            <h3>Protected Workspace</h3>
-            <p>
-              Content is shielded to protect confidential trading information and personal data. Screenshots and screen capture are strictly disabled on the Client Portal due to privacy and proprietary research security concerns.
-            </p>
-            <button
-              type="button"
-              className="client-privacy-resume-btn"
-              onClick={() => setIsPrivacyProtected(false)}
-            >
-              <ShieldCheck size={18} style={{ marginRight: '8px' }} />
-              <span>Resume Workspace</span>
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

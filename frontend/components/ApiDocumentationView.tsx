@@ -52,7 +52,7 @@ export default function ApiDocumentationView({
 
   const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://kyc-portal.local';
   const secureKey = apiDocs?.secure_key || 'YOUR_SECURE_API_KEY_HERE';
-  const companyId = apiDocs?.company_id || 'MR_0001';
+  const companyId = apiDocs?.company_id || 'WM_0001';
   const companyName = apiDocs?.company_name || 'KYC Portal';
 
   const copyToClipboard = (text: string, keyName: string) => {

@@ -86,7 +86,7 @@ class MitcController extends Controller
             default => 'Please review and accept the statutory MITC agreement to complete regulatory compliance.',
         };
 
-        $refId = $mitc ? ('MV-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT)) : null;
+        $refId = $mitc ? ('WM-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT)) : null;
 
         $pdfInfo = null;
         if ($mitc) {
@@ -304,7 +304,7 @@ class MitcController extends Controller
             Setting::set('mitc_agreement_user_' . $mitc->id, $agreementText);
         }
 
-        $refId = 'MV-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
+        $refId = 'WM-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
 
         ClientNotification::create([
             'user_id' => $user->id,

@@ -34,7 +34,7 @@
                         {{ $settings['site_tagline'] ?? "Empowering active traders and discerning investors with data-driven research, risk-first discipline, and certified market intelligence from KYC Portal." }}
                     </p>
                     <div class="footer-reg-box">
-                        <div>Prop. Priyanka Singh (Research Analyst)</div>
+                        <div>Prop. {{ $settings['owner_name'] ?? 'Proprietor' }} (Research Analyst)</div>
                         <div><strong>SEBI Registration No:</strong> {{ (!empty($settings['sebi_registration_no']) && $settings['sebi_registration_no'] !== 'N/A') ? $settings['sebi_registration_no'] : 'INH000030700' }}</div>
                         <div><strong>BSE Enlistment No:</strong> {{ (!empty($settings['bse_enlistment_number']) && $settings['bse_enlistment_number'] !== 'N/A') ? $settings['bse_enlistment_number'] : '7575' }}</div>
                         <div class="footer-cert-btn-wrap">
