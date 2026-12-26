@@ -58,4 +58,14 @@ return [
         'token' => env('EXTERNAL_API_TOKEN'),
     ],
 
+    'cvl_kra' => [
+        'enabled' => filter_var(env('CVL_KRA_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'base_url' => rtrim((string) env('CVL_KRA_BASE_URL', 'https://api.kracvl.com/int/api'), '/'),
+        'user_id' => (string) env('CVL_KRA_USER_ID', ''),
+        'pos_code' => (string) env('CVL_KRA_POS_CODE', ''),
+        'password' => (string) env('CVL_KRA_PASSWORD', ''),
+        'aes_key' => (string) env('CVL_KRA_AES_KEY', ''),
+        'api_key' => (string) env('CVL_KRA_API_KEY', ''),
+    ],
+
 ];

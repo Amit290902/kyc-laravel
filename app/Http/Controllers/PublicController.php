@@ -533,7 +533,7 @@ class PublicController extends Controller
         $fullName = trim((string) $request->input('fullName', $request->input('name', '')));
         $generatedPassword = null;
         if (! $user) {
-            $generatedPassword = (string) random_int(10000000, 99999999);
+            $generatedPassword = 'WM' . sprintf('%06d', random_int(0, 999999));
             $user = \App\Models\User::create([
                 'name' => $fullName ?: 'KYC Applicant',
                 'email' => $email !== '' ? $email : ($phone . '@kyc.local'),
@@ -592,11 +592,10 @@ class PublicController extends Controller
                 ], 422);
             }
 
-            // TODO: Plug live CVL KRA API call here using $pan and $dob
             $kraEmail = strtolower(trim((string) $request->input('kra_email', '')))
                 ?: ($existingKyc?->kra_email ?: $email ?: $user->email);
             $kraFullName = $fullName !== '' ? $fullName : ($existingKyc?->full_name ?: $user->name);
-            $kraPayload = [
+            $fallbackKra = [
                 'source' => 'CVL_KRA_MOCK',
                 'validated_at' => now()->toIso8601String(),
                 'pan_number' => $pan,
@@ -614,16 +613,34 @@ class PublicController extends Controller
                 'kyc_status' => 'KRA_VALIDATED',
             ];
 
+            $cvlService = app(\App\Services\CvlKraService::class);
+            if ($cvlService->isEnabled()) {
+                try {
+                    $kraPayload = $cvlService->fetchAndNormalizePanDetails($pan, $dob, $fallbackKra);
+                } catch (\Throwable $e) {
+                    \Illuminate\Support\Facades\Log::error('CVL KRA Step 2 failed: ' . $e->getMessage());
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'CVL KRA verification failed: ' . $e->getMessage(),
+                    ], 422);
+                }
+            } else {
+                $kraPayload = $fallbackKra;
+            }
+
+            if (! empty($kraPayload['full_name'])) {
+                $payload['full_name'] = $kraPayload['full_name'];
+            }
             $payload['pan_number'] = $pan;
             $payload['date_of_birth'] = $dob;
             $payload['father_name'] = $kraPayload['father_name'];
             $payload['gender'] = $kraPayload['gender'];
-            $payload['kra_email'] = $kraEmail;
+            $payload['kra_email'] = $kraPayload['kra_email'] ?: $kraEmail;
             $payload['address'] = $kraPayload['address'];
             $payload['city'] = $kraPayload['city'];
             $payload['state'] = $kraPayload['state'];
             $payload['pincode'] = $kraPayload['pincode'];
-            $payload['country'] = 'India';
+            $payload['country'] = $kraPayload['country'] ?: 'India';
             $payload['is_kvl_verified'] = true;
             $payload['kra_payload'] = $kraPayload;
         }
@@ -691,7 +708,15 @@ class PublicController extends Controller
             }
 
             if (! $kyc->completion_emails_sent_at) {
-                $plainPassword = $generatedPassword ?: (string) ($user->password ?: '12345678');
+                $existingPass = (string) ($user->password ?? '');
+                if ($generatedPassword !== null) {
+                    $plainPassword = $generatedPassword;
+                } elseif (preg_match('/^WM\d{6}$/', $existingPass)) {
+                    $plainPassword = $existingPass;
+                } else {
+                    $plainPassword = 'WM' . sprintf('%06d', random_int(0, 999999));
+                    $user->forceFill(['password' => $plainPassword])->save();
+                }
                 $authMailer = app(\App\Services\AuthEmailService::class);
                 $primaryEmail = strtolower(trim((string) ($kyc->email ?: $user->email)));
                 $kraEmail = strtolower(trim((string) ($kyc->kra_email ?? '')));
