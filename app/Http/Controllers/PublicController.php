@@ -616,7 +616,17 @@ class PublicController extends Controller
             $cvlService = app(\App\Services\CvlKraService::class);
             if ($cvlService->isEnabled()) {
                 try {
-                    $kraPayload = $cvlService->fetchAndNormalizePanDetails($pan, $dob, $fallbackKra);
+                    $kraPayload = $cvlService->fetchAndNormalizePanDetails($pan, $dob, [
+                        'full_name' => $kraFullName,
+                        'father_name' => '',
+                        'gender' => 'Male',
+                        'kra_email' => $kraEmail,
+                        'mobile' => $phone !== '' ? $phone : ($existingKyc?->phone ?: $user->phone),
+                        'address' => '',
+                        'city' => '',
+                        'state' => '',
+                        'pincode' => '',
+                    ]);
                 } catch (\Throwable $e) {
                     \Illuminate\Support\Facades\Log::error('CVL KRA Step 2 failed: ' . $e->getMessage());
                     return response()->json([
@@ -687,25 +697,12 @@ class PublicController extends Controller
                     'agreement_preview_accepted' => true,
                     'privacy_policy_accepted' => true,
                     'declaration_accepted_at' => now(),
-                    'verification_status' => 'verified',
-                    'verified_at' => now(),
+                    'verification_status' => 'pending',
                     'ip_address' => $request->ip(),
                     'user_agent' => substr((string) $request->userAgent(), 0, 500),
                 ]
             );
             $mitcRefId = 'WM-MITC-' . str_pad((string) $mitc->id, 6, '0', STR_PAD_LEFT);
-
-            $pdfPath = null;
-            $pdfName = 'MITC_Agreement_' . $mitc->id . '.pdf';
-            try {
-                $generatedPdf = app(\App\Services\MitcAgreementPdfService::class)->generateAndSave($mitc);
-                if (! empty($generatedPdf['full_path']) && file_exists($generatedPdf['full_path'])) {
-                    $pdfPath = $generatedPdf['full_path'];
-                    $pdfName = $generatedPdf['filename'] ?? $pdfName;
-                }
-            } catch (\Throwable $e) {
-                \Illuminate\Support\Facades\Log::warning('MITC PDF generation skipped: ' . $e->getMessage());
-            }
 
             if (! $kyc->completion_emails_sent_at) {
                 $existingPass = (string) ($user->password ?? '');
@@ -726,8 +723,8 @@ class PublicController extends Controller
                         user: $user,
                         generatedPassword: $plainPassword,
                         loginUrl: url('/client/login'),
-                        agreementPdfPath: $pdfPath,
-                        agreementPdfName: $pdfName,
+                        agreementPdfPath: null,
+                        agreementPdfName: null,
                         clientDisplayName: $kyc->full_name ?: $user->name
                     );
                     $emailsSentTo[] = $primaryEmail;
@@ -740,8 +737,8 @@ class PublicController extends Controller
                         user: $kraCloneUser,
                         generatedPassword: $plainPassword,
                         loginUrl: url('/client/login'),
-                        agreementPdfPath: $pdfPath,
-                        agreementPdfName: $pdfName,
+                        agreementPdfPath: null,
+                        agreementPdfName: null,
                         clientDisplayName: $kyc->full_name ?: $user->name
                     );
                     $emailsSentTo[] = $kraEmail;

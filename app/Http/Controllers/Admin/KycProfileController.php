@@ -129,7 +129,7 @@ class KycProfileController extends Controller
                         ],
                     ]);
                     if ($profile->user) {
-                        app(\App\Services\AuthEmailService::class)->sendKycApproved($profile->user, url('/client'));
+                        $this->dispatchKycApprovedWithMitc($profile);
                     }
                 } elseif ($profile->verification_status === 'rejected' && $profile->rejection_reason) {
                     \App\Models\ClientNotification::create([
@@ -179,11 +179,8 @@ class KycProfileController extends Controller
         if ($kyc_profile->user) {
             $kyc_profile->user->update(['status' => 'active']);
 
-            // Send KYC Approved Notification Email
-            app(\App\Services\AuthEmailService::class)->sendKycApproved(
-                $kyc_profile->user,
-                url('/client')
-            );
+            // Send KYC Approved Notification Email with MITC PDF attached
+            $this->dispatchKycApprovedWithMitc($kyc_profile);
         }
 
         $userId = $kyc_profile->user_id ?? \App\Models\User::where('email', $kyc_profile->email)->value('id');
@@ -205,6 +202,48 @@ class KycProfileController extends Controller
         }
 
         return ApiResponse::success(new KycProfileResource($kyc_profile->load('user')), 'KYC application accepted and verified.');
+    }
+
+    /**
+     * Mark client's MITC as verified, generate MITC Agreement PDF, and send KYC Approved email with PDF attached.
+     */
+    protected function dispatchKycApprovedWithMitc(KycProfile $profile): void
+    {
+        if (! $profile->user) {
+            return;
+        }
+
+        $attachments = [];
+        $downloadUrl = null;
+
+        try {
+            $mitc = \App\Models\MitcProfile::where('user_id', $profile->user_id)->latest('id')->first();
+            if ($mitc) {
+                $mitc->forceFill([
+                    'verification_status' => 'verified',
+                    'verified_at' => $mitc->verified_at ?: now(),
+                ])->save();
+
+                $pdf = app(\App\Services\MitcAgreementPdfService::class)->generateAndSave($mitc);
+                if (! empty($pdf['full_path']) && file_exists($pdf['full_path'])) {
+                    $attachments[] = [
+                        'path' => $pdf['full_path'],
+                        'name' => $pdf['filename'] ?? ('MITC_Agreement_' . $mitc->id . '.pdf'),
+                    ];
+                }
+                $downloadUrl = route('mitc-agreement.download', ['mitc_profile' => $mitc->id]);
+            }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('MITC PDF attachment skipped during KYC approval: ' . $e->getMessage());
+        }
+
+        app(\App\Services\AuthEmailService::class)->sendKycApproved(
+            $profile->user,
+            url('/client'),
+            $attachments,
+            $profile->pan_number,
+            $downloadUrl
+        );
     }
 
     public function reject(Request $request, KycProfile $kyc_profile)

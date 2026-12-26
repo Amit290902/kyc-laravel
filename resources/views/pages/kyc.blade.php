@@ -1629,7 +1629,7 @@
                                             <strong class="step4-green-title" style="font-size: 15px; color: #14532d !important;">CVL KRA &amp; MITC Verification Complete</strong>
                                         </div>
                                         <p class="step4-green-desc" style="margin: 0 0 12px 0; font-size: 13px; color: #166534 !important;">
-                                            Welcome Mail (with Client Login credentials) and MITC Agreement PDF have been sent to your registered email(s).
+                                            Welcome Mail (with Client Login credentials) has been sent to your registered email(s). Your MITC Agreement PDF will be dispatched once your KYC is approved.
                                         </p>
                                         <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px;">
                                             <span style="background: #ffffff; border: 1px solid #bbf7d0; padding: 6px 12px; border-radius: 8px; color: #0f172a;">
